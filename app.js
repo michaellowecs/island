@@ -32,6 +32,7 @@ function update(){
  extras+=cost
  $('sum'+i).textContent=money(day.cost+cost)+' · Unterkunft und Aktivitäten'
  $('route'+i).innerHTML=route(i)
+ if(i<9&&$('hotel'+i).dataset.name!==day.hotel){$('hotel'+i).innerHTML=hotelPreview(i);$('hotel'+i).dataset.name=day.hotel}
  return ['Tag '+(i+1)+' · '+d[i][0]+' · '+day.time,day.stops.map(x=>(x.off?'Gestrichen: ':'')+x.name+' ('+money(x.price)+')').join(' / '),day.hotel+' '+money(day.cost),day.note].join('\n')
  })
  const total=rooms+extras+trip.base.reduce((x,y)=>x+y,0)
@@ -58,10 +59,10 @@ function card(i){
  <strong>TAG ${i+1}　/　${i<4?28+i+'. JULI':i-3+'. AUGUST'}</strong><h2>${d[i][0]}</h2><p>${tips[i]}</p>
  <label class="row">Fahrzeit (Schätzung)<input style="width:145px" data-path="${p}time" value="${safe(day.time)}"></label>
  <strong>Stopps · CHF für zwei</strong>
- ${day.stops.map((x,j)=>`<div class="row"><span><a class="${x.off?'cut':''}" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.name+', Iceland')}" target="_blank">${safe(x.name)}</a></span>${x.off?'':price(x.price,p+'stops.'+j+'.price')}<button onclick="toggleStop(${i},${j})">${x.off?'Zurück':'Streichen'}</button></div>`).join('')}
+ ${day.stops.map((x,j)=>`<div class="row stop"><span class="${x.off?'cut':''}">${placePreview(x.name,x.id)}</span>${x.off?'':price(x.price,p+'stops.'+j+'.price')}<button onclick="toggleStop(${i},${j})">${x.off?'Zurück':'Streichen'}</button></div>`).join('')}
  <form class="row" onsubmit="addStop(event,${i})"><input required maxlength="140" aria-label="Neuer Stopp" placeholder="Ort oder Aktivität"><button>+ Hinzufügen</button></form>
  <p id="route${i}"></p>
- ${i<9?`<label>Hotel und Zimmerpreis in CHF</label><div class="row"><input aria-label="Hotel" value="${safe(day.hotel)}" data-path="${p}hotel">${price(day.cost,p+'cost')}</div>`:'Rückflug ab Keflavík'}
+ ${i<9?`<div id="hotel${i}"></div><label>Hotel und Zimmerpreis in CHF</label><div class="row"><input aria-label="Hotel" value="${safe(day.hotel)}" data-path="${p}hotel">${price(day.cost,p+'cost')}</div>`:'Rückflug ab Keflavík'}
  <label>Gemeinsame Notizen · Tag ${i+1}<textarea rows="3" placeholder="Name und Kommentar …" data-path="${p}note">${safe(day.note)}</textarea></label><strong id="sum${i}"></strong></div>`
 }
 function render(){

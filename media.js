@@ -1,0 +1,87 @@
+const media = {
+  "17": [
+    "https://res.cloudinary.com/itb-database/image/upload/s--IYdPkmFr--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/Places/rrfeuwueonvfsviz2osp?v=1798193814",
+    "https://www.south.is/en/place/kvernufoss-waterfall"
+  ],
+  "21": [
+    "https://res.cloudinary.com/itb-database/image/upload/s--4RSz7q6a--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/Places/sttydcclppjcevl9vubd?v=1798193814",
+    "https://www.south.is/en/place/solheimajokull"
+  ],
+  "26": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Idyllic_landscape_with_a_waterfall_%28Unsplash%29.jpg/3840px-Idyllic_landscape_with_a_waterfall_%28Unsplash%29.jpg",
+    "https://en.wikipedia.org/wiki/Seljalandsfoss"
+  ],
+  "28": [
+    "https://upload.wikimedia.org/wikipedia/commons/8/87/Fjalls%C3%A1rl%C3%B3n_Iceland_2016_06.jpg",
+    "https://en.wikipedia.org/wiki/Fjalls%C3%A1rl%C3%B3n"
+  ],
+  "30": [
+    "https://upload.wikimedia.org/wikipedia/commons/2/2b/Iceland_2008-05-27_%282684049831%29.jpg",
+    "https://en.wikipedia.org/wiki/Fja%C3%B0r%C3%A1rglj%C3%BAfur"
+  ],
+  "31": [
+    "https://res.cloudinary.com/itb-database/image/upload/s--WPy3sByi--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/Places/dzmx9j2db7tlhmx5udps?v=1798193814",
+    "https://www.south.is/en/place/dyrholaey"
+  ],
+  "41": [
+    "https://res.cloudinary.com/itb-database/image/upload/s--h8piHvVv--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/Places/ee50e1a2040f97c0f763fd34cfaa81db?v=1798193814",
+    "https://www.south.is/en/place/geysir-geothermal-area"
+  ],
+  "44": [
+    "https://res.cloudinary.com/itb-database/image/upload/s--QHcmgL9B--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/Places/c049890f0c22abd14093e9c134cb9f8e?v=1798193814",
+    "https://www.south.is/en/place/thingvellir"
+  ],
+  "52": [
+    "https://res.cloudinary.com/itb-database/image/upload/s--06Sjw79P--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/Places/boxdqvtcfduw4j6mofgo?v=1798193814",
+    "https://www.south.is/en/place/breidamerkursandur"
+  ],
+  "57": [
+    "https://res.cloudinary.com/itb-database/image/upload/s--U65vLf-G--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/Places/d18f25349010b6bbed728c02762bffa8?v=1798193814",
+    "https://www.south.is/en/place/skaftafell"
+  ],
+  "61": [
+    "https://cdn.sanity.io/images/ieq3wokz/production/ca0cc454a0f3d0204e2ef2af329533a4bf4df3fb-1600x1222.jpg?w=1200&q=80&fm=jpg&fit=max",
+    "https://www.harpa.is/en"
+  ],
+  "62": [
+    "https://www.skylagoon.com/getContentAsset/e1d36e14-3acb-4735-9b2a-f23153b19030/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/OG-Together-in-Sauna-Big-Window.jpg%3Flanguage=en-CA",
+    "https://www.skylagoon.com/"
+  ],
+  "63": [
+    "https://res.cloudinary.com/itb-database/image/upload/s--r7a_HqQI--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/Places/p7qrqorqnlebenr6hkia?v=1798193814",
+    "https://www.south.is/en/place/gljufrabui"
+  ],
+  "land": [
+    "https://landhotel.is/wp-content/uploads/2025/11/LandHotel_Aurora-5.jpg",
+    "https://landhotel.is/"
+  ],
+  "foss": [
+    "https://www.islandshotel.is/media/x1ulrvxl/fh-glacier-lagoon-external.jpg?width=1200&height=630&mode=crop",
+    "https://www.islandshotel.is/hotels-in-iceland/fosshotel-glacier-lagoon"
+  ],
+  "sand": [
+    "https://images.prismic.io/keahotels/ZkyZUiol0Zci9UaS_B_32047-2-.jpg?auto=format%2Ccompress&fit=max&w=800",
+    "https://www.keahotels.is/sand-hotel"
+  ],
+  "kria": [
+    "https://static.wixstatic.com/media/66ea2d_6053fd94256d46e89c7efb6165e25e4d~mv2.jpg",
+    "https://www.hotelkria.is/"
+  ]
+}
+const dailyImages={60:0,43:1,27:2,39:3,55:4,7:5,53:6,45:7}
+const hotelImages={1:'land',2:'kria',3:'foss',8:'sand'}
+function placePreview(name,id,hotel=false){
+ const maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name+', Iceland')
+ const locationIndex=dailyImages[id]
+ const local=locationIndex!==undefined
+ const src=local?'images/'+locationIndex+'.jpg':media[id]?.[0]
+ const url=local?'https://en.wikipedia.org/wiki/'+encodeURIComponent(['Hallgrímskirkja','Gullfoss','Landmannalaugar','Skógafoss','Reynisfjara','Svartifoss','Jökulsárlón','Vík_í_Mýrdal'][locationIndex]):media[id]?.[1]
+ const author={26:'Robert Lukeman · CC0',28:'Unukorno · CC BY 4.0',30:'Guillaume Baviere · CC BY 2.0'}[id]
+ let credit=''
+ if(author)credit='<small><a target="_blank" href="https://commons.wikimedia.org/wiki/File:'+src.split('/').pop()+'">'+author.split(' · ')[0]+'</a> · <a href="https://creativecommons.org/'+({26:'publicdomain/zero/1.0',28:'licenses/by/4.0',30:'licenses/by/2.0'}[id])+'/">'+author.split(' · ')[1]+'</a></small>'
+ return '<div class="place">'+(src?'<a href="'+url+'" target="_blank"><img loading="lazy" referrerpolicy="no-referrer" alt="'+safe(name)+'" src="'+safe(src)+'"></a>':'')+'<div><strong>'+safe(name)+'</strong><br><a target="_blank" href="'+maps+'">Google Maps ↗</a>'+(url?' · <a target="_blank" href="'+url+'">'+(hotel?'Hotelwebsite':'Ortsinfo')+' ↗</a>':'')+credit+'</div></div>'
+}
+function hotelPreview(i){
+ const day=trip.days[i],idx=d[i][4]
+ return placePreview(day.hotel,day.hotel===h[idx][0]?hotelImages[idx]:undefined,true)
+}
