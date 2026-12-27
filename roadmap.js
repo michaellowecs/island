@@ -7,9 +7,9 @@
  const names=[
  [],['Þingvellir','Geysir','Gullfoss'],[],
  ['Seljalandsfoss und Gljúfrabúi','Skógafoss','Skógar · Kvernufoss'],
- ['Katlatrack · Vík','Dyrhólaey','Reynisfjara'],
- ['Fjaðrárgljúfur','Skaftafell · Gletschertour'],
- ['Fjallsárlón','Jökulsárlón','Diamond Beach'],['Vík'],['Reykjadalur','Elding · Hafen'],[]
+ ['Sólheimajökull','Dyrhólaey','Reynisfjara'],
+ ['Fjaðrárgljúfur','Skaftafell · Svartifoss'],
+ ['Fjallsárlón','Jökulsárlón','Diamond Beach'],['Vík'],['Reykjadalur','Alter Hafen'],[]
  ]
  let current=-1
  const reverse=([x,y])=>[y,x]

@@ -3,19 +3,19 @@ const tips=[
 'In Þingvellir etwa 90 Minuten für die Felsspalte und den Weg zum Öxarárfoss reservieren. Beim Strokkur sind 30–45 Minuten für mehrere Ausbrüche schön. Am Gullfoss führen zwei Aussichtsebenen an die Schlucht. Danach zum Hotel.',
 'Ab Landhotel mit dem Hochlandbus. Vor Ort für die Runde durch das Lavafeld Laugahraun etwa zwei Stunden rechnen. Badesachen, Handtuch und Lunch mitnehmen. Die Rückfahrt bestimmt das Zeitfenster für längere Wanderungen. Den Fahrplan für 2027 vor der Buchung prüfen.',
 'Seljalandsfoss und Gljúfrabúi lassen sich vom gleichen Parkplatz aus in rund einer Stunde verbinden. Am Skógafoss lohnt sich die Treppe für den Blick von oben. Danach vom Museum Skógar etwa 45–60 Minuten für den Hin- und Rückweg zum Kvernufoss einplanen.',
-'Vormittags die geführte Katla-Tour ab Vík mit etwa drei Stunden einplanen. Danach Dyrhólaey und Reynisfjara. Den optionalen Abstecher zum Sólheimajökull nur bei genügend Zeit wählen. Strandwarnungen beachten.',
-'Am Morgen eine Stunde für den Canyon, dann zum gebuchten Treffpunkt der geführten Gletscherwanderung in Skaftafell. Rund drei bis vier Stunden reservieren. Als kostenlose Alternative die Wanderung zum Svartifoss aktivieren.',
+'Vom Parkplatz am Sólheimajökull zum Aussichtspunkt gehen und auf dem markierten Weg bleiben. Anschliessend Dyrhólaey und Reynisfjara. Strandwarnungen beachten. Die Eishöhle ist nur als geführte Alternative vorgesehen.',
+'Am Canyon eine Stunde einplanen. Ab Skaftafell auf dem Wanderweg zum Svartifoss und zurück. Bei gutem Wetter anschliessend den 4,1 km langen Gletscherlehrpfad S1 gehen. Auf den Wegen bleiben und das Eis nicht selbst betreten.',
 'Zuerst die kleinere Lagune Fjallsárlón besuchen. Anschliessend für Jökulsárlón und Diamond Beach zwei Stunden reservieren. Der Strand liegt auf der Meerseite der Brücke. Eine Bootstour als bezahltes Extra eintragen. Die zweite Nacht im selben Hotel hält den Nachmittag frei.',
 'Puffertag für Wetter und verpasste Stopps. Über Vík zurück bis Selfoss. Bei gutem Wetter kann die Wanderung im Reykjadalur auf heute vorgezogen werden, um morgen mehr Zeit am Hafen zu haben.',
-'Früh ab Selfoss zum warmen Fluss im Reykjadalur. Etwa drei Stunden inklusive Baden. Danach nach Reykjavík und am Nachmittag zur Walbeobachtung ab dem alten Hafen. Rund drei Stunden und Zeit für den Check-in einplanen. Nach der Walbeobachtung nach Keflavík fahren, volltanken und am Aurora Hotel parken. Die Rückgabe für den nächsten Morgen mit dem Vermieter abklären.',
-'Rückflug am 6. August um 07:20 Uhr Ortszeit. 03:30 Uhr aufstehen, 03:55 Uhr abfahren, 04:00 Uhr Mietwagen zurückgeben und 04:30 Uhr am Terminal sein. Rückgabestation, Schlüsselbox und gegebenenfalls Shuttle vorher bestätigen. Bei längerer Anfahrt früher starten.'
+'Am frühen Morgen zum warmen Fluss im Reykjadalur wandern. Am Nachmittag individuell am alten Hafen und durch die Altstadt von Reykjavík bummeln. Danach nach Keflavík fahren, volltanken und am Aurora Hotel parken.',
+'Rückflug um 07:20 Uhr. Hertz KEF bietet eine Schlüsselbox ausserhalb der Öffnungszeiten. Rückgabeort und Weg zum Terminal bei Abholung bestätigen. Für eine längere Anfahrt früher starten.'
 ]
 const $=id=>document.getElementById(id)
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const money=x=>'CHF '+x.toLocaleString('de-CH',{maximumFractionDigits:2})
-const labels=['Flüge','Mietwagen · gesamte Reise','Treibstoff, Parken und Gebühren','Verpflegung']
+const labels=['Flüge','Hertz Toyota RAV4 · gesamte Reise','Treibstoff, Parken und Gebühren','Verpflegung']
 const key='island-blog-27-v3'
-let trip={early:true,arrival16:true,base:[858,1000,230,1100],days:d.map(([title,time,b,ids,e,c],i)=>({hotel:h[e][0],cost:c,note:'',time,stops:ids.map(id=>({name:a[id][0],id,off:[7,21,62,64].includes(id),price:({27:370,64:200,65:400,66:10,67:180,68:300,62:190})[id]||0}))}))}
+let trip={solo:true,early:true,arrival16:true,base:[858,1000,230,1100],days:d.map(([title,time,b,ids,e,c],i)=>({hotel:h[e][0],cost:c,note:'',time,stops:ids.map(id=>({name:a[id][0],id,off:[65,68,67,62,64].includes(id),price:({27:370,64:200,65:400,66:10,67:180,68:300,62:190})[id]||0}))}))}
 
 function changed(){ $("incoming").hidden=true;
  $('shareStatus').textContent=''
@@ -25,7 +25,7 @@ function changed(){ $("incoming").hidden=true;
 }
 function active(day){return day.stops.filter(x=>!x.off)}
 function update(){
- drawTimeline()
+ drawTimeline();drawChoices()
  listPlaces()
  let rooms=0,extras=0
  const report=trip.days.map((day,i)=>{
@@ -39,7 +39,7 @@ function update(){
  $('sum'+i).textContent=money(day.cost+cost)+' · Unterkunft und Aktivitäten'
  const r=routes[i]
  const start=i?trip.days[i-1].hotel:h[0][0]
- const label=r?r.km+' km · '+Math.floor(r.min/60)+' h '+String(r.min%60).padStart(2,'0')+' min reine Fahrt':i===9?'Rückgabestation noch offen':'Kein Mietwagen · ca. 3½ h Bus'
+ const label=r?r.km+' km · '+Math.floor(r.min/60)+' h '+String(r.min%60).padStart(2,'0')+' min reine Fahrt':i===9?'Hertz KEF · 04:00 Uhr':'Kein Mietwagen · ca. 3½ h Bus'
  $('quick'+i).innerHTML=route(i,true)
  $('route'+i).innerHTML='<strong>'+safe(start)+' → '+safe(day.hotel)+'</strong><div class="navlinks">'+route(i)+'</div><small>Basisroute · '+label+' · '+via[i]+'</small>'
  if(i<9&&$('hotel'+i).dataset.name!==day.hotel){$('hotel'+i).innerHTML=hotelPreview(i);$('hotel'+i).dataset.name=day.hotel}
@@ -51,7 +51,7 @@ function update(){
  $('distance').textContent=routes.reduce((n,r)=>n+(r?.km||0),0).toLocaleString('de-CH')+' km'
  if(window.refreshRoadLinks)window.refreshRoadLinks()
  $('breakdown').textContent='Hotels '+money(rooms)+' · Stopps und Bus '+money(extras)+' · Gesamt '+money(total)+' · pro Person '+money(total/2)
- $('plan').value=['Bitte prüfe Route, Fahrzeiten, Hotel- und Flugpreise für zwei Erwachsene, 28.07.–06.08.2027. Direkt ab Zürich nach Keflavík, Landung ca. 16 Uhr Ortszeit, Mietwagenrückgabe 06.08. gegen 04:00 Uhr, Rückflug um 07:20 Uhr, erste Nacht Reykjavík, moderne Unterkünfte. Berücksichtige die Tageskommentare und berechne die Gesamtkosten neu.',...report,labels.map((x,i)=>x+' '+money(trip.base[i])).join(', '),$('breakdown').textContent].join('\n\n')
+ $('plan').value=['Bitte prüfe Route, Fahrzeiten, Hotel- und Flugpreise für zwei Erwachsene, 28.07.–06.08.2027. Direkt ab Zürich nach Keflavík, Landung ca. 16 Uhr Ortszeit, Hertz RAV4, selbstständige Ausflüge bevorzugt, Mietwagenrückgabe 06.08. gegen 04:00 Uhr, Rückflug um 07:20 Uhr, erste Nacht Reykjavík, moderne Unterkünfte. Berücksichtige die Tageskommentare und berechne die Gesamtkosten neu.',...report,labels.map((x,i)=>x+' '+money(trip.base[i])).join(', '),$('breakdown').textContent].join('\n\n')
 
 }
 function gm(label,url){
@@ -61,12 +61,12 @@ function mapsURL(pts,mode='driving'){
  return 'https://www.google.com/maps/dir/?api=1&travelmode='+mode+'&origin='+pts[0]+'&destination='+pts.at(-1)+(pts.length>2?'&waypoints='+pts.slice(1,-1).join('%7C'):'')
 }
 function route(i,short=false){
- if(i===9)return gm('Google Maps · Terminal','https://www.google.com/maps/search/?api=1&query=Keflavik%20Airport%20Terminal')
+ if(i===9)return gm('Hertz · Rückgabe','https://www.google.com/maps/search/?api=1&query=Hertz+Return+Station+Keflavik+International+Airport')+(short?'':' '+gm('Google Maps · Terminal','https://www.google.com/maps/search/?api=1&query=Keflavik%20Airport%20Terminal'))
  if(i===2){
  const bus=gm('Google Maps · Busziel','https://www.google.com/maps/search/?api=1&query=Landmannalaugar%20Iceland')
  return short?bus:bus+' '+gm('Landhotel · Einstieg','https://www.google.com/maps/search/?api=1&query=Landhotel%20Hella%20Iceland')+' '+gm('TREX · Fahrplan','https://trex.is/tour/landmannalaugar/')
  }
- const stops=active(trip.days[i]).filter(x=>![60,61,63,7,68].includes(x.id)).map(x=>({55:'Reynisfjara Beach Parking',31:'Dyrholaey Viewpoint Parking',26:'Seljalandsfoss Parking',39:'Skogafoss Parking',41:'Geysir Parking',43:'Gullfoss Parking',28:'Fjallsarlon Glacier Parking',52:'Diamond Beach Iceland Parking',65:'Katlatrack Vik',66:'Reykjadalur Hot Spring Thermal River Parking',17:'Skogar Museum',57:'Skaftafell Visitor Centre',44:'Thingvellir P1',30:'Fjadrargljufur Parking',53:'Jokulsarlon Main Parking'}[x.id]||x.name))
+ const stops=active(trip.days[i]).filter(x=>![60,61,63,7,68].includes(x.id)).map(x=>({21:'Solheimajokull Parking',69:'Old Harbour Reykjavik',55:'Reynisfjara Beach Parking',31:'Dyrholaey Viewpoint Parking',26:'Seljalandsfoss Parking',39:'Skogafoss Parking',41:'Geysir Parking',43:'Gullfoss Parking',28:'Fjallsarlon Glacier Parking',52:'Diamond Beach Iceland Parking',65:'Katlatrack Vik',66:'Reykjadalur Hot Spring Thermal River Parking',17:'Skogar Museum',57:'Skaftafell Visitor Centre',44:'Thingvellir P1',30:'Fjadrargljufur Parking',53:'Jokulsarlon Main Parking'}[x.id]||x.name))
  const pts=[i?trip.days[i-1].hotel:h[0][0],...stops,trip.days[i].hotel].map(p=>encodeURIComponent(p+', Iceland'))
  let links=[]
  for(let j=0;j<pts.length-1;j+=4){
@@ -126,7 +126,7 @@ function render(){
  $('expenses').innerHTML=labels.map((s,i)=>'<label class="row">'+s+price(trip.base[i],'base.'+i)+'</label>').join('')
  update()
 }
-function toggleStop(i,j){let x=trip.days[i].stops[j];x.off=!x.off;$('body'+i).innerHTML=card(i);changed()}
+function toggleStop(i,j){let x=trip.days[i].stops[j];x.off=!x.off;if(!x.off){const pair=decisions.find(([k,t,a])=>k===i&&[t,a].includes(x.id));if(pair)for(const other of trip.days[i].stops)if(other!==x&&pair.slice(1,3).includes(other.id))other.off=true;}$('body'+i).innerHTML=card(i);changed()}
 function addStop(ev,i){ev.preventDefault();let name=ev.target.elements[0].value.trim();if(!name)return;trip.days[i].stops.push({name,off:false,price:0});$('body'+i).innerHTML=card(i);changed()}
 document.addEventListener('input',e=>{
  const el=e.target;if(!el.dataset.path)return
@@ -194,6 +194,15 @@ function arrivalPlan(t){
     t.days[9].time=d[9][1]
   }
   t.early=true
+ }
+ if(!t.solo){
+  for(const [i,tour,alt] of [[4,65,21],[5,68,7],[8,67,69]]){
+   const list=t.days[i].stops
+   if(!list.some(s=>s.id===alt))list.splice(1,0,{id:alt,name:a[alt][0],price:0,off:false})
+   const paid=list.find(s=>s.id===tour)
+   if(paid&&!paid.off){paid.off=true;list.find(s=>s.id===alt).off=false}
+  }
+  t.solo=true
  }
  if(t.days[9].time==='5 Min. zu Fuss')t.days[9].time=d[9][1]
  return t

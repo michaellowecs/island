@@ -107,3 +107,5 @@ function listPlaces(){
 }
 
 media.aurora=['https://cdn.sanity.io/images/zabp9mt6/production/6f68f16c1f95fe339d77a4e0bbe52cf6e86adb11-2812x2088.jpg?w=800','https://www.aurorahotel.is/']
+
+media[69]=['images/8.jpg','https://www.google.com/maps/search/?api=1&query=Old+Harbour+Reykjavik']
