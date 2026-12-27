@@ -1,6 +1,6 @@
 const tips=[
 'Wenn der Flug früh genug landet, auf dem Weg in die Stadt zwei Stunden für die Blue Lagoon einplanen. Bei später Ankunft streichen und am 9. Tag die Sky Lagoon wählen. Erste Nacht in Reykjavík, Spaziergang zur Harpa und Hallgrímskirkja.',
-'In Þingvellir etwa 90 Minuten für die Felsspalte und den Weg zum Öxarárfoss reservieren. Beim Strokkur sind 30–45 Minuten für mehrere Ausbrüche schön. Am Gullfoss führen zwei Aussichtsebenen an die Schlucht. Danach über Flúðir zum Hotel.',
+'In Þingvellir etwa 90 Minuten für die Felsspalte und den Weg zum Öxarárfoss reservieren. Beim Strokkur sind 30–45 Minuten für mehrere Ausbrüche schön. Am Gullfoss führen zwei Aussichtsebenen an die Schlucht. Danach zum Hotel.',
 'Ab Landhotel mit dem Hochlandbus. Vor Ort für die Runde durch das Lavafeld Laugahraun etwa zwei Stunden rechnen. Badesachen, Handtuch und Lunch mitnehmen. Die Rückfahrt bestimmt das Zeitfenster für längere Wanderungen. Den Fahrplan für 2027 vor der Buchung prüfen.',
 'Seljalandsfoss und Gljúfrabúi lassen sich vom gleichen Parkplatz aus in rund einer Stunde verbinden. Am Skógafoss lohnt sich die Treppe für den Blick von oben. Danach vom Museum Skógar etwa 45–60 Minuten für den Hin- und Rückweg zum Kvernufoss einplanen.',
 'Vormittags die geführte Katla-Tour ab Vík mit etwa drei Stunden einplanen. Danach Dyrhólaey und Reynisfjara. Den optionalen Abstecher zum Sólheimajökull nur bei genügend Zeit wählen. Strandwarnungen beachten.',
@@ -38,7 +38,8 @@ function update(){
  const r=routes[i]
  const start=i?trip.days[i-1].hotel:h[0][0]
  const label=r?r.km+' km · '+Math.floor(r.min/60)+' h '+String(r.min%60).padStart(2,'0')+' min reine Fahrt':'Kein Mietwagen · ca. 3½ h Bus'
- $('route'+i).innerHTML='<strong>Fahrroute · Ausgangsplan</strong><br>'+h[d[i][2]][0]+' → '+via[i]+' → '+h[d[i][4]][0]+'<br>'+label+'<br><a download href="Tag-'+(i+1)+'.kml">Tageskarte für My Maps ↓</a><br><small>OSRM · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-Mitwirkende</a></small><strong>Aktuelle Auswahl</strong><br>'+safe(start)+' → '+safe(day.hotel)+'<br>'+route(i)
+ $('quick'+i).innerHTML=route(i,true)
+ $('route'+i).innerHTML='<strong>'+safe(start)+' → '+safe(day.hotel)+'</strong><div class="navlinks">'+route(i)+'</div><small>Basisroute · '+label+' · '+via[i]+'</small>'
  if(i<9&&$('hotel'+i).dataset.name!==day.hotel){$('hotel'+i).innerHTML=hotelPreview(i);$('hotel'+i).dataset.name=day.hotel}
  return ['Tag '+(i+1)+' · '+d[i][0]+' · '+day.time,day.stops.map(x=>(x.off?'Gestrichen: ':'')+x.name+' ('+money(x.price)+')').join(' / '),day.hotel+' '+money(day.cost),day.note].join('\n')
  })
@@ -46,21 +47,38 @@ function update(){
  $('total').textContent=money(total)
  $('each').textContent=money(total/2)
  $('distance').textContent=routes.reduce((n,r)=>n+(r?.km||0),0).toLocaleString('de-CH')+' km'
+ if(window.refreshRoadLinks)window.refreshRoadLinks()
  $('breakdown').textContent='Hotels '+money(rooms)+' · Stopps und Bus '+money(extras)+' · Gesamt '+money(total)+' · pro Person '+money(total/2)
  $('plan').value=['Bitte prüfe Route, Fahrzeiten, Hotel- und Flugpreise für zwei Erwachsene, 28.07.–06.08.2027. Direkt ab Zürich nach Keflavík, erste Nacht Reykjavík, moderne Unterkünfte. Berücksichtige die Tageskommentare und berechne die Gesamtkosten neu.',...report,labels.map((x,i)=>x+' '+money(trip.base[i])).join(', '),$('breakdown').textContent].join('\n\n')
 
 }
-function route(i){
- if(i===2)return '<a href="https://trex.is/tour/landmannalaugar/" target="_blank">TREX · Hochlandbus prüfen ↗</a>'
- const stops=active(trip.days[i]).filter(x=>![60,61,63,7,68].includes(x.id)).map(x=>({65:'Katlatrack Vik',66:'Reykjadalur Hot Spring Thermal River Parking',17:'Skogar Museum',57:'Skaftafell Visitor Centre',44:'Thingvellir P1',30:'Fjadrargljufur Parking',53:'Jokulsarlon Main Parking'}[x.id]||x.name))
- if(i===1&&stops.includes('Gullfoss'))stops.push('Fludir')
+function gm(label,url){
+ return '<a target="_blank" rel="noopener" href="'+url+'">'+label+' ↗</a>'
+}
+function mapsURL(pts,mode='driving'){
+ return 'https://www.google.com/maps/dir/?api=1&travelmode='+mode+'&origin='+pts[0]+'&destination='+pts.at(-1)+(pts.length>2?'&waypoints='+pts.slice(1,-1).join('%7C'):'')
+}
+function route(i,short=false){
+ if(i===2){
+ const bus=gm('Google Maps · Busziel','https://www.google.com/maps/search/?api=1&query=Landmannalaugar%20Iceland')
+ return short?bus:bus+' '+gm('Landhotel · Einstieg','https://www.google.com/maps/search/?api=1&query=Landhotel%20Hella%20Iceland')+' '+gm('TREX · Fahrplan','https://trex.is/tour/landmannalaugar/')
+ }
+ const stops=active(trip.days[i]).filter(x=>![60,61,63,7,68].includes(x.id)).map(x=>({55:'Reynisfjara Beach Parking',31:'Dyrholaey Viewpoint Parking',26:'Seljalandsfoss Parking',39:'Skogafoss Parking',41:'Geysir Parking',43:'Gullfoss Parking',28:'Fjallsarlon Glacier Parking',52:'Diamond Beach Iceland Parking',65:'Katlatrack Vik',66:'Reykjadalur Hot Spring Thermal River Parking',17:'Skogar Museum',57:'Skaftafell Visitor Centre',44:'Thingvellir P1',30:'Fjadrargljufur Parking',53:'Jokulsarlon Main Parking'}[x.id]||x.name))
  const pts=[i?trip.days[i-1].hotel:h[0][0],...stops,trip.days[i].hotel].map(p=>encodeURIComponent(p+', Iceland'))
  let links=[]
  for(let j=0;j<pts.length-1;j+=4){
  const q=pts.slice(j,j+5)
- links.push('<a target="_blank" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+q[0]+'&destination='+q.at(-1)+'&waypoints='+q.slice(1,-1).join('%7C')+'">Google Maps '+(pts.length>5?links.length+1:'')+' ↗</a>')
+ links.push(gm('Google Maps'+(pts.length>5?' · Teil '+(links.length+1):''),mapsURL(q)))
  }
- return links.join(' · ')
+ if(!short){
+ const walk=active(trip.days[i]).filter(x=>[60,61,63,7].includes(x.id))
+ if(walk.length){
+ const from=i===0?trip.days[0].hotel:i===3?'Seljalandsfoss Parking':'Skaftafell Visitor Centre'
+ links.push(gm('Fussweg',mapsURL([from,...walk.map(x=>x.name)].map(x=>encodeURIComponent(x+', Iceland')),'walking')))
+ }
+ if(i===5&&active(trip.days[i]).some(x=>x.id===68))links.push(gm('Gletschertour · Treffpunkt prüfen',media[68][1]))
+ }
+ return links.join(' ')
 }
 function price(v,path){return '<input aria-label="Kosten in CHF" class="price" type="number" min="0" max="999999" step="0.01" data-path="'+path+'" value="'+v+'">'}
 function card(i){
@@ -100,7 +118,7 @@ function render(){
  <summary><img src="images/${i}.jpg" alt=""><span class="when">Tag ${i+1}<em>${i<4?28+i+'. Juli':i-3+'. Aug.'}</em></span>
  <span class="where"><strong>${d[i][0]}</strong><span id="spots${i}"></span></span>
  <span class="night"><strong id="duration${i}"></strong><span id="stay${i}"></span></span>
- <span class="amt" id="amount${i}"></span></summary>
+ <span class="amt"><span id="amount${i}"></span><span class="quick" id="quick${i}"></span></span></summary>
  <article id="body${i}">${card(i)}</article></details>`).join('')
  $('expenses').innerHTML=labels.map((s,i)=>'<label class="row">'+s+price(trip.base[i],'base.'+i)+'</label>').join('')
  update()

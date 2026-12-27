@@ -68,3 +68,13 @@ nav button{font-size:13px;margin:0}
 .day article>.pad{padding:12px}
 }
 @media(max-width:390px){nav a{margin-right:7px}.stats strong,.stats a{font-size:13px}.stats small{font-size:9px}.heading h2{font-size:25px}}
+#roadMap{height:clamp(330px,55vh,560px);border-radius:14px;isolation:isolate}
+#roadMap svg{background:none;max-height:none;border-radius:0}
+#roadMap .leaflet-popup-close-button{padding:0}
+#mapDays{margin:14px 0}
+#mapInfo{margin:12px 0}
+.quick{display:block;font-size:12px;margin-top:4px}
+.quick a,.navlinks a{display:inline-block;text-decoration:none;padding:6px 9px;border-radius:7px;background:#e0f1ed;color:#075c55;font-weight:650}
+.navlinks{margin:8px 0;display:flex;gap:5px;flex-wrap:wrap}
+.amt{width:126px}
+@media(max-width:760px){.amt{width:auto}.quick a{padding:4px 6px}.day summary .when{grid-column:2}.day summary .night{grid-row:3}}
