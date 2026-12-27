@@ -5,7 +5,7 @@
  }).addTo(map)
  const layer=L.layerGroup().addTo(map)
  const names=[
- ['Blue Lagoon'],['Þingvellir','Geysir','Gullfoss'],[],
+ [],['Þingvellir','Geysir','Gullfoss'],[],
  ['Seljalandsfoss und Gljúfrabúi','Skógafoss','Skógar · Kvernufoss'],
  ['Katlatrack · Vík','Dyrhólaey','Reynisfjara'],
  ['Fjaðrárgljúfur','Skaftafell · Gletschertour'],

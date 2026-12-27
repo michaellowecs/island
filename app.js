@@ -1,5 +1,5 @@
 const tips=[
-'Wenn der Flug früh genug landet, auf dem Weg in die Stadt zwei Stunden für die Blue Lagoon einplanen. Bei später Ankunft streichen und am 9. Tag die Sky Lagoon wählen. Erste Nacht in Reykjavík, Spaziergang zur Harpa und Hallgrímskirkja.',
+'Landung in Keflavík gegen 16 Uhr Ortszeit. Für Gepäck und Mietwagenübernahme 60–90 Minuten einplanen. Direkt zum Sand Hotel in Reykjavík, Ankunft etwa 18–18.30 Uhr. Nach dem Einchecken Abendessen und je nach Zeit ein Spaziergang zur Hallgrímskirkja und zur Harpa. Die Blue Lagoon bleibt optional.',
 'In Þingvellir etwa 90 Minuten für die Felsspalte und den Weg zum Öxarárfoss reservieren. Beim Strokkur sind 30–45 Minuten für mehrere Ausbrüche schön. Am Gullfoss führen zwei Aussichtsebenen an die Schlucht. Danach zum Hotel.',
 'Ab Landhotel mit dem Hochlandbus. Vor Ort für die Runde durch das Lavafeld Laugahraun etwa zwei Stunden rechnen. Badesachen, Handtuch und Lunch mitnehmen. Die Rückfahrt bestimmt das Zeitfenster für längere Wanderungen. Den Fahrplan für 2027 vor der Buchung prüfen.',
 'Seljalandsfoss und Gljúfrabúi lassen sich vom gleichen Parkplatz aus in rund einer Stunde verbinden. Am Skógafoss lohnt sich die Treppe für den Blick von oben. Danach vom Museum Skógar etwa 45–60 Minuten für den Hin- und Rückweg zum Kvernufoss einplanen.',
@@ -13,9 +13,9 @@ const tips=[
 const $=id=>document.getElementById(id)
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const money=x=>'CHF '+x.toLocaleString('de-CH',{maximumFractionDigits:2})
-const labels=['Flüge','Mietwagen inkl. Versicherung','Treibstoff, Parken und Gebühren','Verpflegung']
+const labels=['Flüge','Mietwagen · gesamte Reise','Treibstoff, Parken und Gebühren','Verpflegung']
 const key='island-blog-27-v3'
-let trip={base:[858,1000,230,1100],days:d.map(([title,time,b,ids,e,c],i)=>({hotel:h[e][0],cost:c,note:'',time,stops:ids.map(id=>({name:a[id][0],id,off:[7,21,62].includes(id),price:({27:370,64:200,65:400,66:10,67:180,68:300,62:190})[id]||0}))}))}
+let trip={arrival16:true,base:[858,1000,230,1100],days:d.map(([title,time,b,ids,e,c],i)=>({hotel:h[e][0],cost:c,note:'',time,stops:ids.map(id=>({name:a[id][0],id,off:[7,21,62,64].includes(id),price:({27:370,64:200,65:400,66:10,67:180,68:300,62:190})[id]||0}))}))}
 
 function changed(){ $("incoming").hidden=true;
  $('shareStatus').textContent=''
@@ -50,7 +50,7 @@ function update(){
  $('distance').textContent=routes.reduce((n,r)=>n+(r?.km||0),0).toLocaleString('de-CH')+' km'
  if(window.refreshRoadLinks)window.refreshRoadLinks()
  $('breakdown').textContent='Hotels '+money(rooms)+' · Stopps und Bus '+money(extras)+' · Gesamt '+money(total)+' · pro Person '+money(total/2)
- $('plan').value=['Bitte prüfe Route, Fahrzeiten, Hotel- und Flugpreise für zwei Erwachsene, 28.07.–06.08.2027. Direkt ab Zürich nach Keflavík, erste Nacht Reykjavík, moderne Unterkünfte. Berücksichtige die Tageskommentare und berechne die Gesamtkosten neu.',...report,labels.map((x,i)=>x+' '+money(trip.base[i])).join(', '),$('breakdown').textContent].join('\n\n')
+ $('plan').value=['Bitte prüfe Route, Fahrzeiten, Hotel- und Flugpreise für zwei Erwachsene, 28.07.–06.08.2027. Direkt ab Zürich nach Keflavík, Landung ca. 16 Uhr Ortszeit, erste Nacht Reykjavík, moderne Unterkünfte. Berücksichtige die Tageskommentare und berechne die Gesamtkosten neu.',...report,labels.map((x,i)=>x+' '+money(trip.base[i])).join(', '),$('breakdown').textContent].join('\n\n')
 
 }
 function gm(label,url){
@@ -176,9 +176,21 @@ $('sharePlan').onclick=async()=>{
  catch{box.select();status.textContent='Bitte den markierten Link kopieren.'}
  }catch{status.textContent='Link konnte nicht erstellt werden. Nutze einen aktuellen Browser oder speichere den Plan als TXT.'}
 }
+function arrivalPlan(t){
+ if(!t.arrival16){
+  const first=t.days[0]
+  if(first.time==='1¼–1½ h'){
+   first.time='50–60 min'
+   const lagoon=first.stops.find(x=>x.id===64)
+   if(lagoon)lagoon.off=true
+  }
+  t.arrival16=true
+ }
+ return t
+}
 async function openPlan(){
  let local=trip
- try{const saved=JSON.parse(localStorage.getItem(key));if(valid(saved))local=saved}catch{}
+ try{const saved=JSON.parse(localStorage.getItem(key));if(valid(saved))local=arrivalPlan(saved)}catch{}
  trip=local
  $('incoming').hidden=true
  $('warning').textContent=''
@@ -186,7 +198,7 @@ async function openPlan(){
  $('shareStatus').textContent=''
  if(location.hash.startsWith('#plan=')){
  try{
- trip=await decode(location.hash.slice(6))
+ trip=arrivalPlan(await decode(location.hash.slice(6)))
  $('incoming').hidden=false
  $('discard').onclick=()=>{trip=local;$('incoming').hidden=true;render()}
  $('accept').onclick=()=>{changed();$('shareStatus').textContent='Plan übernommen.'}
