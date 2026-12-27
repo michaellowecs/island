@@ -31,7 +31,10 @@ function update(){
  const cost=active(day).reduce((sum,x)=>sum+x.price,0)
  extras+=cost
  $('sum'+i).textContent=money(day.cost+cost)+' · Unterkunft und Aktivitäten'
- $('route'+i).innerHTML=route(i)
+ const r=routes[i]
+ const start=i?trip.days[i-1].hotel:h[0][0]
+ const label=r?r.km+' km · '+Math.floor(r.min/60)+' h '+String(r.min%60).padStart(2,'0')+' min reine Fahrt':'Kein Mietwagen · ca. 3½ h Bus'
+ $('route'+i).innerHTML='<strong>Fahrroute · Ausgangsplan</strong><br>'+h[d[i][2]][0]+' → '+via[i]+' → '+h[d[i][4]][0]+'<br>'+label+'<br><a download href="Tag-'+(i+1)+'.kml">Tageskarte für My Maps ↓</a><br><small>OSRM · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-Mitwirkende</a></small><strong>Aktuelle Auswahl</strong><br>'+safe(start)+' → '+safe(day.hotel)+'<br>'+route(i)
  if(i<9&&$('hotel'+i).dataset.name!==day.hotel){$('hotel'+i).innerHTML=hotelPreview(i);$('hotel'+i).dataset.name=day.hotel}
  return ['Tag '+(i+1)+' · '+d[i][0]+' · '+day.time,day.stops.map(x=>(x.off?'Gestrichen: ':'')+x.name+' ('+money(x.price)+')').join(' / '),day.hotel+' '+money(day.cost),day.note].join('\n')
  })
@@ -44,6 +47,7 @@ function update(){
 function route(i){
  if(i===2)return '<a href="https://trex.is/tour/landmannalaugar/" target="_blank">TREX · Hochlandbus prüfen ↗</a>'
  const stops=active(trip.days[i]).filter(x=>![60,61,63,7,68].includes(x.id)).map(x=>({65:'Katlatrack Vik',66:'Reykjadalur Hot Spring Thermal River Parking',17:'Skogar Museum',57:'Skaftafell Visitor Centre',44:'Thingvellir P1',30:'Fjadrargljufur Parking',53:'Jokulsarlon Main Parking'}[x.id]||x.name))
+ if(i===1&&stops.includes('Gullfoss'))stops.push('Fludir')
  const pts=[i?trip.days[i-1].hotel:h[0][0],...stops,trip.days[i].hotel].map(p=>encodeURIComponent(p+', Iceland'))
  let links=[]
  for(let j=0;j<pts.length-1;j+=4){
