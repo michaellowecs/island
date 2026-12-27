@@ -1,21 +1,21 @@
 const tips=[
-'Nach der Landung den Mietwagen übernehmen und im Zentrum parken. Für einen ersten Spaziergang von der Hallgrímskirkja über die Regenbogenstrasse bis zur Glasfassade der Harpa reichen 60–90 Minuten. Bei später Ankunft den Hafen auf Tag 9 verschieben.',
+'Wenn der Flug früh genug landet, auf dem Weg in die Stadt zwei Stunden für die Blue Lagoon einplanen. Bei später Ankunft streichen und am 9. Tag die Sky Lagoon wählen. Erste Nacht in Reykjavík, Spaziergang zur Harpa und Hallgrímskirkja.',
 'In Þingvellir etwa 90 Minuten für die Felsspalte und den Weg zum Öxarárfoss reservieren. Beim Strokkur sind 30–45 Minuten für mehrere Ausbrüche schön. Am Gullfoss führen zwei Aussichtsebenen an die Schlucht. Danach über Flúðir zum Hotel.',
 'Ab Landhotel mit dem Hochlandbus. Vor Ort für die Runde durch das Lavafeld Laugahraun etwa zwei Stunden rechnen. Badesachen, Handtuch und Lunch mitnehmen. Die Rückfahrt bestimmt das Zeitfenster für längere Wanderungen. Den Fahrplan für 2027 vor der Buchung prüfen.',
 'Seljalandsfoss und Gljúfrabúi lassen sich vom gleichen Parkplatz aus in rund einer Stunde verbinden. Am Skógafoss lohnt sich die Treppe für den Blick von oben. Danach vom Museum Skógar etwa 45–60 Minuten für den Hin- und Rückweg zum Kvernufoss einplanen.',
-'Vormittags zum Aussichtspunkt am Sólheimajökull laufen. Wer aufs Eis möchte, kann stattdessen eine geführte Tour einplanen. Am Nachmittag die Küste von Dyrhólaey aus anschauen. In Reynisfjara die lokalen Strandwarnungen beachten und Abstand zur Brandung halten.',
-'Für die Aussichtspunkte am Fjaðrárgljúfur etwa eine Stunde einplanen. Nach der Fahrt über die Sanderebene startet am Besucherzentrum Skaftafell der Aufstieg zum Svartifoss. Für die Basaltsäulen und den Rückweg etwa zwei Stunden freihalten.',
+'Vormittags die geführte Katla-Tour ab Vík mit etwa drei Stunden einplanen. Danach Dyrhólaey und Reynisfjara. Den optionalen Abstecher zum Sólheimajökull nur bei genügend Zeit wählen. Strandwarnungen beachten.',
+'Am Morgen eine Stunde für den Canyon, dann zum gebuchten Treffpunkt der geführten Gletscherwanderung in Skaftafell. Rund drei bis vier Stunden reservieren. Als kostenlose Alternative die Wanderung zum Svartifoss aktivieren.',
 'Zuerst die kleinere Lagune Fjallsárlón besuchen. Anschliessend für Jökulsárlón und Diamond Beach zwei Stunden reservieren. Der Strand liegt auf der Meerseite der Brücke. Eine Bootstour als bezahltes Extra eintragen. Die zweite Nacht im selben Hotel hält den Nachmittag frei.',
-'Heute bleibt Zeit für einen Stopp, den das Wetter auf der Hinfahrt verhindert hat. In Vík Mittag essen und von der Kirche zum Meer schauen. Nachmittags Richtung Hella weiterfahren. Kein zusätzlicher langer Wanderweg eingeplant.',
-'Für das Bad in der Sky Lagoon in Kópavogur etwa zwei Stunden plus Umziehen einrechnen. Danach in Reykjavík an der Uferpromenade zur Skulptur Sun Voyager spazieren. Zum letzten Abendessen bietet sich der alte Hafen an.',
+'Puffertag für Wetter und verpasste Stopps. Über Vík zurück bis Selfoss. Bei gutem Wetter kann die Wanderung im Reykjadalur auf heute vorgezogen werden, um morgen mehr Zeit am Hafen zu haben.',
+'Früh ab Selfoss zum warmen Fluss im Reykjadalur. Etwa drei Stunden inklusive Baden. Danach nach Reykjavík und am Nachmittag zur Walbeobachtung ab dem alten Hafen. Rund drei Stunden und Zeit für den Check-in einplanen. Sky Lagoon als Alternative bei Ausfall.',
 'Die Abfahrtszeit ab Reykjavík vom Rückflug aus rückwärts planen. Neben der Fahrt noch Tanken, Mietwagenrückgabe, möglichen Shuttle und die Check-in-Empfehlung der Airline berücksichtigen. Bei frühem Flug das Gepäck am Vorabend packen.'
 ]
 const $=id=>document.getElementById(id)
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const money=x=>'CHF '+x.toLocaleString('de-CH',{maximumFractionDigits:2})
 const labels=['Flüge','Mietwagen inkl. Versicherung','Treibstoff, Parken und Gebühren','Verpflegung']
-const key='island-local-27-v2'
-let trip={base:[858,1000,230,1100],days:d.map(([title,time,b,ids,e,c],i)=>({hotel:h[e][0],cost:c,note:'',time,stops:ids.map(id=>({name:a[id][0],id,off:false,price:i===2?370:0}))}))}
+const key='island-blog-27-v3'
+let trip={base:[858,1000,230,1100],days:d.map(([title,time,b,ids,e,c],i)=>({hotel:h[e][0],cost:c,note:'',time,stops:ids.map(id=>({name:a[id][0],id,off:[7,21,62].includes(id),price:({27:370,64:200,65:400,66:10,67:180,68:300,62:190})[id]||0}))}))}
 
 function changed(){ $("incoming").hidden=true;
  $('shareStatus').textContent='Änderungen mit einem neuen Link weitergeben.'
@@ -43,7 +43,7 @@ function update(){
 }
 function route(i){
  if(i===2)return '<a href="https://trex.is/tour/landmannalaugar/" target="_blank">TREX · Hochlandbus prüfen ↗</a>'
- const stops=active(trip.days[i]).filter(x=>![60,61,63,7].includes(x.id)).map(x=>({17:'Skogar Museum',57:'Skaftafell Visitor Centre',44:'Thingvellir P1',30:'Fjadrargljufur Parking',53:'Jokulsarlon Main Parking'}[x.id]||x.name))
+ const stops=active(trip.days[i]).filter(x=>![60,61,63,7,68].includes(x.id)).map(x=>({65:'Katlatrack Vik',66:'Reykjadalur Hot Spring Thermal River Parking',17:'Skogar Museum',57:'Skaftafell Visitor Centre',44:'Thingvellir P1',30:'Fjadrargljufur Parking',53:'Jokulsarlon Main Parking'}[x.id]||x.name))
  const pts=[i?trip.days[i-1].hotel:h[0][0],...stops,trip.days[i].hotel].map(p=>encodeURIComponent(p+', Iceland'))
  let links=[]
  for(let j=0;j<pts.length-1;j+=4){
@@ -59,12 +59,31 @@ function card(i){
  <strong>TAG ${i+1}　/　${i<4?28+i+'. JULI':i-3+'. AUGUST'}</strong><h2>${d[i][0]}</h2><p>${tips[i]}</p>
  <label class="row">Fahrzeit (Schätzung)<input style="width:145px" data-path="${p}time" value="${safe(day.time)}"></label>
  <strong>Stopps · CHF für zwei</strong>
- ${day.stops.map((x,j)=>`<div class="row stop"><span class="${x.off?'cut':''}">${placePreview(x.name,x.id)}</span>${x.off?'':price(x.price,p+'stops.'+j+'.price')}<button onclick="toggleStop(${i},${j})">${x.off?'Zurück':'Streichen'}</button></div>`).join('')}
+ ${day.stops.map((x,j)=>`<div class="row stop"><span class="${x.off?'cut':''}">${placePreview(x.name,x.id)}</span>${x.off?money(x.price):price(x.price,p+'stops.'+j+'.price')}<button onclick="toggleStop(${i},${j})">${x.off?'Einplanen':'Streichen'}</button></div>`).join('')}
  <form class="row" onsubmit="addStop(event,${i})"><input required maxlength="140" aria-label="Neuer Stopp" placeholder="Ort oder Aktivität"><button>+ Hinzufügen</button></form>
  <p id="route${i}"></p>
  ${i<9?`<div id="hotel${i}"></div><label>Hotel und Zimmerpreis in CHF</label><div class="row"><input aria-label="Hotel" value="${safe(day.hotel)}" data-path="${p}hotel">${price(day.cost,p+'cost')}</div>`:'Rückflug ab Keflavík'}
  <label>Gemeinsame Notizen · Tag ${i+1}<textarea rows="3" placeholder="Name und Kommentar …" data-path="${p}note">${safe(day.note)}</textarea></label><strong id="sum${i}"></strong></div>`
 }
+
+function selectHotel(start,count,idx,cost){
+ for(let j=start;j<start+count;j++){trip.days[j].hotel=h[idx][0];trip.days[j].cost=cost}
+ render();changed()
+}
+function compare(){
+ const prices=[[8,500,631,9469184],[1,310,385,74431957],[9,255,318,4849923],[2,450,564,4346325],[10,520,649,9154340],[3,510,634,2917498]]
+ const date=j=>new Date(Date.UTC(2027,6,28+j)).toISOString().slice(0,10)
+ $('comparison').innerHTML=[[0,1,[8]],[1,2,[1,9]],[3,2,[2,10]],[5,2,[3]],[7,1,[9,1]],[8,1,[8]]].map(([i,n,opts])=>{
+ const fmt=j=>date(j).slice(5).split('-').reverse().join('.')
+ return '<h3>'+fmt(i)+' – '+fmt(i+n)+' · '+n+(n===1?' Nacht':' Nächte')+'</h3>'+opts.map(k=>{
+ const [,cost,usd,code]=prices.find(x=>x[0]===k)
+ const url='https://www.booking.com/searchresults.html?ss='+encodeURIComponent(h[k][0]+', Iceland')+'&checkin='+date(i)+'&checkout='+date(i+n)+'&group_adults=2&group_children=0&no_rooms=1&selected_currency=CHF'
+ return '<div class="box">'+hotelBox(k)+'<a target="_blank" href="https://www.vio.com/Hotel/'+code+'/en">Ø '+(k===3?'Juli':'August')+' USD '+usd+'</a> · '+money(cost)+' / Nacht · '+money(cost*n)+' gesamt<br><a target="_blank" href="'+url+'">Preis für unsere Daten prüfen ↗</a> <button onclick="selectHotel('+[i,n,k,cost].join(',')+')">Übernehmen</button></div>'
+ }).join('')
+ }).join('')
+}
+function hotelBox(k){return placePreview(h[k][0],hotelImages[k],true)}
+compare()
 function render(){
  $('days').innerHTML=trip.days.map((_,i)=>'<article id="day'+i+'">'+card(i)+'</article>').join('')
  $('expenses').innerHTML=labels.map((s,i)=>'<label class="row">'+s+price(trip.base[i],'base.'+i)+'</label>').join('')

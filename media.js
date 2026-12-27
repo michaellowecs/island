@@ -69,7 +69,7 @@ const media = {
   ]
 }
 const dailyImages={60:0,43:1,27:2,39:3,55:4,7:5,53:6,45:7}
-const hotelImages={1:'land',2:'kria',3:'foss',8:'sand'}
+const hotelImages={1:'land',2:'kria',3:'foss',8:'sand',9:'south',10:'katla'}
 function placePreview(name,id,hotel=false){
  const maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name+', Iceland')
  const locationIndex=dailyImages[id]
@@ -82,6 +82,8 @@ function placePreview(name,id,hotel=false){
  return '<div class="place">'+(src?'<a href="'+url+'" target="_blank"><img loading="lazy" referrerpolicy="no-referrer" alt="'+safe(name)+'" src="'+safe(src)+'"></a>':'')+'<div><strong>'+safe(name)+'</strong><br><a target="_blank" href="'+maps+'">Google Maps ↗</a>'+(url?' · <a target="_blank" href="'+url+'">'+(hotel?'Hotelwebsite':'Ortsinfo')+' ↗</a>':'')+credit+'</div></div>'
 }
 function hotelPreview(i){
- const day=trip.days[i],idx=d[i][4]
+ const day=trip.days[i],idx=h.findIndex(x=>x[0]===day.hotel)
  return placePreview(day.hotel,day.hotel===h[idx][0]?hotelImages[idx]:undefined,true)
 }
+
+Object.assign(media,{"64":["https://res.cloudinary.com/itb-database/image/upload/s--Ubj-P9tB--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/ServiceProviders/3cf220ffb40bdfe10895d8e1eace8830?v=1798355986","https://www.visitreykjanes.is/en/service/the-blue-lagoon"],"65":["https://katlatrack.is/wp-content/uploads/2018/10/katlatrack3.jpg","https://katlatrack.is/project/fasttrack-ice-cave-tour/"],"66":["https://res.cloudinary.com/itb-database/image/upload/s--fPIc76AG--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/Places/eacca7210f1754e9535af2b1e33f5670?v=1798359465","https://www.south.is/en/place/reykjadalur-valley"],"67":["https://elding.is/sites/default/files/styles/landscape_large/public/activity_photos/7579804.jpg?h=56d0ca2e&itok=g6Eq4kHD","https://elding.is/reykjavik-classic-whale-watching"],"68":["https://adventures.is/media/238442/m-glacier-wonders.jpg","https://adventures.is/iceland/day-tours/glacier-tours/glacier-tours-on-vatnajokull/glacier-wonders/"],"south":["https://hotelsouthcoast.is/wp-content/uploads/2019/04/sbt-600x380.jpg","https://hotelsouthcoast.is/"],"katla":["https://images.prismic.io/keahotels/Zov_2x5LeNNTw6Gy_DSCF5705.jpg?auto=format%2Ccompress&fit=max&w=800","https://www.keahotels.is/hotel-katla"]})
