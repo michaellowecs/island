@@ -44,3 +44,15 @@ function drawTimeline(){
  return timelineItem(i,day,time,v,title,info)
  }).join('')+'</ol>'+(extra.length?'<p>Eigene Ergänzung · noch einzuplanen · '+safe(extra.map(x=>x.name).join(', '))+'</p>':'')+'<div class="navlinks">'+route(i)+' <button onclick="document.getElementById(\'day'+i+'\').open=true;document.getElementById(\'day'+i+'\').scrollIntoView()">Tagesdetails ↓</button></div>'
 }
+
+function showComparison(blog){
+ for(const name of ['own','blog']){
+ const selected=(name==='blog')===blog
+ document.getElementById(name).hidden=!selected
+ document.getElementById(name+'Button').setAttribute('aria-pressed',String(selected))
+ }
+}
+document.getElementById('blogButton').onclick=()=>{location.hash='blog';showComparison(true)}
+document.getElementById('ownButton').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);showComparison(false)}
+window.addEventListener('hashchange',()=>showComparison(location.hash==='#blog'))
+showComparison(location.hash==='#blog')
