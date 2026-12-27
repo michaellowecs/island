@@ -8,7 +8,7 @@
  [],[],['Þingvellir','Geysir','Gullfoss','Kerið'],[],
  ['Seljalandsfoss und Gljúfrabúi','Skógafoss','Skógar · Torfhäuser und Kvernufoss','Sólheimajökull'],
  ['Reynisfjara','Dyrhólaey','Eldhraun','Fjaðrárgljúfur','Skaftafell · Svartifoss'],
- ['Fjallsárlón','Jökulsárlón','Diamond Beach','Vestrahorn'],['Vík'],['Reykjadalur','Gunnuhver','Brücke zwischen den Kontinenten'],[]
+ ['Fjallsárlón','Jökulsárlón','Diamond Beach','Vestrahorn'],['Vík','Reykjadalur'],['Gunnuhver','Brücke zwischen den Kontinenten'],[]
  ]
  let current=-1
  const reverse=([x,y])=>[y,x]

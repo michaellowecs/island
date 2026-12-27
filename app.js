@@ -8,7 +8,7 @@ const stopPrices={27:370,64:200,65:400,66:10,67:180,68:300,62:190,70:9,71:37,74:
 const optional=[65,68,67,62,64,72,78]
 const noHotel=h[0][0]
 const dayLabel=i=>21+i+'. Juli'
-let trip={city:true,base:[1088,1000,270,1100],days:d.map(([title,time,b,ids,e,c],i)=>({hotel:h[e][0],cost:c,note:'',time,stops:ids.map(id=>({name:a[id][0],id,off:optional.includes(id),price:stopPrices[id]||0}))}))}
+let trip={lastReykjavik:true,city:true,base:[1088,1000,270,1100],days:d.map(([title,time,b,ids,e,c],i)=>({hotel:h[e][0],cost:c,note:'',time,stops:ids.map(id=>({name:a[id][0],id,off:optional.includes(id)||i===8&&id===66,price:stopPrices[id]||0}))}))}
 
 function changed(){ $("incoming").hidden=true;
  $('shareStatus').textContent=''
@@ -100,7 +100,7 @@ function selectHotel(start,count,idx,cost){
 function compare(){
  const prices=[[11,340,428,1856403],[8,500,631,9469184],[1,310,385,74431957],[9,255,318,4849923],[2,450,564,4346325],[10,520,649,9154340],[3,510,634,2917498]]
  const date=j=>new Date(Date.UTC(2027,6,21+j)).toISOString().slice(0,10)
- $('comparison').innerHTML=[[0,2,[8]],[2,2,[1,9]],[4,1,[2,10]],[5,2,[3]],[7,1,[9,1]]].map(([i,n,opts])=>{
+ $('comparison').innerHTML=[[0,2,[8]],[2,2,[1,9]],[4,1,[2,10]],[5,2,[3]],[7,1,[8,9]]].map(([i,n,opts])=>{
  const fmt=j=>date(j).slice(5).split('-').reverse().join('.')
  return '<h3>'+fmt(i)+' – '+fmt(i+n)+' · '+n+(n===1?' Nacht':' Nächte')+'</h3>'+opts.map(k=>{
  const [,cost,usd,code]=prices.find(x=>x[0]===k)
@@ -173,7 +173,16 @@ $('sharePlan').onclick=async()=>{
 const freshPlan=JSON.stringify(trip)
 // Ältere Pläne auf die Reise vom 21. bis 30. Juli mit zwei Tagen in Reykjavík übertragen.
 function arrivalPlan(t){
- if(t.city)return t
+ if(t.lastReykjavik)return t
+ if(t.city){
+  const fresh=JSON.parse(freshPlan)
+  for(const i of [7,8]){
+   const old=t.days[i]
+   t.days[i]={...fresh.days[i],note:old.note,stops:[...fresh.days[i].stops,...old.stops.filter(x=>x.id===undefined)]}
+  }
+  t.lastReykjavik=true
+  return t
+ }
  const plan=JSON.parse(freshPlan)
  plan.base=t.base.map((x,i)=>i===0&&x===858||i===2&&x===230?plan.base[i]:x)
  const moved=[0,2,3,4,5,5,6,7,8,9]
@@ -181,7 +190,7 @@ function arrivalPlan(t){
   const target=plan.days[moved[i]]
   if(day.note)target.note+=(target.note?'\n':'')+day.note
   target.stops.push(...day.stops.filter(x=>x.id===undefined))
-  if([2,3,5,6,7].includes(i)&&day.hotel!==noHotel)Object.assign(target,{hotel:day.hotel,cost:day.cost})
+  if([2,3,5,6].includes(i)&&day.hotel!==noHotel)Object.assign(target,{hotel:day.hotel,cost:day.cost})
  })
  Object.assign(plan.days[0],{hotel:t.days[0].hotel,cost:t.days[0].cost})
  Object.assign(plan.days[1],{hotel:t.days[0].hotel,cost:t.days[0].cost})
