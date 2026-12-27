@@ -1,10 +1,9 @@
 // Erstellt Island-2027.kml und Tag-1.kml bis Tag-10.kml aus dem Reiseplan: node build-maps.cjs
 const fs=require('fs')
-const plan=files=>Function('document','window','$','location',files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+';return {a,h,d,routes,via,media,placeURL,hotelImages,variants,eat,meals,eatTags,eatURL}')
-const {a,h,d,routes,via,media,placeURL,hotelImages,variants,eat,meals,eatTags,eatURL}=plan(['data.js','media.js','routes.js','day4.js','food.js'])({}, {}, ()=>({}), {})
+const plan=files=>Function('document','window','$','location',files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+';return {a,h,d,routes,via,media,placeURL,hotelImages,variants,eat,meals,eatTags,eatURL,optional,extras}')
+const {a,h,d,routes,via,media,placeURL,hotelImages,variants,eat,meals,eatTags,eatURL,optional,extras}=plan(['data.js','media.js','routes.js','day4.js','food.js'])({}, {}, ()=>({}), {})
 const app=fs.readFileSync('app.js','utf8')
 const prices=Function('return '+app.match(/const stopPrices=(\{[^}]*\})/)[1])()
-const optional=JSON.parse(app.match(/const optional=(\[[^\]]*\])/)[1])
 const isOptional=(i,id)=>optional.includes(id)||i===8&&id===66
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;')
 const hm=m=>Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' min'
@@ -26,7 +25,6 @@ function content(i,v){
 }
 const folder=(name,body)=>`<Folder><name>${esc(name)}</name>${body}</Folder>`
 const food=keys=>keys.length?folder('Vegan essen und Kaffee',[...new Set(keys)].map(k=>{const x=eat[k];return mark((x.tag==='kaffee'?'☕ ':'🌱 ')+x.n,[eatTags[x.tag],x.text,x.time,x.site,eatURL(x)].join('\n'),x.tag==='kaffee'?'coffee':'food',x.lon,x.lat)}).join('')):''
-const extras=[['Strokkur','Tag 3 · im Geysirgebiet',-20.3005,64.312],['Öxarárfoss','Tag 3 · in Þingvellir',-21.118,64.266],['Silfra','Tag 3 · optional',-21.116,64.255],['Seltún','Optional · Reykjanes',-22.054,63.895],['Lava Show Vík','Vík · optional',-19.002,63.4177]]
 for(let i=0;i<10;i++){
  const [title,,from,,to]=d[i],r=routes[i]
  const ends=[...new Set([from,to])].map(k=>k?hotel(k):airport).join('')

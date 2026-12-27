@@ -5,7 +5,6 @@ const money=x=>'CHF '+x.toLocaleString('de-CH',{maximumFractionDigits:2})
 const labels=['Flüge','Hertz Toyota RAV4 · gesamte Reise','Treibstoff, Parken und Gebühren','Verpflegung']
 const key='island-blog-27-v3'
 const stopPrices={27:370,64:200,65:400,66:10,67:180,68:300,62:190,70:9,71:37,74:15,78:90,80:120,86:56,87:10}
-const optional=[65,68,67,62,64,72,78,86]
 const noHotel=h[0][0]
 const dayLabel=i=>21+i+'. Juli'
 let trip={plan4:'inseln',lastReykjavik:true,city:true,base:[1088,1000,270,1100],days:d.map(([title,time,b,ids,e,c],i)=>({hotel:h[e][0],cost:c,note:'',time,stops:ids.map(id=>({name:a[id][0],id,off:optional.includes(id)||i===8&&id===66||i===3&&!variants[0].ids.includes(id),price:stopPrices[id]||0}))}))}
