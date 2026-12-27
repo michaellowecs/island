@@ -71,7 +71,7 @@ const media = {
 const dailyImages={60:0,43:1,27:2,39:3,55:4,7:5,53:6,45:7}
 const hotelImages={1:'land',2:'kria',3:'foss',8:'sand',9:'south',10:'katla'}
 function placePreview(name,id,hotel=false){
- const maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name+', Iceland')
+ const maps=placeURL(name,id)
  const locationIndex=dailyImages[id]
  const local=locationIndex!==undefined
  const src=local?'images/'+locationIndex+'.jpg':media[id]?.[0]
@@ -79,7 +79,7 @@ function placePreview(name,id,hotel=false){
  const author={26:'Robert Lukeman · CC0',28:'Unukorno · CC BY 4.0',30:'Guillaume Baviere · CC BY 2.0'}[id]
  let credit=''
  if(author)credit='<small><a target="_blank" href="https://commons.wikimedia.org/wiki/File:'+src.split('/').pop()+'">'+author.split(' · ')[0]+'</a> · <a href="https://creativecommons.org/'+({26:'publicdomain/zero/1.0',28:'licenses/by/4.0',30:'licenses/by/2.0'}[id])+'/">'+author.split(' · ')[1]+'</a></small>'
- return '<div class="place">'+(src?'<a href="'+url+'" target="_blank"><img loading="lazy" referrerpolicy="no-referrer" alt="'+safe(name)+'" src="'+safe(src)+'"></a>':'')+'<div><strong>'+safe(name)+'</strong><br><a target="_blank" href="'+maps+'">Google Maps ↗</a>'+(url?' · <a target="_blank" href="'+url+'">'+(hotel?'Hotelwebsite':'Ortsinfo')+' ↗</a>':'')+credit+'</div></div>'
+ return '<div class="place">'+(src?'<a href="'+url+'" target="_blank"><img loading="lazy" referrerpolicy="no-referrer" alt="'+safe(name)+'" src="'+safe(src)+'"></a>':'')+'<div><strong>'+safe(name)+'</strong><br><a target="_blank" href="'+maps+'">Ort in Maps ↗</a>'+(url?' · <a target="_blank" href="'+url+'">'+(hotel?'Hotelwebsite':'Ortsinfo')+' ↗</a>':'')+credit+'</div></div>'
 }
 function hotelPreview(i){
  const day=trip.days[i],idx=h.findIndex(x=>x[0]===day.hotel)
@@ -87,3 +87,21 @@ function hotelPreview(i){
 }
 
 Object.assign(media,{"64":["https://res.cloudinary.com/itb-database/image/upload/s--Ubj-P9tB--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/ServiceProviders/3cf220ffb40bdfe10895d8e1eace8830?v=1798355986","https://www.visitreykjanes.is/en/service/the-blue-lagoon"],"65":["https://katlatrack.is/wp-content/uploads/2018/10/katlatrack3.jpg","https://katlatrack.is/project/fasttrack-ice-cave-tour/"],"66":["https://res.cloudinary.com/itb-database/image/upload/s--fPIc76AG--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/Places/eacca7210f1754e9535af2b1e33f5670?v=1798359465","https://www.south.is/en/place/reykjadalur-valley"],"67":["https://elding.is/sites/default/files/styles/landscape_large/public/activity_photos/7579804.jpg?h=56d0ca2e&itok=g6Eq4kHD","https://elding.is/reykjavik-classic-whale-watching"],"68":["https://adventures.is/media/238442/m-glacier-wonders.jpg","https://adventures.is/iceland/day-tours/glacier-tours/glacier-tours-on-vatnajokull/glacier-wonders/"],"south":["https://hotelsouthcoast.is/wp-content/uploads/2019/04/sbt-600x380.jpg","https://hotelsouthcoast.is/"],"katla":["https://images.prismic.io/keahotels/Zov_2x5LeNNTw6Gy_DSCF5705.jpg?auto=format%2Ccompress&fit=max&w=800","https://www.keahotels.is/hotel-katla"]})
+
+function placeURL(name,id){
+ const q=({44:'Þingvellir National Park',41:'Geysir Haukadalur',55:'Reynisfjara Beach',52:'Diamond Beach Jökulsárlón',65:'Katlatrack Vík',66:'Reykjadalur Hot Spring Thermal River',67:'Elding Whale Watching Reykjavík',68:'Skaftafell Visitor Centre'})[id]||name
+ return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', Iceland')
+}
+function listPlaces(){
+ const link=(name,id)=>'<a target="_blank" rel="noopener" href="'+placeURL(name,id)+'">'+safe(name)+' ↗</a>'
+ const hotels=[...new Set(trip.days.slice(0,9).map(x=>x.hotel.trim()).filter(Boolean))]
+ const options=[1,2,3,8,9,10].map(i=>h[i][0]).filter(x=>!hotels.includes(x))
+ let list='<h3>Hotels</h3>'+hotels.map(x=>link(x)).join('')
+ if(options.length)list+='<h3>Hotelalternativen</h3>'+options.map(x=>link(x)).join('')
+ trip.days.forEach((day,i)=>{
+ if(!day.stops.length)return
+ list+='<h3>Tag '+(i+1)+' · '+d[i][0]+'</h3>'+day.stops.map(x=>link(x.name+(x.off?' (optional)':''),x.id).replace(encodeURIComponent(' (optional), Iceland'),encodeURIComponent(', Iceland'))).join('')
+ })
+ const out=$('savedPlaces')
+ if(out.dataset.last!==list){out.innerHTML=list;out.dataset.last=list}
+}

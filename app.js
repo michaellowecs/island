@@ -25,6 +25,7 @@ function changed(){ $("incoming").hidden=true;
 }
 function active(day){return day.stops.filter(x=>!x.off)}
 function update(){
+ listPlaces()
  let rooms=0,extras=0
  const report=trip.days.map((day,i)=>{
  rooms+=day.cost

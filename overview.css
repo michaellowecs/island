@@ -78,3 +78,8 @@ nav button{font-size:13px;margin:0}
 .navlinks{margin:8px 0;display:flex;gap:5px;flex-wrap:wrap}
 .amt{width:126px}
 @media(max-width:760px){.amt{width:auto}.quick a{padding:4px 6px}.day summary .when{grid-column:2}.day summary .night{grid-row:3}}
+
+#savedPlaces a{display:inline-block;background:#e6f3ef;color:#125e54;padding:9px 13px;margin:2px 6px 4px 0;border-radius:10px;text-decoration:none}
+#savedPlaces a:hover{background:#c8e6db}
+#savedPlaces h3{font-size:15px;margin:16px 0 5px}
+@media(max-width:480px){nav a{margin-right:6px;font-size:12px}nav button{font-size:12px;padding:7px}}
