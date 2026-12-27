@@ -60,7 +60,7 @@ function update(){
  $('distance').textContent=routes.reduce((n,r)=>n+(r?.km||0),0).toLocaleString('de-CH')+' km'
  if(window.refreshRoadLinks)window.refreshRoadLinks()
  $('breakdown').textContent='Hotels '+money(rooms)+' · Stopps und Bus '+money(extras)+' · Gesamt '+money(total)+' · pro Person '+money(total/2)
- $('plan').value=['Bitte prüfe Route, Fahrzeiten, Hotel- und Flugpreise für zwei Erwachsene, 21.07.–30.07.2027. Icelandair FI569 ab Zürich 14:00 Uhr, Landung in Keflavík 16:00 Uhr, Hertz RAV4, selbstständige Ausflüge bevorzugt, Mietwagenrückgabe 29.07. gegen 21:30 Uhr, Rückflug FI570 am 30.07. um 01:05 Uhr, erste zwei Nächte Reykjavík, moderne Unterkünfte. Berücksichtige die Tageskommentare und berechne die Gesamtkosten neu.',...report,labels.map((x,i)=>x+' '+money(trip.base[i])).join(', '),$('breakdown').textContent].join('\n\n')
+ $('plan').value=['Bitte prüfe Route, Fahrzeiten, Hotel- und Flugpreise für zwei Erwachsene, 21.07.–30.07.2027. Icelandair FI569 ab Zürich 14:00 Uhr, Landung in Keflavík 16:00 Uhr, Hertz RAV4, selbstständige Ausflüge bevorzugt, Mietwagenrückgabe 29.07. gegen 21:30 Uhr, Rückflug FI570 am 30.07. um 01:05 Uhr, erste zwei Nächte Reykjavík, moderne Unterkünfte, vegane und laktosefreie Küche, guter Kaffee. Berücksichtige die Tageskommentare und berechne die Gesamtkosten neu.',...report,labels.map((x,i)=>x+' '+money(trip.base[i])).join(', '),$('breakdown').textContent].join('\n\n')
 
 }
 function gm(label,url){

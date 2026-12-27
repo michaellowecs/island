@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Tag 2 · Zu Fuss · 22. Juli 2027</name><Style id="stop"><IconStyle><color>ff917309</color><Icon><href>https://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href></Icon></IconStyle></Style><Style id="hotel"><IconStyle><color>ff233ac2</color><Icon><href>https://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href></Icon></IconStyle></Style><Style id="extra"><IconStyle><color>ff9d4281</color><Icon><href>https://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href></Icon></IconStyle></Style><Style id="airport"><IconStyle><color>ff533825</color><Icon><href>https://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href></Icon></IconStyle></Style><Style id="road"><LineStyle><color>ff687b08</color><width>5</width></LineStyle></Style><Folder><name>Tag 2 · Reykjavík</name><Placemark><name>T2 · Hallgrímskirkja</name><description>22.07.2027 · Zu Fuss
+<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Tag 2 · Zu Fuss · 22. Juli 2027</name><Style id="stop"><IconStyle><color>ff917309</color><Icon><href>https://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href></Icon></IconStyle></Style><Style id="hotel"><IconStyle><color>ff233ac2</color><Icon><href>https://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href></Icon></IconStyle></Style><Style id="extra"><IconStyle><color>ff9d4281</color><Icon><href>https://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href></Icon></IconStyle></Style><Style id="food"><IconStyle><color>ff2a9a4c</color><Icon><href>https://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href></Icon></IconStyle></Style><Style id="coffee"><IconStyle><color>ff214a7a</color><Icon><href>https://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href></Icon></IconStyle></Style><Style id="airport"><IconStyle><color>ff533825</color><Icon><href>https://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href></Icon></IconStyle></Style><Style id="road"><LineStyle><color>ff687b08</color><width>5</width></LineStyle></Style><Folder><name>Tag 2 · Reykjavík</name><Placemark><name>T2 · Hallgrímskirkja</name><description>22.07.2027 · Zu Fuss
 Ein ganzer Tag in der Stadt, das Auto bleibt stehen. Am Vormittag mit dem Lift auf den Turm der Hallgrímskirkja, danach über die Regenbogenstrasse ans Wasser und zur Harpa. Der Nachmittag gehört dem alten Hafen. Walbeobachtung, Sky Lagoon oder Perlan könnt ihr bei Lust dazunehmen.
 https://www.google.com/maps/search/?api=1&amp;query=Hallgr%C3%ADmskirkja%2C%20Iceland</description><styleUrl>#stop</styleUrl><Point><coordinates>-21.927,64.142,0</coordinates></Point></Placemark><Placemark><name>T2 · Regenbogenstrasse und Laugavegur</name><description>22.07.2027 · Zu Fuss
 Ein ganzer Tag in der Stadt, das Auto bleibt stehen. Am Vormittag mit dem Lift auf den Turm der Hallgrímskirkja, danach über die Regenbogenstrasse ans Wasser und zur Harpa. Der Nachmittag gehört dem alten Hafen. Walbeobachtung, Sky Lagoon oder Perlan könnt ihr bei Lust dazunehmen.
@@ -26,4 +26,36 @@ Ein ganzer Tag in der Stadt, das Auto bleibt stehen. Am Vormittag mit dem Lift a
 https://perlan.is/
 https://www.google.com/maps/search/?api=1&amp;query=Perlan%2C%20Iceland</description><styleUrl>#extra</styleUrl><Point><coordinates>-21.919,64.129,0</coordinates></Point></Placemark><Placemark><name>Sand Hotel Reykjavík</name><description>21.–23.07. und 28.–29.07. · ca. CHF 500 pro Doppelzimmer und Nacht
 https://www.keahotels.is/sand-hotel
-https://www.google.com/maps/search/?api=1&amp;query=Sand%20Hotel%20Reykjav%C3%ADk%2C%20Iceland</description><styleUrl>#hotel</styleUrl><Point><coordinates>-21.927,64.145,0</coordinates></Point></Placemark></Folder></Document></kml>
+https://www.google.com/maps/search/?api=1&amp;query=Sand%20Hotel%20Reykjav%C3%ADk%2C%20Iceland</description><styleUrl>#hotel</styleUrl><Point><coordinates>-21.927,64.145,0</coordinates></Point></Placemark></Folder><Folder><name>Vegan essen und Kaffee</name><Placemark><name>☕ Plantan Kaffihús</name><description>☕ Guter Kaffee
+Hausgemachtes Gebäck und Kaffee aus einer Rösterei in Reykjavík. Laut Reiseführern komplett vegan, mit Pflanzenmilch.
+Di–Fr 08:00–17:00, Sa/So ab 09:00, Mo zu
+https://www.plantankaffihus.is/
+https://www.google.com/maps/search/?api=1&amp;query=Plantan%20Kaffih%C3%BAs%2C%20Nj%C3%A1lsgata%2064%2C%20Reykjavik%2C%20Iceland</description><styleUrl>#coffee</styleUrl><Point><coordinates>-21.9205,64.1425,0</coordinates></Point></Placemark><Placemark><name>☕ Reykjavík Roasters</name><description>☕ Guter Kaffee
+Eigene Rösterei und Handfilter nahe der Hallgrímskirkja. In mehreren Führern die Top-Empfehlung für Kaffee. Nach Hafermilch fragen.
+Täglich 08:00–17:00
+https://reykjavikroasters.is/
+https://www.google.com/maps/search/?api=1&amp;query=Reykjavik%20Roasters%2C%20K%C3%A1rast%C3%ADgur%201%2C%20Iceland</description><styleUrl>#coffee</styleUrl><Point><coordinates>-21.9266,64.1436,0</coordinates></Point></Placemark><Placemark><name>☕ Café Babalú</name><description>☕ Guter Kaffee
+Buntes Café an der Regenbogenstrasse mit Pflanzenmilch und veganen Optionen.
+Täglich 08:30–19:00
+https://specialtyatlas.com/blog/specialty-coffee-in-reykjavik/
+https://www.google.com/maps/search/?api=1&amp;query=Caf%C3%A9%20Babal%C3%BA%2C%20Sk%C3%B3lav%C3%B6r%C3%B0ust%C3%ADgur%2022%2C%20Reykjavik%2C%20Iceland</description><styleUrl>#coffee</styleUrl><Point><coordinates>-21.9302,64.1441,0</coordinates></Point></Placemark><Placemark><name>🌱 Chickpea</name><description>🌱 Vegetarisch mit veganen Gerichten
+Vegetarisches Lokal mit Falafel im Fladenbrot oder als Bowl. Sauce ohne Milch verlangen.
+Täglich 10:00–20:00 (OpenStreetMap)
+https://veggiesabroad.com/iceland-vegan-guide-where-to-eat-stay/
+https://www.google.com/maps/search/?api=1&amp;query=Chickpea%2C%20Hallveigarst%C3%ADgur%201%2C%20Reykjavik%2C%20Iceland</description><styleUrl>#food</styleUrl><Point><coordinates>-21.9341,64.1457,0</coordinates></Point></Placemark><Placemark><name>🌱 Garðurinn</name><description>🌱 Vegetarisch mit veganen Gerichten
+Vegetarisches Familienlokal. Suppe und Tagesgericht wechseln, meist gibt es eine vegane Variante.
+Mo–Fr ab 11:00, bis 18:30 (Mi 17:00), Sa 12:00–17:00, So zu
+https://heart-garden.is/
+https://www.google.com/maps/search/?api=1&amp;query=Gar%C3%B0urinn%2C%20Klapparst%C3%ADgur%2037%2C%20Reykjavik%2C%20Iceland</description><styleUrl>#food</styleUrl><Point><coordinates>-21.9297,64.1448,0</coordinates></Point></Placemark><Placemark><name>☕ Hygge kaffi og bakarí</name><description>☕ Guter Kaffee
+Spezialitätenkaffee und Bäckerei beim Hafenquartier Grandi. In OpenStreetMap mit veganem Angebot eingetragen, Details vor Ort fragen.
+Täglich 08:00–17:00
+https://specialtyatlas.com/blog/specialty-coffee-in-reykjavik/
+https://www.google.com/maps/search/?api=1&amp;query=Hygge%20kaffi%20og%20bakar%C3%AD%2C%20Seljavegur%202%2C%20Reykjavik%2C%20Iceland</description><styleUrl>#coffee</styleUrl><Point><coordinates>-21.9526,64.1517,0</coordinates></Point></Placemark><Placemark><name>🌱 Vegan World Peace</name><description>🌱 Komplett vegan
+Alles pflanzlich. Asiatische Küche mit Pho, Mapo-Tofu und Dumplings.
+Mo–Sa 11:00–20:30, So ab 16:00
+https://veganworldpeace.is/
+https://www.google.com/maps/search/?api=1&amp;query=Vegan%20World%20Peace%2C%20A%C3%B0alstr%C3%A6ti%202%2C%20Reykjavik%2C%20Iceland</description><styleUrl>#food</styleUrl><Point><coordinates>-21.9417,64.1485,0</coordinates></Point></Placemark><Placemark><name>🌱 Mama Reykjavík</name><description>🌱 Komplett vegan
+Alles pflanzlich. Eintöpfe wie Linsen-Dhal, Curry und Chili für je 4’190 ISK (ca. CHF 26).
+Täglich 11:30–20:30
+https://mama.is/
+https://www.google.com/maps/search/?api=1&amp;query=Mama%20Reykjavik%2C%20Bankastr%C3%A6ti%202%2C%20Iceland</description><styleUrl>#food</styleUrl><Point><coordinates>-21.9357,64.1468,0</coordinates></Point></Placemark></Folder></Document></kml>

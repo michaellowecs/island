@@ -41,6 +41,14 @@
  mark(p,title,endpoint,j)
  })
  })
+ routes.forEach((_,j)=>{
+ if(i!==-1&&i!==j)return
+ for(const k of dayFood(j)){
+ const x=eat[k]
+ L.circleMarker([x.lat,x.lon],{radius:6,color:'white',weight:2,fillColor:x.tag==='kaffee'?'#7a4a21':'#4c9a2a',fillOpacity:1}).addTo(layer).bindTooltip((x.tag==='kaffee'?'☕ ':'🌱 ')+x.n).bindPopup('<strong>'+safe(x.n)+'</strong><br>'+safe(x.text)+'<br>'+gm('Google Maps',eatURL(x)))
+ if(i!==-1)bounds.extend([x.lat,x.lon])
+ }
+ })
  for(const {p,title,hotel,days} of markers.values()){
  const pos=reverse(p)
  const marker=L.circleMarker(pos,{radius:hotel?8:6,color:'white',weight:2,fillColor:hotel?'#c65a17':'#113e54',fillOpacity:1}).addTo(layer)

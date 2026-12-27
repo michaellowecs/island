@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Tag 6 · 223 km · ca. 3 h 26 min · 26. Juli 2027</name><Style id="stop"><IconStyle><color>ff917309</color><Icon><href>https://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href></Icon></IconStyle></Style><Style id="hotel"><IconStyle><color>ff233ac2</color><Icon><href>https://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href></Icon></IconStyle></Style><Style id="extra"><IconStyle><color>ff9d4281</color><Icon><href>https://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href></Icon></IconStyle></Style><Style id="airport"><IconStyle><color>ff533825</color><Icon><href>https://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href></Icon></IconStyle></Style><Style id="road"><LineStyle><color>ff687b08</color><width>5</width></LineStyle></Style><Folder><name>Tag 6 · Schwarze Strände, Canyon und Skaftafell</name><Placemark><name>T6 · Katla-Eishöhle · Tour ab Vík (optional)</name><description>26.07.2027 · 3½–4 h
+<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Tag 6 · 223 km · ca. 3 h 26 min · 26. Juli 2027</name><Style id="stop"><IconStyle><color>ff917309</color><Icon><href>https://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href></Icon></IconStyle></Style><Style id="hotel"><IconStyle><color>ff233ac2</color><Icon><href>https://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href></Icon></IconStyle></Style><Style id="extra"><IconStyle><color>ff9d4281</color><Icon><href>https://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href></Icon></IconStyle></Style><Style id="food"><IconStyle><color>ff2a9a4c</color><Icon><href>https://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href></Icon></IconStyle></Style><Style id="coffee"><IconStyle><color>ff214a7a</color><Icon><href>https://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href></Icon></IconStyle></Style><Style id="airport"><IconStyle><color>ff533825</color><Icon><href>https://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href></Icon></IconStyle></Style><Style id="road"><LineStyle><color>ff687b08</color><width>5</width></LineStyle></Style><Folder><name>Tag 6 · Schwarze Strände, Canyon und Skaftafell</name><Placemark><name>T6 · Katla-Eishöhle · Tour ab Vík (optional)</name><description>26.07.2027 · 3½–4 h
 Richtwert für zwei CHF 400
 Früh an den Reynisfjara, bevor die Reisebusse kommen, danach hinauf nach Dyrhólaey. Strandwarnungen beachten. Auf dem Weg nach Osten kurz am Lavafeld Eldhraun halten, das Moos nicht betreten. Eine Stunde für den Canyon Fjaðrárgljúfur, danach ab Skaftafell zum Svartifoss wandern. Der Tag ist gut gefüllt, abends bleibt es aber bis etwa 23 Uhr hell. Bei Müdigkeit den Lehrpfad S1 weglassen.
 https://katlatrack.is/project/fasttrack-ice-cave-tour/
@@ -26,4 +26,24 @@ https://www.google.com/maps/search/?api=1&amp;query=Skaftafell%20Visitor%20Centr
 https://www.hotelkria.is/
 https://www.google.com/maps/search/?api=1&amp;query=H%C3%B3tel%20Kr%C3%ADa%2C%20Iceland</description><styleUrl>#hotel</styleUrl><Point><coordinates>-18.995,63.418,0</coordinates></Point></Placemark><Placemark><name>Fosshotel Glacier Lagoon</name><description>26.–28.07. · ca. CHF 510 pro Doppelzimmer und Nacht
 https://www.islandshotel.is/hotels-in-iceland/fosshotel-glacier-lagoon
-https://www.google.com/maps/search/?api=1&amp;query=Fosshotel%20Glacier%20Lagoon%2C%20Iceland</description><styleUrl>#hotel</styleUrl><Point><coordinates>-16.608,63.9,0</coordinates></Point></Placemark></Folder></Document></kml>
+https://www.google.com/maps/search/?api=1&amp;query=Fosshotel%20Glacier%20Lagoon%2C%20Iceland</description><styleUrl>#hotel</styleUrl><Point><coordinates>-16.608,63.9,0</coordinates></Point></Placemark></Folder><Folder><name>Vegan essen und Kaffee</name><Placemark><name>☕ Lava Café</name><description>☕ Guter Kaffee
+Hafer-, Soja- und Mandelmilch ohne Aufpreis. Dazu veganer Bagel, Pastasalat und Kuchen.
+Täglich 09:00–17:00
+https://www.happycow.net/reviews/lava-cafe-vik-381207
+https://www.google.com/maps/search/?api=1&amp;query=Lava%20Caf%C3%A9%2C%20Austurvegur%2020%2C%20V%C3%ADk%2C%20Iceland</description><styleUrl>#coffee</styleUrl><Point><coordinates>-18.9992,63.4173,0</coordinates></Point></Placemark><Placemark><name>🌱 The Soup Company</name><description>🌱 Vegane Optionen
+Meist eine vegane Suppe auf der Karte. Günstig und schnell.
+Ca. 11:30–21:00, vor Ort prüfen
+https://icelandwithaview.com/restaurants-in-vik/
+https://www.google.com/maps/search/?api=1&amp;query=The%20Soup%20Company%2C%20V%C3%ADkurbraut%205%2C%20V%C3%ADk%2C%20Iceland</description><styleUrl>#food</styleUrl><Point><coordinates>-19.01,63.4185,0</coordinates></Point></Placemark><Placemark><name>🌱 Smiðjan Brugghús</name><description>🌱 Vegane Optionen
+Brauereilokal mit veganem Burger. Sauce und Käse ausdrücklich vegan bestellen.
+12:00–22:00, Küche bis 21:00
+https://smidjanbrugghus.is/
+https://www.google.com/maps/search/?api=1&amp;query=Smi%C3%B0jan%20Bruggh%C3%BAs%2C%20V%C3%ADk%2C%20Iceland</description><styleUrl>#food</styleUrl><Point><coordinates>-19.0106,63.4173,0</coordinates></Point></Placemark><Placemark><name>🌱 Systrakaffi</name><description>🌱 Vegane Optionen
+Gemüsepizza 3’350 ISK (ca. CHF 21), auf Wunsch vegan. Süsskartoffelsuppe mit Kokosmilch als Alternative. Nach Pflanzenmilch zum Kaffee fragen.
+Täglich 12:00–21:00
+https://www.systrakaffi.is/matsedill/
+https://www.google.com/maps/search/?api=1&amp;query=Systrakaffi%2C%20Kirkjub%C3%A6jarklaustur%2C%20Iceland</description><styleUrl>#food</styleUrl><Point><coordinates>-18.0475,63.7904,0</coordinates></Point></Placemark><Placemark><name>🌱 Restaurant im Fosshotel</name><description>🌱 Vegane Optionen
+Vegan klar markiert: Pilzsuppe, Blumenkohl mit Linsen oder Gerstenrisotto für je 6’200 ISK (ca. CHF 39). Veganes 3-Gang-Menü 10’500 ISK. Laktose ist ebenfalls gekennzeichnet.
+18:00–21:00
+https://www.islandshotel.is/hotels-in-iceland/fosshotel-glacier-lagoon/restaurant/
+https://www.google.com/maps/search/?api=1&amp;query=Fosshotel%20Glacier%20Lagoon%2C%20Iceland</description><styleUrl>#food</styleUrl><Point><coordinates>-16.608,63.9,0</coordinates></Point></Placemark></Folder></Document></kml>
