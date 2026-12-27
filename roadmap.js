@@ -5,11 +5,11 @@
  }).addTo(map)
  const layer=L.layerGroup().addTo(map)
  const names=[
- [],['Þingvellir','Geysir','Gullfoss'],[],
- ['Seljalandsfoss und Gljúfrabúi','Skógafoss','Skógar · Kvernufoss'],
+ [],['Þingvellir','Geysir','Gullfoss','Kerið'],[],
+ ['Seljalandsfoss und Gljúfrabúi','Skógafoss','Skógar · Torfhäuser und Kvernufoss'],
  ['Sólheimajökull','Dyrhólaey','Reynisfjara'],
- ['Fjaðrárgljúfur','Skaftafell · Svartifoss'],
- ['Fjallsárlón','Jökulsárlón','Diamond Beach'],['Vík'],['Reykjadalur','Alter Hafen'],[]
+ ['Eldhraun','Fjaðrárgljúfur','Skaftafell · Svartifoss'],
+ ['Fjallsárlón','Jökulsárlón','Diamond Beach','Vestrahorn'],['Vík'],['Reykjadalur','Alter Hafen','Gunnuhver','Brücke zwischen den Kontinenten'],[]
  ]
  let current=-1
  const reverse=([x,y])=>[y,x]

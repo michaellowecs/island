@@ -127,3 +127,5 @@ nav button{font-size:13px;margin:0}
 .decision p{margin:4px 0;font-size:14px}
 #saving{color:#126660}
 #blog details summary{font-weight:700;padding:14px 0}
+#timeline .origin.video{background:#fde8e4;color:#8f2c17}
+[hidden]{display:none!important}
