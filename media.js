@@ -68,7 +68,7 @@ const media = {
     "https://www.hotelkria.is/"
   ]
 }
-const dailyImages={60:0,43:1,27:2,39:3,55:4,7:5,53:6,45:7,71:10,74:11}
+const dailyImages={60:0,43:1,27:2,39:3,55:4,7:5,53:6,45:7,71:10,74:11,79:12,77:13}
 const hotelImages={1:'land',2:'kria',3:'foss',8:'sand',9:'south',10:'katla',11:'aurora'}
 function placePreview(name,id,hotel=false){
  const maps=placeURL(name,id)
@@ -84,19 +84,19 @@ function placePreview(name,id,hotel=false){
 }
 function hotelPreview(i){
  const day=trip.days[i],idx=h.findIndex(x=>x[0]===day.hotel)
- return placePreview(day.hotel,day.hotel===h[idx][0]?hotelImages[idx]:undefined,true)
+ return placePreview(day.hotel,idx>=0?hotelImages[idx]:undefined,true)
 }
 
 Object.assign(media,{"64":["https://res.cloudinary.com/itb-database/image/upload/s--Ubj-P9tB--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/ServiceProviders/3cf220ffb40bdfe10895d8e1eace8830?v=1798355986","https://www.visitreykjanes.is/en/service/the-blue-lagoon"],"65":["https://katlatrack.is/wp-content/uploads/2018/10/katlatrack3.jpg","https://katlatrack.is/project/fasttrack-ice-cave-tour/"],"66":["https://res.cloudinary.com/itb-database/image/upload/s--fPIc76AG--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/Places/eacca7210f1754e9535af2b1e33f5670?v=1798359465","https://www.south.is/en/place/reykjadalur-valley"],"67":["https://elding.is/sites/default/files/styles/landscape_large/public/activity_photos/7579804.jpg?h=56d0ca2e&itok=g6Eq4kHD","https://elding.is/reykjavik-classic-whale-watching"],"68":["https://adventures.is/media/238442/m-glacier-wonders.jpg","https://adventures.is/iceland/day-tours/glacier-tours/glacier-tours-on-vatnajokull/glacier-wonders/"],"south":["https://hotelsouthcoast.is/wp-content/uploads/2019/04/sbt-600x380.jpg","https://hotelsouthcoast.is/"],"katla":["https://images.prismic.io/keahotels/Zov_2x5LeNNTw6Gy_DSCF5705.jpg?auto=format%2Ccompress&fit=max&w=800","https://www.keahotels.is/hotel-katla"]})
 
 function placeURL(name,id){
- const q=({44:'Þingvellir National Park',41:'Geysir Haukadalur',55:'Reynisfjara Beach',52:'Diamond Beach Jökulsárlón',65:'Katlatrack Vík',66:'Reykjadalur Hot Spring Thermal River',67:'Elding Whale Watching Reykjavík',68:'Skaftafell Visitor Centre',70:'Kerid Crater',71:'Skogar Museum',72:'Solheimasandur Plane Wreck Parking',73:'Eldhraun Lava Field',74:'Viking Cafe Stokksnes',75:'Bridge Between Continents',76:'Gunnuhver'})[id]||name
+ const q=({44:'Þingvellir National Park',41:'Geysir Haukadalur',55:'Reynisfjara Beach',52:'Diamond Beach Jökulsárlón',65:'Katlatrack Vík',66:'Reykjadalur Hot Spring Thermal River',67:'Elding Whale Watching Reykjavík',68:'Skaftafell Visitor Centre',70:'Kerid Crater',71:'Skogar Museum',72:'Solheimasandur Plane Wreck Parking',73:'Eldhraun Lava Field',74:'Viking Cafe Stokksnes',75:'Bridge Between Continents',76:'Gunnuhver',77:'Sun Voyager',78:'Perlan',79:'Rainbow Street Reykjavik'})[id]||name
  return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', Iceland')
 }
 function listPlaces(){
  const link=(name,id)=>'<a target="_blank" rel="noopener" href="'+placeURL(name,id)+'">'+safe(name)+' ↗</a>'
- const hotels=[...new Set(trip.days.slice(0,9).map(x=>x.hotel.trim()).filter(Boolean))]
- const options=[1,2,3,8,9,10,11].map(i=>h[i][0]).filter(x=>!hotels.includes(x))
+ const hotels=[...new Set(trip.days.slice(0,9).map(x=>x.hotel.trim()).filter(x=>x&&x!==noHotel))]
+ const options=[1,2,3,8,9,10].map(i=>h[i][0]).filter(x=>!hotels.includes(x))
  let list='<h3>Hotels</h3>'+hotels.map(x=>link(x)).join('')
  if(options.length)list+='<h3>Hotelalternativen</h3>'+options.map(x=>link(x)).join('')
  trip.days.forEach((day,i)=>{
@@ -111,3 +111,4 @@ media.aurora=['https://cdn.sanity.io/images/zabp9mt6/production/6f68f16c1f95fe33
 
 media[69]=['images/8.jpg','https://www.google.com/maps/search/?api=1&query=Old+Harbour+Reykjavik']
 Object.assign(media,{"70":["https://res.cloudinary.com/itb-database/image/upload/s--ODaVhb6J--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/Places/pvik0gjvd6zz9xouhxwx","https://www.south.is/en/place/kerid-crater"],"71":["images/10.jpg","https://www.skogasafn.is/"],"72":["https://res.cloudinary.com/itb-database/image/upload/s--BYFQuzB---/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/Places/aigb50kxvjr5qkt8t8yh","https://www.south.is/en/place/solheimasandur"],"73":["https://res.cloudinary.com/itb-database/image/upload/s--VHXj0Cl9--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/Places/efvhat4kgofhaor5ldf6","https://www.south.is/en/place/skaftareldahraun-lava-field"],"74":["images/11.jpg","https://www.visiticeland.com/things-to-do/viking-cafe-guesthouse/"],"75":["https://res.cloudinary.com/itb-database/image/upload/s--cQaNXiUl--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/Places/pvvvntjzbn0rpsxmqybo","https://www.visitreykjanes.is/en/place/bridge-between-continents"],"76":["https://res.cloudinary.com/itb-database/image/upload/s--aDv2d21B--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/Places/euzq7oum3bhgsspqqtfd","https://www.visitreykjanes.is/en/place/gunnuhver"]})
+Object.assign(media,{77:['images/13.jpg','https://en.wikipedia.org/wiki/Sun_Voyager'],78:['https://hosted.blobify.io/perlan/spaces/main/assets/media/ast_6gZR4hVpQYMru-SUMCRgDg.jpg','https://perlan.is/'],79:['images/12.jpg','https://visitreykjavik.is/']})

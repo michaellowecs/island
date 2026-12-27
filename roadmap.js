@@ -5,11 +5,10 @@
  }).addTo(map)
  const layer=L.layerGroup().addTo(map)
  const names=[
- [],['Þingvellir','Geysir','Gullfoss','Kerið'],[],
- ['Seljalandsfoss und Gljúfrabúi','Skógafoss','Skógar · Torfhäuser und Kvernufoss'],
- ['Sólheimajökull','Dyrhólaey','Reynisfjara'],
- ['Eldhraun','Fjaðrárgljúfur','Skaftafell · Svartifoss'],
- ['Fjallsárlón','Jökulsárlón','Diamond Beach','Vestrahorn'],['Vík'],['Reykjadalur','Alter Hafen','Gunnuhver','Brücke zwischen den Kontinenten'],[]
+ [],[],['Þingvellir','Geysir','Gullfoss','Kerið'],[],
+ ['Seljalandsfoss und Gljúfrabúi','Skógafoss','Skógar · Torfhäuser und Kvernufoss','Sólheimajökull'],
+ ['Reynisfjara','Dyrhólaey','Eldhraun','Fjaðrárgljúfur','Skaftafell · Svartifoss'],
+ ['Fjallsárlón','Jökulsárlón','Diamond Beach','Vestrahorn'],['Vík'],['Reykjadalur','Gunnuhver','Brücke zwischen den Kontinenten'],[]
  ]
  let current=-1
  const reverse=([x,y])=>[y,x]
@@ -29,8 +28,9 @@
  }
  routes.forEach((r,j)=>{
  if(i!==-1&&i!==j)return
- if(j===9){mark([-22.624,63.995],'Aurora Hotel · Abfahrt ca. 03:55 Uhr',true,j);mark([-22.624,63.996],'KEF · 07:20 Uhr',false,j);return}
- if(!r){mark(routes[1].points.at(-1),'Landhotel · TREX',true,j);mark([-19.067,63.983],'Landmannalaugar · Bus',false,j);return}
+ if(j===9){mark([-22.624,63.996],'KEF · Abflug 01:05 Uhr',false,j);return}
+ if(j===1){mark(routes[0].points.at(-1),h[8][0],true,j);for(const id of [60,79,77,61,69])mark([a[id][2],a[id][1]],a[id][0],false,j);return}
+ if(j===3){mark(routes[2].points.at(-1),'Landhotel · TREX',true,j);mark([-19.067,63.983],'Landmannalaugar · Bus',false,j);return}
  const path=r.coords.map(reverse)
  const line=L.polyline(path,{color:j>=7?'#1659ba':'#087b68',weight:j>=7?3:6,opacity:.88}).addTo(layer)
  line.bindTooltip('Tag '+(j+1)+' · '+r.km+' km').on('click',()=>show(j))
