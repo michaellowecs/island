@@ -198,3 +198,4 @@ async function openPlan(){
 window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#plan='))openPlan()})
 openPlan()
 
+if(location.hash==='#places') $('places').open=true
