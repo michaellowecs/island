@@ -29,7 +29,7 @@
  }
  routes.forEach((r,j)=>{
  if(i!==-1&&i!==j)return
- if(j===9){mark([-22.624,63.995],'Aurora Hotel · Fussweg zum Terminal',true,j);mark([-22.624,63.996],'KEF · 07:20 Uhr',false,j);return}
+ if(j===9){mark([-22.624,63.995],'Aurora Hotel · Abfahrt ca. 03:55 Uhr',true,j);mark([-22.624,63.996],'KEF · 07:20 Uhr',false,j);return}
  if(!r){mark(routes[1].points.at(-1),'Landhotel · TREX',true,j);mark([-19.067,63.983],'Landmannalaugar · Bus',false,j);return}
  const path=r.coords.map(reverse)
  const line=L.polyline(path,{color:j>=7?'#1659ba':'#087b68',weight:j>=7?3:6,opacity:.88}).addTo(layer)
