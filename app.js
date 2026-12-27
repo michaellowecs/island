@@ -35,14 +35,12 @@ function update(){
  extras+=cost
  $('stay'+i).textContent=i===9?'Rückflug nach Zürich':day.hotel
  $('duration'+i).textContent=day.time
- $('amount'+i).textContent=day.cost+cost?money(day.cost+cost):'–'
- $('spots'+i).textContent=active(day).map(x=>x.name.split(' · ')[0]).join(' · ')||(i===9?'Mietwagen abgeben · 04:30 Uhr am Terminal':'Keine Stopps')
+ $('amount'+i).textContent=day.cost+cost?money(day.cost+cost)+' · Hotel und Aktivitäten':''
  $('sum'+i).textContent=money(day.cost+cost)+' · Unterkunft und Aktivitäten'
  const r=routes[i]
  const start=i?trip.days[i-1].hotel:h[0][0]
  const label=r?r.km+' km · '+Math.floor(r.min/60)+' h '+String(r.min%60).padStart(2,'0')+' min reine Fahrt':i===9?'Hertz KEF · 04:00 Uhr':'Kein Mietwagen · ca. 3½ h Bus'
- $('quick'+i).innerHTML=route(i,true)
- $('route'+i).innerHTML='<strong>'+safe(start)+' → '+safe(day.hotel)+'</strong><div class="navlinks">'+route(i)+'</div><small>Basisroute · '+label+' · '+via[i]+'</small>'
+ $('route'+i).innerHTML='<strong>'+(i===9?'Hertz KEF → Terminal → Zürich':safe(start)+' → '+safe(day.hotel))+'</strong><small>'+label+(r?' · Ausgangsroute':'')+'</small><div class="navlinks">'+route(i)+(i<9?' <button onclick="showRoadDay('+i+')">Strassenkarte ↓</button>':'')+'</div>'
  if(i<9&&$('hotel'+i).dataset.name!==day.hotel){$('hotel'+i).innerHTML=hotelPreview(i);$('hotel'+i).dataset.name=day.hotel}
  return ['Tag '+(i+1)+' · '+d[i][0]+' · '+day.time,day.stops.map(x=>(x.off?'Gestrichen: ':'')+x.name+' ('+money(x.price)+')').join(' / '),day.hotel+' '+money(day.cost),day.note].join('\n')
  })
@@ -87,13 +85,11 @@ function route(i,short=false){
 function price(v,path){return '<input aria-label="Kosten in CHF" class="price" type="number" min="0" max="999999" step="0.01" data-path="'+path+'" value="'+v+'">'}
 function card(i){
  const day=trip.days[i], [title,file,author,license]=photos[i],p='days.'+i+'.'
- return `<img loading="lazy" src="images/${i}.jpg" alt="${title}"><div class="pad"><small>${title} · <a href="https://commons.wikimedia.org/wiki/File:${file}" target="_blank">${author}</a> · <a href="https://creativecommons.org/licenses/${license}/">CC ${license.toUpperCase()}</a> · Ausschnitt</small>
- <strong>TAG ${i+1}　/　${i<4?28+i+'. JULI':i-3+'. AUGUST'}</strong><h2>${d[i][0]}</h2><p>${tips[i]}</p>
+ return `<div class="pad"><small>Titelbild: ${title} · <a href="https://commons.wikimedia.org/wiki/File:${file}" target="_blank">${author}</a> · <a href="https://creativecommons.org/licenses/${license}/">CC ${license.toUpperCase()}</a> · Ausschnitt</small>
  <label class="row">Fahrzeit (Schätzung)<input style="width:145px" data-path="${p}time" value="${safe(day.time)}"></label>
  <strong>Stopps · CHF für zwei</strong>
  ${day.stops.map((x,j)=>`<div class="row stop"><span class="${x.off?'cut':''}">${placePreview(x.name,x.id)}</span>${x.off?money(x.price):price(x.price,p+'stops.'+j+'.price')}<button onclick="toggleStop(${i},${j})">${x.off?'Einplanen':'Streichen'}</button></div>`).join('')}
  <form class="row" onsubmit="addStop(event,${i})"><input required maxlength="140" aria-label="Neuer Stopp" placeholder="Ort oder Aktivität"><button>+ Hinzufügen</button></form>
- <p id="route${i}"></p>
  ${i<9?`<div id="hotel${i}"></div><label>Hotel und Zimmerpreis in CHF</label><div class="row"><input aria-label="Hotel" value="${safe(day.hotel)}" data-path="${p}hotel">${price(day.cost,p+'cost')}</div>`:'Rückflug ab Keflavík'}
  <label>Gemeinsame Notizen · Tag ${i+1}<textarea rows="3" placeholder="Name und Kommentar …" data-path="${p}note">${safe(day.note)}</textarea></label><strong id="sum${i}"></strong></div>`
 }
@@ -118,14 +114,14 @@ function hotelBox(k){return placePreview(h[k][0],hotelImages[k],true)}
 compare()
 function render(){
  const opened=new Set([...document.querySelectorAll('#days details[open]')].map(x=>x.id))
- $('days').innerHTML=trip.days.map((_,i)=>`<details class="day" id="day${i}" ${opened.has('day'+i)?'open':''}>
- <summary><img src="images/${i}.jpg" alt=""><span class="when">Tag ${i+1}<em>${i<4?28+i+'. Juli':i-3+'. Aug.'}</em></span>
- <span class="where"><strong>${d[i][0]}</strong><span id="spots${i}"></span></span>
- <span class="night"><strong id="duration${i}"></strong><span id="stay${i}"></span></span>
- <span class="amt"><span id="amount${i}"></span><span class="quick" id="quick${i}"></span></span></summary>
- <article id="body${i}">${card(i)}</article></details>`).join('')
+ $('days').innerHTML=trip.days.map((_,i)=>`<section class="trip-day" id="tag${i+1}">
+ <div class="dayhead"><img loading="lazy" src="images/${i}.jpg" alt=""><div><span class="when">Tag ${i+1} · ${['Mi','Do','Fr','Sa','So','Mo','Di','Mi','Do','Fr'][i]}, ${i<4?28+i+'. Juli':i-3+'. August'}</span><h3>${d[i][0]}</h3><p class="facts"><span id="duration${i}"></span><span id="stay${i}"></span><span id="amount${i}"></span></p></div></div>
+ <div id="route${i}" class="routebox"></div><p class="tip">${tips[i]}</p>
+ <ol id="list${i}"></ol><div class="options" id="options${i}"></div><p class="noted" id="noted${i}"></p>
+ <details class="day" id="day${i}" ${opened.has('day'+i)?'open':''}><summary>Tag ${i+1} bearbeiten · Stopps, Preise${i<9?', Hotel':''} und Notizen</summary><article id="body${i}">${card(i)}</article></details></section>`).join('')
  $('expenses').innerHTML=labels.map((s,i)=>'<label class="row">'+s+price(trip.base[i],'base.'+i)+'</label>').join('')
  update()
+ if(window.watchDays)watchDays()
 }
 function toggleStop(i,j){let x=trip.days[i].stops[j];x.off=!x.off;if(!x.off){const pair=decisions.find(([k,t,a])=>k===i&&[t,a].includes(x.id));if(pair)for(const other of trip.days[i].stops)if(other!==x&&pair.slice(1,3).includes(other.id))other.off=true;clash(trip.days[i],x.id)}$('body'+i).innerHTML=card(i);changed()}
 function addStop(ev,i){ev.preventDefault();let name=ev.target.elements[0].value.trim();if(!name)return;trip.days[i].stops.push({name,off:false,price:0});$('body'+i).innerHTML=card(i);changed()}
@@ -135,11 +131,7 @@ document.addEventListener('input',e=>{
  obj[prop]=el.type==='number'?Math.max(0,Math.min(999999,Number(el.value)||0)):el.value
  changed()
 })
-const rows=()=>[...document.querySelectorAll('.day')]
-const expanded=()=>rows().every(el=>el.open)
-$('all').onclick=()=>{const open=!expanded();rows().forEach(el=>el.open=open)}
-document.addEventListener('toggle',()=>{$('all').textContent=expanded()?'Alle schliessen':'Alle öffnen'},true)
-document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{const panel=$(a.hash.slice(1));if(panel.tagName==='DETAILS')panel.open=true})
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{const panel=$(a.hash.slice(1));if(panel.closest('#own'))showComparison(false);if(panel.tagName==='DETAILS')panel.open=true})
 
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('plan').value);$('result').textContent='Kopiert.'}catch{$('plan').select();$('result').textContent='Bitte markierten Text kopieren.'}}
 $('download').onclick=()=>{let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([$('plan').value],{type:'text/plain;charset=utf-8'}));link.download='Island-Plan.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)}
@@ -244,3 +236,14 @@ window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#plan='))
 openPlan()
 
 if(location.hash==='#places') $('places').open=true
+$('pick').innerHTML='<a href="#start">Start</a>'+d.map((_,i)=>'<a href="#tag'+(i+1)+'">Tag '+(i+1)+'</a>').join('')+'<a href="#ende">Ende</a>'
+if(/^#(tag\d+|start|ende)$/.test(location.hash))$(location.hash.slice(1))?.scrollIntoView()
+var seen=new IntersectionObserver(list=>{
+ for(const x of list)if(x.isIntersecting)for(const link of $('pick').children){
+  const current=link.hash==='#'+x.target.id
+  link.toggleAttribute('aria-current',current)
+  if(current)$('pick').scrollTo({left:link.offsetLeft-$('pick').offsetWidth/2,behavior:'smooth'})
+ }
+},{rootMargin:'-25% 0px -70% 0px'})
+function watchDays(){if(!seen)return;seen.disconnect();for(const el of document.querySelectorAll('#timeline>section,#days>section'))seen.observe(el)}
+watchDays()

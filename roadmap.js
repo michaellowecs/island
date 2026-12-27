@@ -58,5 +58,6 @@
  $('mapDays').append(b)
  }
  $('map').addEventListener('toggle',()=>{if($('map').open)show(current)})
+ window.showRoadDay=i=>{$('map').open=true;show(i);$('map').scrollIntoView()}
  show(-1)
 })()

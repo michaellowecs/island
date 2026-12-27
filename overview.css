@@ -83,8 +83,6 @@ nav button{font-size:13px;margin:0}
 #savedPlaces a:hover{background:#c8e6db}
 #savedPlaces h3{font-size:15px;margin:16px 0 5px}
 @media(max-width:480px){nav a{margin-right:6px;font-size:12px}nav button{font-size:12px;padding:7px}}
-#pick{display:flex;overflow:auto;padding:10px 0}
-#pick button{flex:1;white-space:nowrap}
 #timeline{padding:18px 24px;background:white;border-radius:16px}
 #timeline h3{margin:0 0 14px}
 #timeline ol{padding:0;margin:0;list-style:none}
@@ -94,7 +92,7 @@ nav button{font-size:13px;margin:0}
 #timeline li div:before{content:'';position:absolute;top:5px;left:-6px;background:#0e8075;width:10px;height:10px;border-radius:50%}
 #timeline li:last-child div{border-color:transparent}
 #timeline small{margin:0;color:#47635e}
-@media(max-width:650px){#pick{display:grid;grid-template-columns:repeat(5,1fr)}#pick button{padding:6px;font-size:13px}#timeline{padding:14px}}
+@media(max-width:650px){#timeline{padding:14px}}
 #timeline .moment{display:flex;align-items:flex-start;gap:15px;min-width:0;flex:1;padding-bottom:21px}
 #timeline .moment section{display:block;overflow-wrap:anywhere}
 #timeline .snapshot{flex:0 0 150px}
@@ -129,3 +127,31 @@ nav button{font-size:13px;margin:0}
 #blog details summary{font-weight:700;padding:14px 0}
 #timeline .origin.video{background:#fde8e4;color:#8f2c17}
 [hidden]{display:none!important}
+#pick{position:sticky;top:58px;z-index:2;display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:5px;overflow-x:auto;padding:8px 0;margin:8px 0;scrollbar-width:none}
+#pick a{flex:1 0 auto;text-align:center;margin:0;padding:7px 10px;border-radius:8px;background:#dfebe7;font-size:13px}
+#pick a[aria-current]{background:#136e71;color:white}
+#timeline{padding:0;background:none}
+#days{margin:0}
+.trip-day{display:block;background:white;border-radius:16px;padding:20px 24px;margin-bottom:14px;font-size:14px;scroll-margin-top:118px}
+#timeline .trip-day h3{font-size:22px;line-height:1.25;margin:2px 0 6px}
+#timeline #start h3,#timeline #ende h3{margin-bottom:16px}
+.dayhead{display:flex;gap:16px;align-items:center}
+.dayhead img{width:130px;height:96px;object-fit:cover;border-radius:12px;flex:none}
+.dayhead .when{width:auto}
+.facts{display:flex;flex-wrap:wrap;gap:5px;margin:0}
+.facts span{background:#edf4f1;border-radius:7px;padding:3px 9px;font-size:13px}
+.facts span:empty,.noted:empty,.options:empty{display:none}
+.routebox{background:#f1f7f4;border-radius:12px;padding:12px 14px;margin:14px 0 0}
+.routebox .navlinks{margin-bottom:0}
+.navlinks button{margin:0;padding:6px 9px;font:inherit;font-weight:650;background:#e0f1ed;color:#075c55}
+.tip{margin:14px 0 18px}
+#timeline .cost{display:block;font-size:13px;color:#8a4a12}
+.itemlinks{display:flex;flex-wrap:wrap;gap:14px;margin:4px 0;font-size:13px;font-weight:650}
+.options{margin:4px 0 12px}
+.options strong{display:block;font-size:13px}
+.options button{font-size:13px;padding:6px 10px;margin:5px 5px 0 0}
+.noted{background:#fff6df;border-radius:8px;padding:9px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.trip-day .day{margin:0}
+.trip-day .day summary{display:block;padding:11px 14px;font-weight:650}
+.trip-day .day summary:after{float:right;line-height:1}
+@media(max-width:600px){.trip-day{padding:14px}.dayhead{align-items:flex-start;gap:11px}.dayhead img{width:82px;height:82px}#timeline .trip-day h3{font-size:19px}#timeline time{font-size:13px}}
