@@ -4,11 +4,11 @@ const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAl
 const money=x=>'CHF '+x.toLocaleString('de-CH',{maximumFractionDigits:2})
 const labels=['Flüge','Hertz Toyota RAV4 · gesamte Reise','Treibstoff, Parken und Gebühren','Verpflegung']
 const key='island-blog-27-v3'
-const stopPrices={27:370,64:200,65:400,66:10,67:180,68:300,62:190,70:9,71:37,74:15,78:90}
-const optional=[65,68,67,62,64,72,78]
+const stopPrices={27:370,64:200,65:400,66:10,67:180,68:300,62:190,70:9,71:37,74:15,78:90,80:120,86:56,87:10}
+const optional=[65,68,67,62,64,72,78,86]
 const noHotel=h[0][0]
 const dayLabel=i=>21+i+'. Juli'
-let trip={lastReykjavik:true,city:true,base:[1088,1000,270,1100],days:d.map(([title,time,b,ids,e,c],i)=>({hotel:h[e][0],cost:c,note:'',time,stops:ids.map(id=>({name:a[id][0],id,off:optional.includes(id)||i===8&&id===66,price:stopPrices[id]||0}))}))}
+let trip={plan4:'inseln',lastReykjavik:true,city:true,base:[1088,1000,270,1100],days:d.map(([title,time,b,ids,e,c],i)=>({hotel:h[e][0],cost:c,note:'',time,stops:ids.map(id=>({name:a[id][0],id,off:optional.includes(id)||i===8&&id===66||i===3&&!variants[0].ids.includes(id),price:stopPrices[id]||0}))}))}
 
 function changed(){ $("incoming").hidden=true;
  $('shareStatus').textContent=''
@@ -16,9 +16,27 @@ function changed(){ $("incoming").hidden=true;
  try{localStorage.setItem(key,JSON.stringify(trip))}catch{$('warning').textContent='Speichern im Browser nicht möglich. Bitte Link sichern.'}
  update()
 }
+const variant=()=>variants.find(x=>x.key===trip.plan4)||variants[0]
+const hiddenStop=(i,x)=>i===3&&x.id!==undefined&&!variant().ids.includes(x.id)
+function applyVariant(){
+ const v=variant(),bath=v.bath&&active(trip.days[3]).some(x=>x.id===86)
+ routes[3]=bath?v.bath:v.route;via[3]=v.via+(bath?' → Secret Lagoon':'');d[3][0]=v.title;tips[3]=v.tip;cover[3]=v.cover
+ $('title3').textContent=v.title;$('tip3').textContent=v.tip;$('cover3').src='images/'+v.cover+'.jpg'
+ $('variants').innerHTML='<strong>Was wollt ihr an diesem Tag machen?</strong><div>'+variants.map((x,k)=>{
+  const price=trip.days[3].stops.filter(s=>x.ids.includes(s.id)&&!optional.includes(s.id)).reduce((n,s)=>n+s.price,0)
+  return '<button aria-pressed="'+(x===v)+'" onclick="chooseVariant('+k+')"><b>'+(x===v?'✓ ':'')+x.name+'</b><span>'+x.info+' · '+(price?money(price):'nur Benzin')+'</span><small>'+x.note+'</small></button>'
+ }).join('')+'</div>'
+}
+function chooseVariant(k){
+ const v=variants[k],day=trip.days[3]
+ trip.plan4=v.key;day.time=v.time
+ for(const s of day.stops)if(s.id!==undefined)s.off=!v.ids.includes(s.id)||optional.includes(s.id)
+ applyVariant();render();changed()
+ if(window.redrawRoad)window.redrawRoad()
+}
 function active(day){return day.stops.filter(x=>!x.off)}
 function update(){
- drawTimeline();drawChoices()
+ applyVariant();drawTimeline();drawChoices()
  listPlaces()
  let rooms=0,extras=0
  const report=trip.days.map((day,i)=>{
@@ -34,7 +52,7 @@ function update(){
  const label=r?r.km+' km · '+Math.floor(r.min/60)+' h '+String(r.min%60).padStart(2,'0')+' min reine Fahrt':i===1?'Zu Fuss · das Auto bleibt beim Hotel':i===3?'Kein Mietwagen · ca. 3½ h Bus':'FI570 · 01:05 bis 06:50 Uhr'
  $('route'+i).innerHTML='<strong>'+(i===9?'Keflavík → Zürich':safe(start)+' → '+safe(day.hotel))+'</strong><small>'+label+(r?' · Ausgangsroute':'')+'</small><div class="navlinks">'+route(i)+(i<9?' <button onclick="showRoadDay('+i+')">Strassenkarte ↓</button>':'')+'</div>'
  if(i<9&&day.hotel!==noHotel&&$('hotel'+i).dataset.name!==day.hotel){$('hotel'+i).innerHTML=hotelPreview(i);$('hotel'+i).dataset.name=day.hotel}
- return ['Tag '+(i+1)+' · '+d[i][0]+' · '+day.time,day.stops.map(x=>(x.off?'Gestrichen: ':'')+x.name+' ('+money(x.price)+')').join(' / '),day.hotel+' '+money(day.cost),day.note].join('\n')
+ return ['Tag '+(i+1)+' · '+d[i][0]+' · '+day.time,day.stops.filter(x=>!hiddenStop(i,x)).map(x=>(x.off?'Gestrichen: ':'')+x.name+' ('+money(x.price)+')').join(' / '),day.hotel+' '+money(day.cost),day.note].join('\n')
  })
  const total=rooms+extras+trip.base.reduce((x,y)=>x+y,0)
  $('total').textContent=money(total)
@@ -53,6 +71,12 @@ function mapsURL(pts,mode='driving'){
 }
 function route(i,short=false){
  if(i===9)return gm('Google Maps · Terminal','https://www.google.com/maps/search/?api=1&query=Keflavik%20Airport%20Terminal')
+ if(i===3&&variant().key!=='trex'){
+ const v=variant(),on=active(trip.days[3]).map(x=>x.id)
+ const p=[trip.days[2].hotel,...v.maps.filter(x=>on.includes(x[0])).map(x=>x[1]),trip.days[3].hotel].map(x=>encodeURIComponent(x+', Iceland')),links=[]
+ for(let j=0;j<p.length-1;j+=4)links.push(gm('Google Maps'+(p.length>5?' · Teil '+(links.length+1):''),mapsURL(p.slice(j,j+5))))
+ return [...links,...(short?[]:v.links.map(x=>gm(...x)))].join(' ')
+ }
  if(i===3){
  const bus=gm('Google Maps · Busziel','https://www.google.com/maps/search/?api=1&query=Landmannalaugar%20Iceland')
  return short?bus:bus+' '+gm('Landhotel · Einstieg','https://www.google.com/maps/search/?api=1&query=Landhotel%20Hella%20Iceland')+' '+gm('TREX · Fahrplan','https://trex.is/tour/landmannalaugar/')
@@ -87,7 +111,7 @@ function card(i){
  return `<div class="pad">${title?`<small>Titelbild: ${title} · <a href="https://commons.wikimedia.org/wiki/File:${file}" target="_blank">${author}</a> · <a href="https://creativecommons.org/licenses/${license}/">CC ${license.toUpperCase()}</a> · Ausschnitt</small>`:''}
  <label class="row">Fahrzeit (Schätzung)<input style="width:145px" data-path="${p}time" value="${safe(day.time)}"></label>
  <strong>Stopps · CHF für zwei</strong>
- ${day.stops.map((x,j)=>`<div class="row stop"><span class="${x.off?'cut':''}">${placePreview(x.name,x.id)}</span>${x.off?money(x.price):price(x.price,p+'stops.'+j+'.price')}<button onclick="toggleStop(${i},${j})">${x.off?'Einplanen':'Streichen'}</button></div>`).join('')}
+ ${day.stops.map((x,j)=>hiddenStop(i,x)?'':`<div class="row stop"><span class="${x.off?'cut':''}">${placePreview(x.name,x.id)}</span>${x.off?money(x.price):price(x.price,p+'stops.'+j+'.price')}<button onclick="toggleStop(${i},${j})">${x.off?'Einplanen':'Streichen'}</button></div>`).join('')}
  <form class="row" onsubmit="addStop(event,${i})"><input required maxlength="140" aria-label="Neuer Stopp" placeholder="Ort oder Aktivität"><button>+ Hinzufügen</button></form>
  ${i===8&&day.hotel===noHotel?'<p>Keine Unterkunft nötig. Der Flug startet um 01:05 Uhr.</p>':i<9?`<div id="hotel${i}"></div><label>Hotel und Zimmerpreis in CHF</label><div class="row"><input aria-label="Hotel" value="${safe(day.hotel)}" data-path="${p}hotel">${price(day.cost,p+'cost')}</div>`:'Rückflug ab Keflavík'}
  <label>Gemeinsame Notizen · Tag ${i+1}<textarea rows="3" placeholder="Name und Kommentar …" data-path="${p}note">${safe(day.note)}</textarea></label><strong id="sum${i}"></strong></div>`
@@ -114,15 +138,15 @@ compare()
 function render(){
  const opened=new Set([...document.querySelectorAll('#days details[open]')].map(x=>x.id))
  $('days').innerHTML=trip.days.map((_,i)=>`<section class="trip-day" id="tag${i+1}">
- <div class="dayhead"><img loading="lazy" src="${cover[i]===null?media[76][0]:'images/'+cover[i]+'.jpg'}" alt=""><div><span class="when">Tag ${i+1} · ${['Mi','Do','Fr','Sa','So','Mo','Di','Mi','Do','Fr'][i]}, ${dayLabel(i)}</span><h3>${d[i][0]}</h3><p class="facts"><span id="duration${i}"></span><span id="stay${i}"></span><span id="amount${i}"></span></p></div></div>
- <div id="route${i}" class="routebox"></div><p class="tip">${tips[i]}</p>
+ <div class="dayhead"><img loading="lazy" src="${cover[i]===null?media[76][0]:'images/'+cover[i]+'.jpg'}" alt="" id="cover${i}"><div><span class="when">Tag ${i+1} · ${['Mi','Do','Fr','Sa','So','Mo','Di','Mi','Do','Fr'][i]}, ${dayLabel(i)}</span><h3 id="title${i}">${d[i][0]}</h3><p class="facts"><span id="duration${i}"></span><span id="stay${i}"></span><span id="amount${i}"></span></p></div></div>
+ <div id="route${i}" class="routebox"></div>${i===3?'<div id="variants"></div>':''}<p class="tip" id="tip${i}">${tips[i]}</p>
  <ol id="list${i}"></ol><div class="options" id="options${i}"></div><p class="noted" id="noted${i}"></p>
  <details class="day" id="day${i}" ${opened.has('day'+i)?'open':''}><summary>Tag ${i+1} bearbeiten · Stopps, Preise${i<8?', Hotel':''} und Notizen</summary><article id="body${i}">${card(i)}</article></details></section>`).join('')
  $('expenses').innerHTML=labels.map((s,i)=>'<label class="row">'+s+price(trip.base[i],'base.'+i)+'</label>').join('')
  update()
  if(window.watchDays)watchDays()
 }
-function toggleStop(i,j){let x=trip.days[i].stops[j];x.off=!x.off;if(!x.off){clash(trip.days[i],x.id)}$('body'+i).innerHTML=card(i);changed()}
+function toggleStop(i,j){let x=trip.days[i].stops[j];x.off=!x.off;if(!x.off){clash(trip.days[i],x.id)}if(i===3)applyVariant();$('body'+i).innerHTML=card(i);changed();if(i===3&&window.redrawRoad)window.redrawRoad()}
 function addStop(ev,i){ev.preventDefault();let name=ev.target.elements[0].value.trim();if(!name)return;trip.days[i].stops.push({name,off:false,price:0});$('body'+i).innerHTML=card(i);changed()}
 document.addEventListener('input',e=>{
  const el=e.target;if(!el.dataset.path)return
@@ -173,14 +197,11 @@ $('sharePlan').onclick=async()=>{
 const freshPlan=JSON.stringify(trip)
 // Ältere Pläne auf die Reise vom 21. bis 30. Juli mit zwei Tagen in Reykjavík übertragen.
 function arrivalPlan(t){
- if(t.lastReykjavik)return t
  if(t.city){
   const fresh=JSON.parse(freshPlan)
-  for(const i of [7,8]){
-   const old=t.days[i]
-   t.days[i]={...fresh.days[i],note:old.note,stops:[...fresh.days[i].stops,...old.stops.filter(x=>x.id===undefined)]}
-  }
-  t.lastReykjavik=true
+  const renew=(i,keep={})=>{const old=t.days[i];t.days[i]={...fresh.days[i],...keep,note:old.note,stops:[...fresh.days[i].stops,...old.stops.filter(x=>x.id===undefined)]}}
+  if(!t.lastReykjavik){renew(7);renew(8);t.lastReykjavik=true}
+  if(!variants.some(x=>x.key===t.plan4)){renew(3,{hotel:t.days[3].hotel,cost:t.days[3].cost});t.plan4=fresh.plan4}
   return t
  }
  const plan=JSON.parse(freshPlan)

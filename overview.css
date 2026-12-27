@@ -155,3 +155,10 @@ nav button{font-size:13px;margin:0}
 .trip-day .day summary{display:block;padding:11px 14px;font-weight:650}
 .trip-day .day summary:after{float:right;line-height:1}
 @media(max-width:600px){.trip-day{padding:14px}.dayhead{align-items:flex-start;gap:11px}.dayhead img{width:82px;height:82px}#timeline .trip-day h3{font-size:19px}#timeline time{font-size:13px}}
+#variants{margin:16px 0}
+#variants>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:8px;margin-top:8px}
+#variants button{margin:0;text-align:left;padding:12px 14px;border:2px solid transparent;border-radius:12px;font-weight:400;white-space:normal}
+#variants button b,#variants button span{display:block;cursor:pointer}
+#variants button span{font-size:13px;margin:2px 0}
+#timeline #variants button[aria-pressed=true] small{color:#e2f3ee}
+img[src="images/15.jpg"]{object-position:50% 15%}

@@ -30,14 +30,14 @@
  if(i!==-1&&i!==j)return
  if(j===9){mark([-22.624,63.996],'KEF · Abflug 01:05 Uhr',false,j);return}
  if(j===1){mark(routes[0].points.at(-1),h[8][0],true,j);for(const id of [60,79,77,61,69])mark([a[id][2],a[id][1]],a[id][0],false,j);return}
- if(j===3){mark(routes[2].points.at(-1),'Landhotel · TREX',true,j);mark([-19.067,63.983],'Landmannalaugar · Bus',false,j);return}
+ if(j===3&&!r){mark(routes[2].points.at(-1),'Landhotel · TREX',true,j);mark([-19.067,63.983],'Landmannalaugar · Bus',false,j);return}
  const path=r.coords.map(reverse)
  const line=L.polyline(path,{color:j>=7?'#1659ba':'#087b68',weight:j>=7?3:6,opacity:.88}).addTo(layer)
  line.bindTooltip('Tag '+(j+1)+' · '+r.km+' km').on('click',()=>show(j))
  bounds.extend(line.getBounds())
  r.points.forEach((p,k)=>{
  const endpoint=k===0||k===r.points.length-1
- const title=endpoint?h[k===0?d[j][2]:d[j][4]][0]:names[j][k-1]
+ const title=endpoint?h[k===0?d[j][2]:d[j][4]][0]:(j===3?variant().names:names[j])[k-1]
  mark(p,title,endpoint,j)
  })
  })
@@ -58,6 +58,7 @@
  $('mapDays').append(b)
  }
  $('map').addEventListener('toggle',()=>{if($('map').open)show(current)})
+ window.redrawRoad=()=>show(current)
  window.showRoadDay=i=>{$('map').open=true;show(i);$('map').scrollIntoView()}
  show(-1)
 })()

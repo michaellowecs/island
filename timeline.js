@@ -2,7 +2,7 @@ const daysPlan=[
 [['14:00','Abflug in Zürich','Icelandair FI569 · Direktflug · 4 Std.'],['16:00','Landung in Keflavík','Gepäck und Hertz RAV4 übernehmen'],['17:15','Abfahrt zum Hotel','Etwa 51 Minuten ohne Zwischenstopp'],['17:40',64,'Optional · danach den Abend nach hinten verschieben'],['18:15','Hotel'],['19:00','Abendessen'],['20:30','Erster Spaziergang durch die Altstadt','Bis etwa 23 Uhr ist es hell']],
 [['09:30','Frühstück im Hotel oder in einer Bäckerei'],['10:15',60,'Kirche und Turm mit Aussicht · 45 Min.'],['11:15',79,'Bunte Häuser, Läden und Cafés · 45 Min.'],['12:00',77,'Skulptur Sólfar am Wasser · 20 Min.'],['12:30',61,'Konzerthaus mit Glasfassade · 30 Min.'],['13:00','Mittagessen am alten Hafen'],['14:00',67,'Tourvorschlag · 2½–3½ Std.'],['14:00',69,'Hafen und Quartier Grandi auf eigene Faust'],['16:00',78,'Ausstellung und Aussichtsplattform · 2 Std. · mit Auto oder Bus'],['16:30',62,'Baden mit Meerblick · 2–3 Std. · mit dem Auto'],['18:00','Pause im Hotel','Koffer für die Abfahrt am Morgen packen',s=>!s(62)],['19:30','Abendessen in Reykjavík']],
 [['08:30','Start'],['09:30',44,'Rundweg und Öxarárfoss · 90 Min.'],['12:15','Mittagspause im Geysirgebiet'],['13:00',41,'Geysirgebiet · 45 Min.'],['14:00',43,'Beide Aussichtsebenen · 1 Std.'],['15:15','Weiterfahrt nach Süden'],['16:10',70,'Kraterrand und Seeufer · 45 Min.'],['18:00','Hotel','',s=>s(70)],['16:45','Hotel','',s=>!s(70)]],
-[['08:30','Frühstück und Lunch einpacken'],['09:30','TREX ab Landhotel','Fahrplan für 2027 prüfen'],['11:20',27,'Selbstständig durch das Lavafeld Laugahraun'],['13:45','Picknick'],['14:30','Heiße Quelle und Zeit zum Wandern'],['17:30','Zum Bus zurückgehen'],['18:00','Bus nach Hella'],['19:45','Hotel']],
+[],
 [['08:00','Start'],['09:00',26,'30 Min.'],['09:40',63,'Zu Fuss vom gleichen Parkplatz'],['11:00',39,'Aussichtstreppe · 1 Std.'],['12:00','Mittagspause in Skógar'],['12:50',71,'Freilichtmuseum · 1 Std. · im Sommer 2026 bis 18 Uhr geöffnet'],['12:50',72,'Wanderung ab Parkplatz · 7–8 km · 2½ Std.'],['14:00',17,'Ab Museum hin und zurück · 60 Min.'],['15:20',21,'Zu Fuss zum Aussichtspunkt · 1 Std. · kein Betreten des Eises',s=>!s(72)],['15:45',21,'Zu Fuss zum Aussichtspunkt · 1 Std. · kein Betreten des Eises',s=>s(72)],['16:50','Weiter nach Vík'],['17:30','Hotel']],
 [['08:00','Start','',s=>!s(65)],['08:20',55,'Vor den Reisebussen · Strandwarnungen beachten · 45 Min.',s=>!s(65)],['09:20',31,'Klippen, Aussicht und Papageientaucher · 1 Std.'],['10:20','Fahrt nach Osten','Gut 1 Std. auf der Ringstrasse',s=>!s(65)],['11:40',73,'Fotostopp am Parkplatz · 20 Min. · Moos nicht betreten',s=>!s(65)],['12:10',30,'Aussichtspunkte · 1 Std.',s=>!s(65)],['13:10','Mittagspause beim Canyon','',s=>!s(65)],['14:50',57,'Besucherzentrum und Ausgangspunkt',s=>!s(65)],['15:00',7,'Wanderung ab Besucherzentrum · 2 Std.'],['15:00',68,'Geführte Tour · 3–4 Std. · Startzeit prüfen'],['17:00','Gletscherlehrpfad S1','Optional · 4,1 km ab Besucherzentrum',s=>s(7)],['08:30','Start','',s=>s(65)],['09:00',65,'Geführte Tour · rund 3 Std.'],['12:15','Mittagspause in Vík','',s=>s(65)],['13:15',55,'Strandwarnungen beachten · 45 Min.',s=>s(65)],['15:10',73,'Fotostopp am Parkplatz · 20 Min. · Moos nicht betreten',s=>s(65)],['15:40',30,'Aussichtspunkte · 1 Std.',s=>s(65)],['17:50',57,'Kurzer Halt mit Gletscherblick',s=>s(65)],['18:45','Hotel','',s=>!s(68)],['19:30','Hotel','',s=>s(68)]],
 [['08:30','Start','',s=>s(74)],['09:00',28,'Lagune · 45 Min.',s=>s(74)],['10:00',53,'Spaziergang am Ufer · 1 Std.',s=>s(74)],['11:10',52,'Strand auf der anderen Seite der Brücke',s=>s(74)],['12:00','Fahrt nach Höfn','Wetter prüfen. Bei tiefen Wolken Vestrahorn unter „Tag 7 bearbeiten“ streichen.',s=>s(74)],['13:15','Mittagessen in Höfn','',s=>s(74)],['14:30',74,'Dünen, Strand und Bergblick · 1½ Std.'],['16:00','Rückfahrt zum Hotel','Gut 1½ Std. ohne Pause',s=>s(74)],['18:00','Hotel','',s=>s(74)],['09:00','Start','',s=>!s(74)],['09:30',28,'Lagune · 1 Std.',s=>!s(74)],['11:00',53,'Zeit für eine Bootsfahrt',s=>!s(74)],['13:00','Mittagspause','',s=>!s(74)],['14:00',52,'Strand auf der anderen Seite der Brücke',s=>!s(74)],['16:00','Hotel','',s=>!s(74)]],
@@ -14,7 +14,7 @@ const daysPlan=[
 const blogUrl='https://www.dasfreiheitsgefuhl.de/island/blog/8-tage-rundreise-suedisland/'
 const blogStops={60:'8',61:'8',64:'1',44:'2–3',41:'2–3',43:'2–3',65:'4',45:'4',57:'5',68:'5',7:'5',53:'6',52:'6',66:'2–3',67:'8',78:'8'}
 const videoUrl='https://youtu.be/xBZ11ITBRvE'
-const videoAt={70:2929,71:3831,72:1706,73:4059,74:1621,75:79,76:79}
+const videoAt={70:2929,71:3831,72:1706,73:4059,74:1621,75:79,76:79,80:2256,88:930}
 const clock=t=>(t>=3600?Math.floor(t/3600)+':':'')+String(Math.floor(t/60)%60).padStart(2,'0')+':'+String(t%60).padStart(2,'0')
 const blogHotels={3:'5',9:'2–3',10:'4'}
 function timelineItem(i,day,time,v,title,info){
@@ -31,10 +31,10 @@ function timelineItem(i,day,time,v,title,info){
  const cost=v==='Hotel'?money(day.cost)+' · Doppelzimmer pro Nacht':planned?.price?money(planned.price)+' für zwei':''
  const site=hotel?media[id]?.[1]:stop?(dailyImages[v]<8?'':media[v]?.[1]):''
  const links=stop||v==='Hotel'?'<span class="itemlinks">'+gm('Karte',placeURL(hotel?hotelName:title,stop?v:undefined))+(site&&!site.includes('google.com/maps')?gm(hotel?'Hotelwebsite':'Infos',site):'')+'</span>':''
- const credit=local!==undefined?photos[local][2]+' · CC '+photos[local][3].toUpperCase():({26:'Robert Lukeman · CC0',28:'Unukorno · CC BY 4.0',30:'Guillaume Baviere · CC BY 2.0'})[id]
+ const credit=local!==undefined?photos[local][2]+' · '+licenseText(photos[local][3]):({26:'Robert Lukeman · CC0',28:'Unukorno · CC BY 4.0',30:'Guillaume Baviere · CC BY 2.0'})[id]
  const pic=src&&v!=='Start'?'<a class="snapshot" target="_blank" rel="noopener" href="'+safe(link)+'"><img loading="lazy" alt="'+safe(hotel?hotelName:title)+'" src="'+safe(src)+'" onerror="this.parentElement.hidden=true"></a>':''
  const chapter=stop?blogStops[v]:blogHotels[idx]
- const badge=chapter?'<a class="origin blog" target="_blank" rel="noopener" href="'+blogUrl+'">Im Blog · Tag '+chapter+'</a>':videoAt[v]&&stop?'<a class="origin video" target="_blank" rel="noopener" href="'+videoUrl+'?t='+videoAt[v]+'">'+(v>74?'Region im Video':'Im Video')+' · '+clock(videoAt[v])+'</a>':'<span class="origin">'+(airport?'Eure Flugzeit':stop||hotel||i===3?'Eigene Ergänzung':'Eigener Ablauf')+'</span>'
+ const badge=chapter?'<a class="origin blog" target="_blank" rel="noopener" href="'+blogUrl+'">Im Blog · Tag '+chapter+'</a>':videoAt[v]&&stop?'<a class="origin video" target="_blank" rel="noopener" href="'+videoUrl+'?t='+videoAt[v]+'">'+([75,76].includes(v)?'Region im Video':'Im Video')+' · '+clock(videoAt[v])+'</a>':'<span class="origin">'+(airport?'Eure Flugzeit':stop||hotel||i===3?'Eigene Ergänzung':'Eigener Ablauf')+'</span>'
  const note=({41:'Im Blog wird Strokkur im selben Geysirgebiet empfohlen.',55:'Der Blog nennt die schwarzen Strände bei Vík allgemein.',71:'Das Video zeigt Torfhäuser. Skógar ist unsere Auswahl direkt an der Route.',67:'Der Blog empfiehlt Walbeobachtung. Elding ist unsere Auswahl.'})[v]
  return '<li><time>'+time+'</time><div class="moment">'+pic+'<section><strong>'+safe(title)+'</strong>'+badge+(cost?'<b class="cost">'+cost+'</b>':'')+(info?'<small>'+info+'</small>':'')+(note?'<small>'+note+'</small>':'')+links+(credit&&pic?'<small class="credit">'+credit+'</small>':'')+'</section></div></li>'
 }
@@ -47,7 +47,7 @@ function drawTimeline(){
  $('before').innerHTML=step('Buchen','Icelandair Zürich ⇄ Keflavík','Hinflug FI569 am Mi, 21.07., 14:00–16:00 Uhr. Rückflug FI570 am Fr, 30.07., 01:05–06:50 Uhr. Direktflüge in Economy Standard. Angebot vom 27.12.2026: EUR 1’175.86',money(trip.base[0])+' für zwei',gm('Icelandair','https://www.icelandair.com/'))
  +step('Buchen','Hertz Toyota RAV4','Übernahme am 21.07. nach der Landung, Rückgabe am 29.07. gegen 21:30 Uhr in Keflavík',money(trip.base[1]),gm('Mietbedingungen','https://www.hertz.is/rental-requirements/')+gm('Schlüsselbox','https://www.hertz.is/faqs/'))
  +step('Buchen',nights.reduce((n,x)=>n+x[1],0)+' Nächte in '+nights.length+' Aufenthalten',safe(nights.map(x=>x[0]+(x[1]>1?' ('+x[1]+' Nächte)':'')).join(' → ')),money(rooms),'<a href="#hotels" onclick="document.getElementById(\'hotels\').open=true">Hotels vergleichen ↓</a>')
- +(paid.length?step('Planen','Eintritte, Bus und Aktivitäten',safe(paid.map(x=>x.name.split(' · ')[0]+' '+money(x.price)).join(' · ')),money(paid.reduce((n,x)=>n+x.price,0))+' für zwei',paid.some(x=>x.id===27)?gm('TREX-Hochlandbus','https://trex.is/tour/landmannalaugar/'):''):'')
+ +(paid.length?step('Planen','Eintritte, Bus und Aktivitäten',safe(paid.map(x=>x.name.split(' · ')[0]+' '+money(x.price)).join(' · ')),money(paid.reduce((n,x)=>n+x.price,0))+' für zwei',paid.some(x=>x.id===27)?gm('TREX-Hochlandbus','https://trex.is/tour/landmannalaugar/'):paid.some(x=>x.id===80)?gm('Fähre reservieren','https://herjolfur.is/en'):''):'')
  +step('Packen','Kleidung und Ausrüstung','Regenjacke, warme Schichten, Wanderschuhe, Badesachen, Handtuch, Schlafmaske und Trinkflasche')
  +step('Täglich','Wetter und Strassen prüfen','Vor jeder Abfahrt, besonders vor Tag 7 und vor Reykjanes an Tag 9','',gm('Strassen','https://umferdin.is/en')+gm('Wetter','https://en.vedur.is/')+gm('Sicherheit','https://safetravel.is/'))
  const total=rooms+paid.reduce((n,x)=>n+x.price,0)+trip.base.reduce((a,b)=>a+b,0)
@@ -55,7 +55,7 @@ function drawTimeline(){
 }
 function drawDay(i){
  const day=trip.days[i],stops=active(day),has=id=>stops.some(x=>x.id===id)
- const entries=daysPlan[i].filter(([,v,,when])=>(typeof v==='string'||has(v))&&(!when||when(has)))
+ const entries=(i===3?variant().rows:daysPlan[i]).filter(([,v,,when])=>(typeof v==='string'||has(v))&&(!when||when(has)))
  entries.sort((x,y)=>x[0].localeCompare(y[0]))
  const extra=stops.filter(x=>x.id===undefined)
  const list=entries.map(([time,v,info])=>{
@@ -63,7 +63,7 @@ function drawDay(i){
  return timelineItem(i,day,time,v,title,info)
  }).join('')+extra.map(x=>'<li><time>offen</time><div class="moment"><section><strong>'+safe(x.name)+'</strong><span class="origin">Eigene Ergänzung · noch einzuplanen</span>'+(x.price?'<b class="cost">'+money(x.price)+' für zwei</b>':'')+'<span class="itemlinks">'+gm('Karte',placeURL(x.name))+'</span></section></div></li>').join('')
  $('list'+i).innerHTML=list
- const options=day.stops.map((x,j)=>[x,j]).filter(([x])=>x.off)
+ const options=day.stops.map((x,j)=>[x,j]).filter(([x])=>x.off&&!hiddenStop(i,x))
  $('options'+i).innerHTML=options.length?'<strong>Optional an diesem Tag</strong>'+options.map(([x,j])=>'<button onclick="toggleStop('+i+','+j+')">+ '+safe(x.name.split(' · ')[0])+(x.price?' · '+money(x.price):'')+'</button>').join(''):''
  $('noted'+i).textContent=day.note?'Notiz: '+day.note:''
 }
@@ -102,7 +102,7 @@ function chooseTrip(k,paid){
 }
 function drawChoices(){
  let extra=0
- $('choices').innerHTML=decisions.map(([i,tour,solo,left,right,why],k)=>{
+ $('choices').innerHTML='<div class="decision"><b>Tag 4 · Fünf Varianten</b><p>Aktuell: <strong>'+variant().name+'</strong></p><a href="#tag4" onclick="showComparison(false)">Alle Varianten vergleichen und wählen ↗</a></div>'+decisions.map(([i,tour,solo,left,right,why],k)=>{
  const stop=id=>trip.days[i].stops.find(x=>x.id===id)
  const paid=stop(tour),self=stop(solo)
  if(!paid||!self)return ''

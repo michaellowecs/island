@@ -1,7 +1,7 @@
 // Erstellt Island-2027.kml und Tag-1.kml bis Tag-10.kml aus dem Reiseplan: node build-maps.cjs
 const fs=require('fs')
-const plan=files=>Function('document','window','$','location',files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+';return {a,h,d,routes,via,media,placeURL,hotelImages}')
-const {a,h,d,routes,via,media,placeURL,hotelImages}=plan(['data.js','media.js','routes.js'])({}, {}, ()=>({}), {})
+const plan=files=>Function('document','window','$','location',files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+';return {a,h,d,routes,via,media,placeURL,hotelImages,variants}')
+const {a,h,d,routes,via,media,placeURL,hotelImages,variants}=plan(['data.js','media.js','routes.js','day4.js'])({}, {}, ()=>({}), {})
 const app=fs.readFileSync('app.js','utf8')
 const prices=Function('return '+app.match(/const stopPrices=(\{[^}]*\})/)[1])()
 const optional=JSON.parse(app.match(/const optional=(\[[^\]]*\])/)[1])
@@ -17,17 +17,18 @@ const nights={}
 d.slice(0,9).forEach((x,i)=>{if(x[4])(nights[x[4]]??=[]).push(i)})
 const hotel=(k,text)=>{const n=nights[k]||[],stays=n.filter(x=>!n.includes(x-1)).map(x=>{let e=x;while(n.includes(e+1))e++;return `${21+x}.–${22+e}.07.`}).join(' und ');return mark(h[k][0],(text||`${stays} · ca. CHF ${d[n[0]][5]} pro Doppelzimmer und Nacht`)+'\n'+(media[hotelImages[k]]?.[1]||'')+'\n'+placeURL(h[k][0]),'hotel',h[k][2],h[k][1])}
 const airport=mark(h[0][0],'21.07. Landung 16:00 Uhr · 29.07. Hertz-Rückgabe ca. 21:30 Uhr · 30.07. Abflug 01:05 Uhr\n'+placeURL('Keflavík Airport'),'airport',h[0][2],h[0][1])
-function content(i){
- const [,time,from,ids,to,,tip]=d[i],r=routes[i]
- const stops=ids.map(id=>mark(`T${i+1} · ${a[id][0]}${isOptional(i,id)?' (optional)':''}`,[`${21+i}.07.2027 · ${time}`,prices[id]?'Richtwert für zwei CHF '+prices[id]:'',tip,media[id]?.[1]||'',placeURL(a[id][0],id)].filter(Boolean).join('\n'),isOptional(i,id)?'extra':'stop',a[id][2],a[id][1])).join('')
- const line=r?`<Placemark><name>Tag ${i+1} · ${r.km} km · ca. ${hm(r.min)}</name><description>${esc([h[from][0],...(via[i].includes('→')||i===7?[via[i]]:[]),h[to][0]].join(' → '))} · Reine Fahrzeit ohne Pausen. OSRM / © OpenStreetMap-Mitwirkende</description><styleUrl>#road</styleUrl><LineString><tessellate>1</tessellate><coordinates>${r.coords.map(c=>c.join(',')).join(' ')}</coordinates></LineString></Placemark>`:''
+function content(i,v){
+ if(i===3&&!v)return variants.map(x=>content(3,x)).join('')
+ const [,,from,,to]=d[i],time=v?v.time:d[i][1],ids=v?v.ids:d[i][3],tip=v?v.tip:d[i][6],r=v?v.route:routes[i],way=v?v.via:via[i]
+ const stops=ids.map(id=>mark(`T${i+1} · ${a[id][0]}${v&&v!==variants[0]?' (Variante)':''}${isOptional(i,id)?' (optional)':''}`,[`${21+i}.07.2027 · ${time}`,prices[id]?'Richtwert für zwei CHF '+prices[id]:'',tip,media[id]?.[1]||'',placeURL(a[id][0],id)].filter(Boolean).join('\n'),isOptional(i,id)||v&&v!==variants[0]?'extra':'stop',a[id][2],a[id][1])).join('')
+ const line=r?`<Placemark><name>Tag ${i+1}${v?' · '+v.title:''} · ${r.km} km · ca. ${hm(r.min)}</name><description>${esc([h[from][0],...(v||way.includes('→')?[way]:[]),h[to][0]].join(' → '))} · Reine Fahrzeit ohne Pausen. OSRM / © OpenStreetMap-Mitwirkende</description><styleUrl>#road</styleUrl><LineString><tessellate>1</tessellate><coordinates>${r.coords.map(c=>c.join(',')).join(' ')}</coordinates></LineString></Placemark>`:''
  return stops+line
 }
 const folder=(name,body)=>`<Folder><name>${esc(name)}</name>${body}</Folder>`
-const extras=[['Strokkur','Tag 3 · im Geysirgebiet',-20.3005,64.312],['Öxarárfoss','Tag 3 · in Þingvellir',-21.118,64.266],['Silfra','Tag 3 · optional',-21.116,64.255],['Kerlingarfjöll','Hochlandalternative für Tag 4',-19.269,64.637],['Seltún','Optional · Reykjanes',-22.054,63.895],['Lava Show Vík','Vík · optional',-19.002,63.4177]]
+const extras=[['Strokkur','Tag 3 · im Geysirgebiet',-20.3005,64.312],['Öxarárfoss','Tag 3 · in Þingvellir',-21.118,64.266],['Silfra','Tag 3 · optional',-21.116,64.255],['Seltún','Optional · Reykjanes',-22.054,63.895],['Lava Show Vík','Vík · optional',-19.002,63.4177]]
 for(let i=0;i<10;i++){
  const [title,,from,,to]=d[i],r=routes[i]
  const ends=[...new Set([from,to])].map(k=>k?hotel(k):airport).join('')
- fs.writeFileSync(`Tag-${i+1}.kml`,doc(`Tag ${i+1} · ${r?r.km+' km · ca. '+hm(r.min):d[i][1]} · ${21+i}. Juli 2027`,folder(`Tag ${i+1} · ${title}`,content(i)+ends)))
+ fs.writeFileSync(`Tag-${i+1}.kml`,doc(`Tag ${i+1} · ${r?r.km+' km · ca. '+hm(r.min):d[i][1]} · ${21+i}. Juli 2027`,folder(`Tag ${i+1} · ${i===3?'Fünf Varianten':title}`,content(i)+ends)))
 }
-fs.writeFileSync('Island-2027.kml',doc('Südisland · '+range,d.map((x,i)=>content(i)&&folder(`Tag ${i+1} · ${x[0]}`,content(i))).join('')+folder('Hotels und Flughafen',Object.keys(nights).map(k=>hotel(+k)).join('')+hotel(9,'Alternative für 28.–29.07. · ca. CHF 255 pro Doppelzimmer und Nacht')+hotel(10,'Alternative in Vík · ca. CHF 520 pro Doppelzimmer und Nacht')+airport)+folder('Weitere Ideen',extras.map(([n,t,x,y])=>mark(n,t+'\n'+placeURL(n),'extra',x,y)).join(''))))
+fs.writeFileSync('Island-2027.kml',doc('Südisland · '+range,d.map((x,i)=>content(i)&&folder(`Tag ${i+1} · ${i===3?'Fünf Varianten':x[0]}`,content(i))).join('')+folder('Hotels und Flughafen',Object.keys(nights).map(k=>hotel(+k)).join('')+hotel(9,'Alternative für 28.–29.07. · ca. CHF 255 pro Doppelzimmer und Nacht')+hotel(10,'Alternative in Vík · ca. CHF 520 pro Doppelzimmer und Nacht')+airport)+folder('Weitere Ideen',extras.map(([n,t,x,y])=>mark(n,t+'\n'+placeURL(n),'extra',x,y)).join(''))))
