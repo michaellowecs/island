@@ -83,3 +83,15 @@ nav button{font-size:13px;margin:0}
 #savedPlaces a:hover{background:#c8e6db}
 #savedPlaces h3{font-size:15px;margin:16px 0 5px}
 @media(max-width:480px){nav a{margin-right:6px;font-size:12px}nav button{font-size:12px;padding:7px}}
+#pick{display:flex;overflow:auto;padding:10px 0}
+#pick button{flex:1;white-space:nowrap}
+#timeline{padding:18px 24px;background:white;border-radius:16px}
+#timeline h3{margin:0 0 14px}
+#timeline ol{padding:0;margin:0;list-style:none}
+#timeline li{display:flex;font-size:14px}
+#timeline time{width:63px;flex:none;font-weight:650;color:#087568;font-variant-numeric:tabular-nums}
+#timeline li div{position:relative;padding:0 0 15px 20px;border-left:2px solid #bdded8}
+#timeline li div:before{content:'';position:absolute;top:5px;left:-6px;background:#0e8075;width:10px;height:10px;border-radius:50%}
+#timeline li:last-child div{border-color:transparent}
+#timeline small{margin:0;color:#47635e}
+@media(max-width:650px){#pick{display:grid;grid-template-columns:repeat(5,1fr)}#pick button{padding:6px;font-size:13px}#timeline{padding:14px}}

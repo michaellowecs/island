@@ -7,15 +7,15 @@ const tips=[
 'Am Morgen eine Stunde für den Canyon, dann zum gebuchten Treffpunkt der geführten Gletscherwanderung in Skaftafell. Rund drei bis vier Stunden reservieren. Als kostenlose Alternative die Wanderung zum Svartifoss aktivieren.',
 'Zuerst die kleinere Lagune Fjallsárlón besuchen. Anschliessend für Jökulsárlón und Diamond Beach zwei Stunden reservieren. Der Strand liegt auf der Meerseite der Brücke. Eine Bootstour als bezahltes Extra eintragen. Die zweite Nacht im selben Hotel hält den Nachmittag frei.',
 'Puffertag für Wetter und verpasste Stopps. Über Vík zurück bis Selfoss. Bei gutem Wetter kann die Wanderung im Reykjadalur auf heute vorgezogen werden, um morgen mehr Zeit am Hafen zu haben.',
-'Früh ab Selfoss zum warmen Fluss im Reykjadalur. Etwa drei Stunden inklusive Baden. Danach nach Reykjavík und am Nachmittag zur Walbeobachtung ab dem alten Hafen. Rund drei Stunden und Zeit für den Check-in einplanen. Sky Lagoon als Alternative bei Ausfall.',
-'Die Abfahrtszeit ab Reykjavík vom Rückflug aus rückwärts planen. Neben der Fahrt noch Tanken, Mietwagenrückgabe, möglichen Shuttle und die Check-in-Empfehlung der Airline berücksichtigen. Bei frühem Flug das Gepäck am Vorabend packen.'
+'Früh ab Selfoss zum warmen Fluss im Reykjadalur. Etwa drei Stunden inklusive Baden. Danach nach Reykjavík und am Nachmittag zur Walbeobachtung ab dem alten Hafen. Rund drei Stunden und Zeit für den Check-in einplanen. Nach der Walbeobachtung nach Keflavík fahren, tanken und den Mietwagen am Vorabend zurückgeben. Rückgabeort und Öffnungszeiten beim Vermieter bestätigen. Danach im Aurora Hotel einchecken.',
+'Rückflug am 6. August um 07:20 Uhr Ortszeit. Vom Aurora Hotel sind es etwa 150 Meter zum Terminal. Ziel ist die Abflughalle um 04:30 Uhr.'
 ]
 const $=id=>document.getElementById(id)
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const money=x=>'CHF '+x.toLocaleString('de-CH',{maximumFractionDigits:2})
 const labels=['Flüge','Mietwagen · gesamte Reise','Treibstoff, Parken und Gebühren','Verpflegung']
 const key='island-blog-27-v3'
-let trip={arrival16:true,base:[858,1000,230,1100],days:d.map(([title,time,b,ids,e,c],i)=>({hotel:h[e][0],cost:c,note:'',time,stops:ids.map(id=>({name:a[id][0],id,off:[7,21,62,64].includes(id),price:({27:370,64:200,65:400,66:10,67:180,68:300,62:190})[id]||0}))}))}
+let trip={early:true,arrival16:true,base:[858,1000,230,1100],days:d.map(([title,time,b,ids,e,c],i)=>({hotel:h[e][0],cost:c,note:'',time,stops:ids.map(id=>({name:a[id][0],id,off:[7,21,62,64].includes(id),price:({27:370,64:200,65:400,66:10,67:180,68:300,62:190})[id]||0}))}))}
 
 function changed(){ $("incoming").hidden=true;
  $('shareStatus').textContent=''
@@ -25,6 +25,7 @@ function changed(){ $("incoming").hidden=true;
 }
 function active(day){return day.stops.filter(x=>!x.off)}
 function update(){
+ drawTimeline()
  listPlaces()
  let rooms=0,extras=0
  const report=trip.days.map((day,i)=>{
@@ -34,11 +35,11 @@ function update(){
  $('stay'+i).textContent=i===9?'Rückflug nach Zürich':day.hotel
  $('duration'+i).textContent=day.time
  $('amount'+i).textContent=day.cost+cost?money(day.cost+cost):'–'
- $('spots'+i).textContent=active(day).map(x=>x.name.split(' · ')[0]).join(' · ')||(i===9?'Mietwagen zurückgeben':'Keine Stopps')
+ $('spots'+i).textContent=active(day).map(x=>x.name.split(' · ')[0]).join(' · ')||(i===9?'Zum Terminal · 04:30 Uhr':'Keine Stopps')
  $('sum'+i).textContent=money(day.cost+cost)+' · Unterkunft und Aktivitäten'
  const r=routes[i]
  const start=i?trip.days[i-1].hotel:h[0][0]
- const label=r?r.km+' km · '+Math.floor(r.min/60)+' h '+String(r.min%60).padStart(2,'0')+' min reine Fahrt':'Kein Mietwagen · ca. 3½ h Bus'
+ const label=r?r.km+' km · '+Math.floor(r.min/60)+' h '+String(r.min%60).padStart(2,'0')+' min reine Fahrt':i===9?'150 m zu Fuss':'Kein Mietwagen · ca. 3½ h Bus'
  $('quick'+i).innerHTML=route(i,true)
  $('route'+i).innerHTML='<strong>'+safe(start)+' → '+safe(day.hotel)+'</strong><div class="navlinks">'+route(i)+'</div><small>Basisroute · '+label+' · '+via[i]+'</small>'
  if(i<9&&$('hotel'+i).dataset.name!==day.hotel){$('hotel'+i).innerHTML=hotelPreview(i);$('hotel'+i).dataset.name=day.hotel}
@@ -50,7 +51,7 @@ function update(){
  $('distance').textContent=routes.reduce((n,r)=>n+(r?.km||0),0).toLocaleString('de-CH')+' km'
  if(window.refreshRoadLinks)window.refreshRoadLinks()
  $('breakdown').textContent='Hotels '+money(rooms)+' · Stopps und Bus '+money(extras)+' · Gesamt '+money(total)+' · pro Person '+money(total/2)
- $('plan').value=['Bitte prüfe Route, Fahrzeiten, Hotel- und Flugpreise für zwei Erwachsene, 28.07.–06.08.2027. Direkt ab Zürich nach Keflavík, Landung ca. 16 Uhr Ortszeit, erste Nacht Reykjavík, moderne Unterkünfte. Berücksichtige die Tageskommentare und berechne die Gesamtkosten neu.',...report,labels.map((x,i)=>x+' '+money(trip.base[i])).join(', '),$('breakdown').textContent].join('\n\n')
+ $('plan').value=['Bitte prüfe Route, Fahrzeiten, Hotel- und Flugpreise für zwei Erwachsene, 28.07.–06.08.2027. Direkt ab Zürich nach Keflavík, Landung ca. 16 Uhr Ortszeit, Rückflug 06.08. um 07:20 Uhr, erste Nacht Reykjavík, moderne Unterkünfte. Berücksichtige die Tageskommentare und berechne die Gesamtkosten neu.',...report,labels.map((x,i)=>x+' '+money(trip.base[i])).join(', '),$('breakdown').textContent].join('\n\n')
 
 }
 function gm(label,url){
@@ -60,6 +61,7 @@ function mapsURL(pts,mode='driving'){
  return 'https://www.google.com/maps/dir/?api=1&travelmode='+mode+'&origin='+pts[0]+'&destination='+pts.at(-1)+(pts.length>2?'&waypoints='+pts.slice(1,-1).join('%7C'):'')
 }
 function route(i,short=false){
+ if(i===9&&trip.days[8].hotel===h[11][0])return gm('Google Maps · Fussweg',mapsURL([encodeURIComponent(h[11][0]),'Keflavik%20Airport%20Terminal'],'walking'))
  if(i===2){
  const bus=gm('Google Maps · Busziel','https://www.google.com/maps/search/?api=1&query=Landmannalaugar%20Iceland')
  return short?bus:bus+' '+gm('Landhotel · Einstieg','https://www.google.com/maps/search/?api=1&query=Landhotel%20Hella%20Iceland')+' '+gm('TREX · Fahrplan','https://trex.is/tour/landmannalaugar/')
@@ -100,9 +102,9 @@ function selectHotel(start,count,idx,cost){
  render();changed()
 }
 function compare(){
- const prices=[[8,500,631,9469184],[1,310,385,74431957],[9,255,318,4849923],[2,450,564,4346325],[10,520,649,9154340],[3,510,634,2917498]]
+ const prices=[[11,340,428,1856403],[8,500,631,9469184],[1,310,385,74431957],[9,255,318,4849923],[2,450,564,4346325],[10,520,649,9154340],[3,510,634,2917498]]
  const date=j=>new Date(Date.UTC(2027,6,28+j)).toISOString().slice(0,10)
- $('comparison').innerHTML=[[0,1,[8]],[1,2,[1,9]],[3,2,[2,10]],[5,2,[3]],[7,1,[9,1]],[8,1,[8]]].map(([i,n,opts])=>{
+ $('comparison').innerHTML=[[0,1,[8]],[1,2,[1,9]],[3,2,[2,10]],[5,2,[3]],[7,1,[9,1]],[8,1,[11,8]]].map(([i,n,opts])=>{
  const fmt=j=>date(j).slice(5).split('-').reverse().join('.')
  return '<h3>'+fmt(i)+' – '+fmt(i+n)+' · '+n+(n===1?' Nacht':' Nächte')+'</h3>'+opts.map(k=>{
  const [,cost,usd,code]=prices.find(x=>x[0]===k)
@@ -185,6 +187,13 @@ function arrivalPlan(t){
    if(lagoon)lagoon.off=true
   }
   t.arrival16=true
+ }
+ if(!t.early){
+  if(t.days[8].hotel===h[8][0]&&t.days[8].cost===500){
+    Object.assign(t.days[8],{hotel:h[11][0],cost:340,time:d[8][1]})
+    t.days[9].time=d[9][1]
+  }
+  t.early=true
  }
  return t
 }

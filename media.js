@@ -69,7 +69,7 @@ const media = {
   ]
 }
 const dailyImages={60:0,43:1,27:2,39:3,55:4,7:5,53:6,45:7}
-const hotelImages={1:'land',2:'kria',3:'foss',8:'sand',9:'south',10:'katla'}
+const hotelImages={1:'land',2:'kria',3:'foss',8:'sand',9:'south',10:'katla',11:'aurora'}
 function placePreview(name,id,hotel=false){
  const maps=placeURL(name,id)
  const locationIndex=dailyImages[id]
@@ -95,7 +95,7 @@ function placeURL(name,id){
 function listPlaces(){
  const link=(name,id)=>'<a target="_blank" rel="noopener" href="'+placeURL(name,id)+'">'+safe(name)+' ↗</a>'
  const hotels=[...new Set(trip.days.slice(0,9).map(x=>x.hotel.trim()).filter(Boolean))]
- const options=[1,2,3,8,9,10].map(i=>h[i][0]).filter(x=>!hotels.includes(x))
+ const options=[1,2,3,8,9,10,11].map(i=>h[i][0]).filter(x=>!hotels.includes(x))
  let list='<h3>Hotels</h3>'+hotels.map(x=>link(x)).join('')
  if(options.length)list+='<h3>Hotelalternativen</h3>'+options.map(x=>link(x)).join('')
  trip.days.forEach((day,i)=>{
@@ -105,3 +105,5 @@ function listPlaces(){
  const out=$('savedPlaces')
  if(out.dataset.last!==list){out.innerHTML=list;out.dataset.last=list}
 }
+
+media.aurora=['https://cdn.sanity.io/images/zabp9mt6/production/6f68f16c1f95fe339d77a4e0bbe52cf6e86adb11-2812x2088.jpg?w=800','https://www.aurorahotel.is/']
