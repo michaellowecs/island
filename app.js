@@ -18,7 +18,7 @@ const key='island-blog-27-v3'
 let trip={base:[858,1000,230,1100],days:d.map(([title,time,b,ids,e,c],i)=>({hotel:h[e][0],cost:c,note:'',time,stops:ids.map(id=>({name:a[id][0],id,off:[7,21,62].includes(id),price:({27:370,64:200,65:400,66:10,67:180,68:300,62:190})[id]||0}))}))}
 
 function changed(){ $("incoming").hidden=true;
- $('shareStatus').textContent='Änderungen mit einem neuen Link weitergeben.'
+ $('shareStatus').textContent=''
  $('linkText').hidden=true
  try{localStorage.setItem(key,JSON.stringify(trip))}catch{$('warning').textContent='Speichern im Browser nicht möglich. Bitte Link sichern.'}
  update()
@@ -30,6 +30,10 @@ function update(){
  rooms+=day.cost
  const cost=active(day).reduce((sum,x)=>sum+x.price,0)
  extras+=cost
+ $('stay'+i).textContent=i===9?'Rückflug nach Zürich':day.hotel
+ $('duration'+i).textContent=day.time
+ $('amount'+i).textContent=day.cost+cost?money(day.cost+cost):'–'
+ $('spots'+i).textContent=active(day).map(x=>x.name.split(' · ')[0]).join(' · ')||(i===9?'Mietwagen zurückgeben':'Keine Stopps')
  $('sum'+i).textContent=money(day.cost+cost)+' · Unterkunft und Aktivitäten'
  const r=routes[i]
  const start=i?trip.days[i-1].hotel:h[0][0]
@@ -39,7 +43,9 @@ function update(){
  return ['Tag '+(i+1)+' · '+d[i][0]+' · '+day.time,day.stops.map(x=>(x.off?'Gestrichen: ':'')+x.name+' ('+money(x.price)+')').join(' / '),day.hotel+' '+money(day.cost),day.note].join('\n')
  })
  const total=rooms+extras+trip.base.reduce((x,y)=>x+y,0)
- $('total').textContent=money(total)+' · '+money(total/2)+' p. P.'
+ $('total').textContent=money(total)
+ $('each').textContent=money(total/2)
+ $('distance').textContent=routes.reduce((n,r)=>n+(r?.km||0),0).toLocaleString('de-CH')+' km'
  $('breakdown').textContent='Hotels '+money(rooms)+' · Stopps und Bus '+money(extras)+' · Gesamt '+money(total)+' · pro Person '+money(total/2)
  $('plan').value=['Bitte prüfe Route, Fahrzeiten, Hotel- und Flugpreise für zwei Erwachsene, 28.07.–06.08.2027. Direkt ab Zürich nach Keflavík, erste Nacht Reykjavík, moderne Unterkünfte. Berücksichtige die Tageskommentare und berechne die Gesamtkosten neu.',...report,labels.map((x,i)=>x+' '+money(trip.base[i])).join(', '),$('breakdown').textContent].join('\n\n')
 
@@ -89,19 +95,30 @@ function compare(){
 function hotelBox(k){return placePreview(h[k][0],hotelImages[k],true)}
 compare()
 function render(){
- $('days').innerHTML=trip.days.map((_,i)=>'<article id="day'+i+'">'+card(i)+'</article>').join('')
+ const opened=new Set([...document.querySelectorAll('#days details[open]')].map(x=>x.id))
+ $('days').innerHTML=trip.days.map((_,i)=>`<details class="day" id="day${i}" ${opened.has('day'+i)?'open':''}>
+ <summary><img src="images/${i}.jpg" alt=""><span class="when">Tag ${i+1}<em>${i<4?28+i+'. Juli':i-3+'. Aug.'}</em></span>
+ <span class="where"><strong>${d[i][0]}</strong><span id="spots${i}"></span></span>
+ <span class="night"><strong id="duration${i}"></strong><span id="stay${i}"></span></span>
+ <span class="amt" id="amount${i}"></span></summary>
+ <article id="body${i}">${card(i)}</article></details>`).join('')
  $('expenses').innerHTML=labels.map((s,i)=>'<label class="row">'+s+price(trip.base[i],'base.'+i)+'</label>').join('')
  update()
 }
-function toggleStop(i,j){let x=trip.days[i].stops[j];x.off=!x.off;$('day'+i).innerHTML=card(i);changed()}
-function addStop(ev,i){ev.preventDefault();let name=ev.target.elements[0].value.trim();if(!name)return;trip.days[i].stops.push({name,off:false,price:0});$('day'+i).innerHTML=card(i);changed()}
+function toggleStop(i,j){let x=trip.days[i].stops[j];x.off=!x.off;$('body'+i).innerHTML=card(i);changed()}
+function addStop(ev,i){ev.preventDefault();let name=ev.target.elements[0].value.trim();if(!name)return;trip.days[i].stops.push({name,off:false,price:0});$('body'+i).innerHTML=card(i);changed()}
 document.addEventListener('input',e=>{
  const el=e.target;if(!el.dataset.path)return
  let parts=el.dataset.path.split('.'),prop=parts.pop(),obj=parts.reduce((v,k)=>v[k],trip)
  obj[prop]=el.type==='number'?Math.max(0,Math.min(999999,Number(el.value)||0)):el.value
  changed()
 })
-$('jump').innerHTML=d.map((_,i)=>'<a href="#day'+i+'">Tag '+(i+1)+'</a>').join('')
+const rows=()=>[...document.querySelectorAll('.day')]
+const expanded=()=>rows().every(el=>el.open)
+$('all').onclick=()=>{const open=!expanded();rows().forEach(el=>el.open=open)}
+document.addEventListener('toggle',()=>{$('all').textContent=expanded()?'Alle schliessen':'Alle öffnen'},true)
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{const panel=$(a.hash.slice(1));if(panel.tagName==='DETAILS')panel.open=true})
+
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('plan').value);$('result').textContent='Kopiert.'}catch{$('plan').select();$('result').textContent='Bitte markierten Text kopieren.'}}
 $('download').onclick=()=>{let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([$('plan').value],{type:'text/plain;charset=utf-8'}));link.download='Island-Plan.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)}
 function valid(t){
@@ -132,11 +149,11 @@ async function decode(v){
  return t
 }
 $('sharePlan').onclick=async()=>{
- const status=$('shareStatus'),box=$('linkText')
+ const status=$('shareStatus'),box=$('linkText'); $('messages').scrollIntoView()
  try{
  const url=location.href.split('#')[0]+'#plan='+await encode(trip)
  box.hidden=false;box.value=url
- try{await navigator.clipboard.writeText(url);status.textContent='Link kopiert. Jetzt in die Nachricht einfügen.'}
+ try{await navigator.clipboard.writeText(url);status.textContent='Link mit allen Änderungen und Notizen kopiert.'}
  catch{box.select();status.textContent='Bitte den markierten Link kopieren.'}
  }catch{status.textContent='Link konnte nicht erstellt werden. Nutze einen aktuellen Browser oder speichere den Plan als TXT.'}
 }
