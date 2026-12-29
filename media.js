@@ -80,7 +80,7 @@ function placePreview(name,id,hotel=false){
  let credit=''
  if(author)credit='<small><a target="_blank" href="https://commons.wikimedia.org/wiki/File:'+src.split('/').pop()+'">'+author.split(' · ')[0]+'</a> · <a href="https://creativecommons.org/'+({26:'publicdomain/zero/1.0',28:'licenses/by/4.0',30:'licenses/by/2.0'}[id])+'/">'+author.split(' · ')[1]+'</a></small>'
  if(locationIndex>9)credit='<small><a target="_blank" href="https://commons.wikimedia.org/wiki/File:'+photos[locationIndex][1]+'">'+photos[locationIndex][2]+'</a> · '+licenseText(photos[locationIndex][3])+'</small>'
- return '<div class="place">'+(src?'<a href="'+url+'" target="_blank"><img loading="lazy" referrerpolicy="no-referrer" alt="'+safe(name)+'" src="'+safe(src)+'"></a>':'')+'<div><strong>'+safe(name)+'</strong><br><a target="_blank" href="'+maps+'">Ort in Maps ↗</a>'+(url?' · <a target="_blank" href="'+url+'">'+(hotel?'Hotelwebsite':'Ortsinfo')+' ↗</a>':'')+credit+'</div></div>'
+ return '<div class="place">'+(src?'<a href="'+url+'" target="_blank"><img loading="lazy" referrerpolicy="no-referrer" alt="'+safe(name)+'" src="'+safe(src)+'"></a>':'')+'<div><strong>'+safe(name)+'</strong><br><a target="_blank" href="'+maps+'">Ort in Maps ↗</a>'+(url?' · <a target="_blank" href="'+url+'">'+(isBnb(name)?'Airbnb':hotel?'Hotelwebsite':'Ortsinfo')+' ↗</a>':'')+credit+'</div></div>'
 }
 function hotelPreview(i){
  const day=trip.days[i],idx=h.findIndex(x=>x[0]===day.hotel)
@@ -91,13 +91,14 @@ Object.assign(media,{"64":["https://res.cloudinary.com/itb-database/image/upload
 
 function placeURL(name,id){
  const q=({44:'Þingvellir National Park',41:'Geysir Haukadalur',55:'Reynisfjara Beach',52:'Diamond Beach Jökulsárlón',65:'Katlatrack Vík',66:'Reykjadalur Hot Spring Thermal River',67:'Elding Whale Watching Reykjavík',68:'Skaftafell Visitor Centre',70:'Kerid Crater',71:'Skogar Museum',72:'Solheimasandur Plane Wreck Parking',73:'Eldhraun Lava Field',74:'Viking Cafe Stokksnes',75:'Bridge Between Continents',76:'Gunnuhver',77:'Sun Voyager',78:'Perlan',79:'Rainbow Street Reykjavik',80:'Heimaey',81:'Eldfell',82:'Storhofdi Puffin Lookout',84:'Gjain',86:'Secret Lagoon Fludir',87:'Landmannalaugar',88:'Hveradalir Kerlingarfjoll'})[id]||name
- return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', Iceland')
+ return 'https://www.google.com/maps/search/?api=1&query='+mapsPlace(q)
 }
 function listPlaces(){
  const link=(name,id)=>'<a target="_blank" rel="noopener" href="'+placeURL(name,id)+'">'+safe(name)+' ↗</a>'
  const hotels=[...new Set(trip.days.slice(0,9).map(x=>x.hotel.trim()).filter(x=>x&&x!==noHotel))]
  const options=[1,2,3,8,9,10].map(i=>h[i][0]).filter(x=>!hotels.includes(x))
- let list='<h3>Hotels</h3>'+hotels.map(x=>link(x)).join('')
+ let list='<h3>Unterkünfte im Plan</h3>'+hotels.map(x=>link(x)).join('')
+ list+='<h3>Airbnb-Alternativen</h3>'+bnbs.filter(x=>!hotels.includes(x.name)).map(x=>link(x.name)).join('')
  if(options.length)list+='<h3>Hotelalternativen</h3>'+options.map(x=>link(x)).join('')
  trip.days.forEach((day,i)=>{
  if(!day.stops.length)return

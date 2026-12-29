@@ -48,7 +48,7 @@ function update(){
  $('sum'+i).textContent=money(day.cost+cost)+' · Unterkunft und Aktivitäten'
  const r=routes[i]
  const start=i?trip.days[i-1].hotel:h[0][0]
- const label=r?r.km+' km · '+Math.floor(r.min/60)+' h '+String(r.min%60).padStart(2,'0')+' min reine Fahrt':i===1?'Zu Fuss · das Auto bleibt beim Hotel':i===3?'Kein Mietwagen · ca. 3½ h Bus':'FI570 · 01:05 bis 06:50 Uhr'
+ const label=r?r.km+' km · '+Math.floor(r.min/60)+' h '+String(r.min%60).padStart(2,'0')+' min reine Fahrt':i===1?'Zu Fuss · das Auto bleibt bei der Unterkunft':i===3?'Kein Mietwagen · ca. 3½ h Bus':'FI570 · 01:05 bis 06:50 Uhr'
  $('route'+i).innerHTML='<strong>'+(i===9?'Keflavík → Zürich':safe(start)+' → '+safe(day.hotel))+'</strong><small>'+label+(r?' · Ausgangsroute':'')+'</small><div class="navlinks">'+route(i)+(i<9?' <button onclick="showRoadDay('+i+')">Strassenkarte ↓</button>':'')+'</div>'
  if(i<9&&day.hotel!==noHotel&&$('hotel'+i).dataset.name!==day.hotel){$('hotel'+i).innerHTML=hotelPreview(i);$('hotel'+i).dataset.name=day.hotel}
  return ['Tag '+(i+1)+' · '+d[i][0]+' · '+day.time,day.stops.filter(x=>!hiddenStop(i,x)).map(x=>(x.off?'Gestrichen: ':'')+x.name+' ('+money(x.price)+')').join(' / '),day.hotel+' '+money(day.cost),day.note].join('\n')
@@ -58,7 +58,7 @@ function update(){
  $('each').textContent=money(total/2)
  $('distance').textContent=routes.reduce((n,r)=>n+(r?.km||0),0).toLocaleString('de-CH')+' km'
  if(window.refreshRoadLinks)window.refreshRoadLinks()
- $('breakdown').textContent='Hotels '+money(rooms)+' · Stopps und Bus '+money(extras)+' · Gesamt '+money(total)+' · pro Person '+money(total/2)
+ $('breakdown').textContent='Unterkünfte '+money(rooms)+' · Stopps und Bus '+money(extras)+' · Gesamt '+money(total)+' · pro Person '+money(total/2)
  $('plan').value=['Bitte prüfe Route, Fahrzeiten, Hotel- und Flugpreise für zwei Erwachsene, 21.07.–30.07.2027. Icelandair FI569 ab Zürich 14:00 Uhr, Landung in Keflavík 16:00 Uhr, Hertz RAV4, selbstständige Ausflüge bevorzugt, Mietwagenrückgabe 29.07. gegen 21:30 Uhr, Rückflug FI570 am 30.07. um 01:05 Uhr, erste zwei Nächte Reykjavík, moderne Unterkünfte, vegane und laktosefreie Küche, guter Kaffee. Berücksichtige die Tageskommentare und berechne die Gesamtkosten neu.',...report,labels.map((x,i)=>x+' '+money(trip.base[i])).join(', '),$('breakdown').textContent].join('\n\n')
 
 }
@@ -72,7 +72,7 @@ function route(i,short=false){
  if(i===9)return gm('Google Maps · Terminal','https://www.google.com/maps/search/?api=1&query=Keflavik%20Airport%20Terminal')
  if(i===3&&variant().key!=='trex'){
  const v=variant(),on=active(trip.days[3]).map(x=>x.id)
- const p=[trip.days[2].hotel,...v.maps.filter(x=>on.includes(x[0])).map(x=>x[1]),trip.days[3].hotel].map(x=>encodeURIComponent(x+', Iceland')),links=[]
+ const p=[trip.days[2].hotel,...v.maps.filter(x=>on.includes(x[0])).map(x=>x[1]),trip.days[3].hotel].map(mapsPlace),links=[]
  for(let j=0;j<p.length-1;j+=4)links.push(gm('Google Maps'+(p.length>5?' · Teil '+(links.length+1):''),mapsURL(p.slice(j,j+5))))
  return [...links,...(short?[]:v.links.map(x=>gm(...x)))].join(' ')
  }
@@ -81,13 +81,13 @@ function route(i,short=false){
  return short?bus:bus+' '+gm('Landhotel · Einstieg','https://www.google.com/maps/search/?api=1&query=Landhotel%20Hella%20Iceland')+' '+gm('TREX · Fahrplan','https://trex.is/tour/landmannalaugar/')
  }
  if(i===1){
- const foot=[trip.days[0].hotel,...active(trip.days[1]).filter(x=>[60,79,77,61,69].includes(x.id)).map(x=>({69:'Old Harbour Reykjavik',77:'Sun Voyager',79:'Rainbow Street Reykjavik',61:'Harpa Concert Hall'}[x.id]||x.name))].map(x=>encodeURIComponent(x+', Iceland'))
+ const foot=[trip.days[0].hotel,...active(trip.days[1]).filter(x=>[60,79,77,61,69].includes(x.id)).map(x=>({69:'Old Harbour Reykjavik',77:'Sun Voyager',79:'Rainbow Street Reykjavik',61:'Harpa Concert Hall'}[x.id]||x.name))].map(mapsPlace)
  const parts=[]
  for(let j=0;j<foot.length-1;j+=4)parts.push(gm('Google Maps · Rundgang'+(foot.length>5?' '+(parts.length+1):''),mapsURL(foot.slice(j,j+5),'walking')))
  return parts.join(' ')
  }
  const stops=active(trip.days[i]).filter(x=>![60,61,63,7,68].includes(x.id)).map(x=>({21:'Solheimajokull Parking',69:'Old Harbour Reykjavik',55:'Reynisfjara Beach Parking',31:'Dyrholaey Viewpoint Parking',26:'Seljalandsfoss Parking',39:'Skogafoss Parking',41:'Geysir Parking',43:'Gullfoss Parking',28:'Fjallsarlon Glacier Parking',52:'Diamond Beach Iceland Parking',70:'Kerid Crater Parking',71:'Skogar Museum',72:'Solheimasandur Plane Wreck Parking',73:'63.74593,-18.16107',74:'Viking Cafe Stokksnes',75:'Bridge Between Continents',76:'Gunnuhver',65:'Katlatrack Vik',66:'Reykjadalur Hot Spring Thermal River Parking',17:'Skogar Museum',57:'Skaftafell Visitor Centre',44:'Thingvellir P1',30:'Fjadrargljufur Parking',53:'Jokulsarlon Main Parking'}[x.id]||x.name))
- const pts=[i?trip.days[i-1].hotel:h[0][0],...stops,trip.days[i].hotel].filter((p,k,l)=>p!==l[k-1]).map(p=>encodeURIComponent(/^\d/.test(p)?p:p+', Iceland'))
+ const pts=[i?trip.days[i-1].hotel:h[0][0],...stops,trip.days[i].hotel].filter((p,k,l)=>p!==l[k-1]).map(mapsPlace)
  let links=[]
  for(let j=0;j<pts.length-1;j+=4){
  const q=pts.slice(j,j+5)
@@ -97,7 +97,7 @@ function route(i,short=false){
  const walk=active(trip.days[i]).filter(x=>[60,61,63,7].includes(x.id))
  if(walk.length){
  const from=i===0?trip.days[0].hotel:i===4?'Seljalandsfoss Parking':'Skaftafell Visitor Centre'
- links.push(gm('Fussweg',mapsURL([from,...walk.map(x=>x.name)].map(x=>encodeURIComponent(x+', Iceland')),'walking')))
+ links.push(gm('Fussweg',mapsURL([from,...walk.map(x=>x.name)].map(mapsPlace),'walking')))
  }
  if(i===5&&active(trip.days[i]).some(x=>x.id===68))links.push(gm('Gletschertour · Treffpunkt prüfen',media[68][1]))
  }
@@ -112,13 +112,14 @@ function card(i){
  <strong>Stopps · CHF für zwei</strong>
  ${day.stops.map((x,j)=>hiddenStop(i,x)?'':`<div class="row stop"><span class="${x.off?'cut':''}">${placePreview(x.name,x.id)}</span>${x.off?money(x.price):price(x.price,p+'stops.'+j+'.price')}<button onclick="toggleStop(${i},${j})">${x.off?'Einplanen':'Streichen'}</button></div>`).join('')}
  <form class="row" onsubmit="addStop(event,${i})"><input required maxlength="140" aria-label="Neuer Stopp" placeholder="Ort oder Aktivität"><button>+ Hinzufügen</button></form>
- ${i===8&&day.hotel===noHotel?'<p>Keine Unterkunft nötig. Der Flug startet um 01:05 Uhr.</p>':i<9?`<div id="hotel${i}"></div><label>Hotel und Zimmerpreis in CHF</label><div class="row"><input aria-label="Hotel" value="${safe(day.hotel)}" data-path="${p}hotel">${price(day.cost,p+'cost')}</div>`:'Rückflug ab Keflavík'}
+ ${i===8&&day.hotel===noHotel?'<p>Keine Unterkunft nötig. Der Flug startet um 01:05 Uhr.</p>':i<9?`<div id="hotel${i}"></div><label>Unterkunft und Preis pro Nacht in CHF</label><div class="row"><input aria-label="Hotel" value="${safe(day.hotel)}" data-path="${p}hotel">${price(day.cost,p+'cost')}</div>`:'Rückflug ab Keflavík'}
  <label>Gemeinsame Notizen · Tag ${i+1}<textarea rows="3" placeholder="Name und Kommentar …" data-path="${p}note">${safe(day.note)}</textarea></label><strong id="sum${i}"></strong></div>`
 }
 
 function selectHotel(start,count,idx,cost){
  for(let j=start;j<start+count;j++){trip.days[j].hotel=h[idx][0];trip.days[j].cost=cost}
  render();changed()
+ if(window.redrawRoad)window.redrawRoad()
 }
 function compare(){
  const prices=[[11,340,428,1856403],[8,500,631,9469184],[1,310,385,74431957],[9,255,318,4849923],[2,450,564,4346325],[10,520,649,9154340],[3,510,634,2917498]]
@@ -129,9 +130,19 @@ function compare(){
  const [,cost,usd,code]=prices.find(x=>x[0]===k)
  const url='https://www.booking.com/searchresults.html?ss='+encodeURIComponent(h[k][0]+', Iceland')+'&checkin='+date(i)+'&checkout='+date(i+n)+'&group_adults=2&group_children=0&no_rooms=1&selected_currency=CHF'
  return '<div class="box">'+hotelBox(k)+'<a target="_blank" href="https://www.vio.com/Hotel/'+code+'/en">Ø '+(k===3?'Juli':'August')+' USD '+usd+'</a> · '+money(cost)+' / Nacht · '+money(cost*n)+' gesamt<br><a target="_blank" href="'+url+'">Preis für unsere Daten prüfen ↗</a> <button onclick="selectHotel('+[i,n,k,cost].join(',')+')">Übernehmen</button></div>'
- }).join('')
+ }).join('')+bnbs.filter(x=>x.stay[0]===i).map(x=>'<div class="box bnb">'+hotelBox(x.idx)+'<span class="fav">🏆 Gäste-Favorit · ★ '+x.rating+' ('+x.reviews+')</span>'+(bnbTop.includes(x)?'<span class="fav tip">Unsere Empfehlung</span>':'')+'<p>'+x.text+'<br>📍 '+x.way+'</p><b>'+money(x.price)+' gesamt</b> · '+money(x.night)+' / Nacht <button onclick="selectHotel('+[i,n,x.idx,x.night].join(',')+')">Übernehmen</button></div>').join('')
  }).join('')
 }
+function selectAll(airbnb){
+ for(const x of bnbTop)for(let j=x.stay[0];j<x.stay[0]+x.stay[1];j++)Object.assign(trip.days[j],airbnb?{hotel:x.name,cost:x.night}:{hotel:h[d[j][4]][0],cost:d[j][5]})
+ render();changed()
+ if(window.redrawRoad)window.redrawRoad()
+}
+function staySums(){
+ const bnb=bnbTop.reduce((n,x)=>n+x.price,0),hotels=d.slice(0,8).reduce((n,x)=>n+x[5],0)
+ $('staySums').innerHTML='<button class="primary" onclick="selectAll(true)">Alle Airbnb-Empfehlungen übernehmen · '+money(bnb)+'</button> <button onclick="selectAll(false)">Alle Hotels · '+money(hotels)+'</button>'
+}
+staySums()
 function hotelBox(k){return placePreview(h[k][0],hotelImages[k],true)}
 compare()
 function render(){

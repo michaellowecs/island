@@ -21,6 +21,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pin.option{background:white;color:#113e54;border-color:#113e54}
 .pin.hotel{background:#d9540b;border-radius:7px;font-size:14px}
 .pin.hotelalt{background:white;color:#d9540b;border-color:#d9540b;border-radius:7px;font-size:14px}
+.pin.bnb{background:#e31c5f;border-radius:7px;font-size:14px}
 .pin.essen{background:#4c9a2a;font-size:13px}
 .pin.kaffee{background:#7a4a21;font-size:13px}
 .pin.praktisch{background:#6a3f97;font-size:13px}

@@ -3,10 +3,10 @@ const $=id=>document.getElementById(id)
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const gm=(label,url)=>'<a target="_blank" rel="noopener" href="'+safe(url)+'">'+label+' ↗</a>'
 const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.body.append(s)})
-load('media.js?v=karte1').then(()=>load('food.js?v=karte1')).then(()=>{
+load('media.js?v=bnb1').then(()=>load('airbnb.js?v=bnb1')).then(()=>load('food.js?v=bnb1')).then(()=>{
  const kinds=[
   ['ort','3','Sehenswürdigkeit im Plan'],['option','3','Optional oder Variante'],
-  ['hotel','H','Hotel im Plan'],['hotelalt','H','Hotelalternative'],
+  ['hotel','H','Hotel im Plan'],['hotelalt','H','Hotelalternative'],['bnb','A','Airbnb · Gäste-Favorit'],
   ['essen','🌱','Vegan oder laktosefrei essen'],['kaffee','☕','Guter Kaffee'],
   ['praktisch','🧭','Flughafen, Mietauto, Fähre, Einkauf'],['idee','★','Weitere Idee']
  ]
@@ -32,6 +32,7 @@ load('media.js?v=karte1').then(()=>load('food.js?v=karte1')).then(()=>{
  d.slice(0,8).forEach((x,i)=>(nights[x[4]]??=[]).push(i))
  for(const k in nights)add('hotel',h[k][0],h[k][1],h[k][2],[...nights[k],...nights[k].map(i=>i+1)],nights[k].map(i=>(21+i)+'.–'+(22+i)+'. Juli').join(', '),gm('Google Maps',placeURL(h[k][0]))+gm('Website',media[hotelImages[k]][1]),media[hotelImages[k]][0],'H')
  for(const [k,i] of [[9,2],[10,4]])add('hotelalt',h[k][0],h[k][1],h[k][2],[i],'Alternative, nicht im Plan',gm('Google Maps',placeURL(h[k][0]))+gm('Website',media[hotelImages[k]][1]),media[hotelImages[k]][0],'H')
+ for(const x of bnbs)add('bnb',x.name,x.lat,x.lon,Array.from({length:x.stay[1]+1},(_,j)=>x.stay[0]+j),'★ '+x.rating+' ('+x.reviews+') · CHF '+x.price+' für '+x.stay[1]+(x.stay[1]>1?' Nächte':' Nacht')+'<br>'+x.text+'<br>Position ungefähr',gm('Airbnb',x.url)+gm('Google Maps',placeURL(x.name)),media['bnb'+x.id][0],'A')
  meals.forEach((rows,i)=>Object.values(rows).flat().forEach(k=>{
   const x=eat[k],coffee=x.tag==='kaffee'
   add(coffee?'kaffee':'essen',x.n,x.lat,x.lon,[i],'<b>'+eatTags[x.tag]+'</b><br>'+safe(x.text)+'<br>🕒 '+safe(x.time),gm('Google Maps',eatURL(x))+gm('Infos',x.site),x.img,coffee?'☕':'🌱')

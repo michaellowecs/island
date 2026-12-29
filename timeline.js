@@ -28,9 +28,9 @@ function timelineItem(i,day,time,v,title,info){
  const src=local!==undefined?'images/'+local+'.jpg':media[id]?.[0]
  const link=local!==undefined?'https://commons.wikimedia.org/wiki/File:'+photos[local][1]:media[id]?.[1]
  const planned=stop&&day.stops.find(x=>x.id===v)
- const cost=v==='Hotel'?money(day.cost)+' · Doppelzimmer pro Nacht':planned?.price?money(planned.price)+' für zwei':''
+ const cost=v==='Hotel'?money(day.cost)+(isBnb(day.hotel)?' · Airbnb pro Nacht':' · Doppelzimmer pro Nacht'):planned?.price?money(planned.price)+' für zwei':''
  const site=hotel?media[id]?.[1]:stop?(dailyImages[v]<8?'':media[v]?.[1]):''
- const links=stop||v==='Hotel'?'<span class="itemlinks">'+gm('Karte',placeURL(hotel?hotelName:title,stop?v:undefined))+(site&&!site.includes('google.com/maps')?gm(hotel?'Hotelwebsite':'Infos',site):'')+'</span>':''
+ const links=stop||v==='Hotel'?'<span class="itemlinks">'+gm('Karte',placeURL(hotel?hotelName:title,stop?v:undefined))+(site&&!site.includes('google.com/maps')?gm(hotel?isBnb(hotelName)?'Airbnb':'Hotelwebsite':'Infos',site):'')+'</span>':''
  const credit=local!==undefined?photos[local][2]+' · '+licenseText(photos[local][3]):({26:'Robert Lukeman · CC0',28:'Unukorno · CC BY 4.0',30:'Guillaume Baviere · CC BY 2.0'})[id]
  const pic=src&&v!=='Start'?'<a class="snapshot" target="_blank" rel="noopener" href="'+safe(link)+'"><img loading="lazy" alt="'+safe(hotel?hotelName:title)+'" src="'+safe(src)+'" onerror="this.parentElement.hidden=true"></a>':''
  const chapter=stop?blogStops[v]:blogHotels[idx]
@@ -43,21 +43,28 @@ function drawTimeline(){
  drawFood()
  const step=(label,title,text,cost,links='')=>'<li><time>'+label+'</time><div class="moment"><section><strong>'+title+'</strong>'+(cost?'<b class="cost">'+cost+'</b>':'')+'<small>'+text+'</small>'+(links?'<span class="itemlinks">'+links+'</span>':'')+'</section></div></li>'
  const rooms=trip.days.reduce((n,x)=>n+x.cost,0),paid=trip.days.flatMap(active).filter(x=>x.price)
- const nights=[]
+ const nights=[],vegan=[1,2,3].map(k=>h[k][0]).filter(x=>trip.days.some(y=>y.hotel===x))
  trip.days.slice(0,9).filter(x=>x.hotel!==noHotel).forEach(x=>{const last=nights.at(-1);if(last?.[0]===x.hotel)last[1]++;else nights.push([x.hotel,1])})
  $('before').innerHTML=step('Buchen','Icelandair Zürich ⇄ Keflavík','Hinflug FI569 am Mi, 21.07., 14:00–16:00 Uhr. Rückflug FI570 am Fr, 30.07., 01:05–06:50 Uhr. Direktflüge in Economy Standard. Angebot vom 27.12.2026: EUR 1’175.86',money(trip.base[0])+' für zwei',gm('Icelandair','https://www.icelandair.com/'))
  +step('Buchen','Hertz Toyota RAV4','Übernahme am 21.07. nach der Landung, Rückgabe am 29.07. gegen 21:30 Uhr in Keflavík',money(trip.base[1]),gm('Mietbedingungen','https://www.hertz.is/rental-requirements/')+gm('Schlüsselbox','https://www.hertz.is/faqs/'))
- +step('Buchen',nights.reduce((n,x)=>n+x[1],0)+' Nächte in '+nights.length+' Aufenthalten',safe(nights.map(x=>x[0]+(x[1]>1?' ('+x[1]+' Nächte)':'')).join(' → ')),money(rooms),'<a href="#hotels" onclick="document.getElementById(\'hotels\').open=true">Hotels vergleichen ↓</a>')
+ +step('Buchen',nights.reduce((n,x)=>n+x[1],0)+' Nächte in '+nights.length+' Aufenthalten',safe(nights.map(x=>x[0]+(x[1]>1?' ('+x[1]+' Nächte)':'')).join(' → ')),money(rooms),'<a href="#hotels" onclick="document.getElementById(\'hotels\').open=true">Hotels und Airbnb vergleichen ↓</a>')
  +(paid.length?step('Planen','Eintritte, Bus und Aktivitäten',safe(paid.map(x=>x.name.split(' · ')[0]+' '+money(x.price)).join(' · ')),money(paid.reduce((n,x)=>n+x.price,0))+' für zwei',paid.some(x=>x.id===27)?gm('TREX-Hochlandbus','https://trex.is/tour/landmannalaugar/'):paid.some(x=>x.id===80)?gm('Fähre reservieren','https://herjolfur.is/en'):''):'')
- +step('Reservieren','Vegan und laktosefrei essen','Tisch im Gewächshaus Friðheimar für Tag 3 um 14:30 Uhr buchen. Beim Landhotel, Hótel Kría und Fosshotel vegane Verpflegung für Frühstück und Abendessen anmelden.','',gm('Friðheimar','https://fridheimar.is/')+'<a href="#food" onclick="document.getElementById(\'food\').open=true">Alle Lokale ↓</a>')
+ +step('Reservieren','Vegan und laktosefrei essen','Tisch im Gewächshaus Friðheimar für Tag 3 um 14:30 Uhr buchen. '+(vegan.length?'Vegane Verpflegung für Frühstück und Abendessen anmelden: '+vegan.join(', ')+'. ':'')+(vegan.length<3?'Für die Airbnbs auf dem Land in Selfoss Vorräte zum Kochen einkaufen.':''),'',gm('Friðheimar','https://fridheimar.is/')+'<a href="#food" onclick="document.getElementById(\'food\').open=true">Alle Lokale ↓</a>')
  +step('Packen','Kleidung und Ausrüstung','Regenjacke, warme Schichten, Wanderschuhe, Badesachen, Handtuch, Schlafmaske und Trinkflasche')
  +step('Täglich','Wetter und Strassen prüfen','Vor jeder Abfahrt, besonders vor Tag 7 und vor Reykjanes an Tag 9','',gm('Strassen','https://umferdin.is/en')+gm('Wetter','https://en.vedur.is/')+gm('Sicherheit','https://safetravel.is/'))
  const total=rooms+paid.reduce((n,x)=>n+x.price,0)+trip.base.reduce((a,b)=>a+b,0)
- $('after').innerHTML=step('Total','Die ganze Reise für zwei','Flüge '+money(trip.base[0])+' · Mietwagen '+money(trip.base[1])+' · Treibstoff und Parken '+money(trip.base[2])+' · Verpflegung '+money(trip.base[3])+' · Hotels '+money(rooms)+' · Aktivitäten '+money(paid.reduce((n,x)=>n+x.price,0)),money(total)+' · '+money(total/2)+' pro Person','<a href="#budget">Budget anpassen ↓</a>')
+ $('after').innerHTML=step('Total','Die ganze Reise für zwei','Flüge '+money(trip.base[0])+' · Mietwagen '+money(trip.base[1])+' · Treibstoff und Parken '+money(trip.base[2])+' · Verpflegung '+money(trip.base[3])+' · Unterkünfte '+money(rooms)+' · Aktivitäten '+money(paid.reduce((n,x)=>n+x.price,0)),money(total)+' · '+money(total/2)+' pro Person','<a href="#budget">Budget anpassen ↓</a>')
 }
 function dayRows(i){
  const stops=active(trip.days[i]),has=id=>stops.some(x=>x.id===id)
- return (i===3?variant().rows:daysPlan[i]).filter(([,v,,when])=>(typeof v==='string'||has(v))&&(!when||when(has))).sort((x,y)=>x[0].localeCompare(y[0]))
+ return (i===3?variant().rows:daysPlan[i]).filter(([,v,,when])=>(typeof v==='string'||has(v))&&(!when||when(has))).sort((x,y)=>x[0].localeCompare(y[0])).map(x=>bnbRow(i,x))
+}
+// Im Airbnb gibt es kein Hotelrestaurant, dafür eine Küche.
+function bnbRow(i,[time,v,info,when]){
+ if(!isBnb(trip.days[i].hotel)||typeof v!=='string')return [time,v,info,when]
+ if(v==='Abendessen im Hotel')return [time,'Selbst kochen im Airbnb',i<4?'Vegane Vorräte aus Selfoss von Tag 3':'Vegane Vorräte vorher einkaufen, letzter grosser Supermarkt ist Krónan in Vík']
+ if(v==='TREX ab Landhotel')info='Vom Airbnb zuerst zum Landhotel fahren · Fahrplan für 2027 prüfen'
+ return [time,v.replace('im Hotel','im Airbnb').replace('zum Hotel','zum Airbnb'),info,when]
 }
 function drawDay(i){
  const day=trip.days[i],stops=active(day)

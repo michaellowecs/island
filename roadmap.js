@@ -41,6 +41,8 @@
  mark(p,title,endpoint,j)
  })
  })
+ // Gewählte Airbnbs zusätzlich zeigen, die Linien bleiben die Ausgangsroute.
+ for(const x of bnbs)trip.days.forEach((day,j)=>{if(day.hotel===x.name&&(i===-1||i===j||i===j+1))mark([x.lon,x.lat],x.name,true,j)})
  routes.forEach((_,j)=>{
  if(i!==-1&&i!==j)return
  for(const k of dayFood(j)){
