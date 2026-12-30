@@ -4,7 +4,6 @@ const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAl
 const money=x=>'CHF '+x.toLocaleString('de-CH',{maximumFractionDigits:2})
 const labels=['Flüge','Hertz Toyota RAV4 · gesamte Reise','Treibstoff, Parken und Gebühren','Verpflegung']
 const key='island-blog-27-v3'
-const stopPrices={27:370,64:200,65:400,66:10,67:180,68:300,62:190,70:9,71:37,74:15,78:90,80:120,86:56,87:10}
 const noHotel=h[0][0]
 const dayLabel=i=>21+i+'. Juli'
 let trip={plan4:'inseln',lastReykjavik:true,city:true,base:[1088,1000,270,1100],days:d.map(([title,time,b,ids,e,c],i)=>({hotel:h[e][0],cost:c,note:'',time,stops:ids.map(id=>({name:a[id][0],id,off:optional.includes(id)||i===8&&id===66||i===3&&!variants[0].ids.includes(id),price:stopPrices[id]||0}))}))}
@@ -130,7 +129,7 @@ function compare(){
  const [,cost,usd,code]=prices.find(x=>x[0]===k)
  const url='https://www.booking.com/searchresults.html?ss='+encodeURIComponent(h[k][0]+', Iceland')+'&checkin='+date(i)+'&checkout='+date(i+n)+'&group_adults=2&group_children=0&no_rooms=1&selected_currency=CHF'
  return '<div class="box">'+hotelBox(k)+'<a target="_blank" href="https://www.vio.com/Hotel/'+code+'/en">Ø '+(k===3?'Juli':'August')+' USD '+usd+'</a> · '+money(cost)+' / Nacht · '+money(cost*n)+' gesamt<br><a target="_blank" href="'+url+'">Preis für unsere Daten prüfen ↗</a> <button onclick="selectHotel('+[i,n,k,cost].join(',')+')">Übernehmen</button></div>'
- }).join('')+bnbs.filter(x=>x.stay[0]===i).map(x=>'<div class="box bnb">'+hotelBox(x.idx)+'<span class="fav">🏆 Gäste-Favorit · ★ '+x.rating+' ('+x.reviews+')</span>'+(bnbTop.includes(x)?'<span class="fav tip">Unsere Empfehlung</span>':'')+'<p>'+x.text+'<br>📍 '+x.way+'</p><b>'+money(x.price)+' gesamt</b> · '+money(x.night)+' / Nacht <button onclick="selectHotel('+[i,n,x.idx,x.night].join(',')+')">Übernehmen</button></div>').join('')
+ }).join('')+bnbSort(bnbs.filter(x=>x.stay[0]===i)).map(x=>'<div class="box bnb">'+hotelBox(x.idx)+(x.wish?'<span class="fav wish">Eure Wunschliste</span>':'')+'<span class="fav">🏆 Gäste-Favorit · ★ '+x.rating+' ('+x.reviews+')</span>'+(bnbTop.includes(x)?'<span class="fav tip">Unsere Empfehlung</span>':'')+'<p>'+x.text+'<br>📍 '+x.way+'</p>'+(x.busy?'<b>✕ '+x.busy+'</b><br>Preis an freien Tagen: '+money(x.price)+' für '+n+(n===1?' Nacht':' Nächte'):'<b>'+money(x.price)+' gesamt</b> · '+money(x.night)+' / Nacht <button onclick="selectHotel('+[i,n,x.idx,x.night].join(',')+')">Übernehmen</button>')+'</div>').join('')
  }).join('')
 }
 function selectAll(airbnb){

@@ -41,7 +41,7 @@ nav a:hover{text-decoration:underline}
 footer a{color:#c3f7e3}
 footer{padding:22px}
 footer summary,.box summary{font-weight:bold}
-#comparison .box{background:#f1f6f4}#comparison .bnb{background:#fdf1f4}.fav{display:inline-block;font-size:12px;font-weight:650;padding:3px 9px;margin:6px 6px 0 0;border-radius:99px;background:#fbd9e3;color:#8c1239}.fav.tip{background:#126660;color:white}
+#comparison .box{background:#f1f6f4}#comparison .bnb{background:#fdf1f4}.fav{display:inline-block;font-size:12px;font-weight:650;padding:3px 9px;margin:6px 6px 0 0;border-radius:99px;background:#fbd9e3;color:#8c1239}.fav.wish{background:#c2164f;color:white}.fav.tip{background:#126660;color:white}
 @media(max-width:760px){
 body{padding:9px}
 header{padding:19px 16px}

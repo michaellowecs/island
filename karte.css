@@ -8,25 +8,32 @@ p{margin:4px 0 8px;font-size:13px;color:#4b656a}
 a{color:#08777d}
 button{font:inherit;color:inherit;cursor:pointer}
 #fold{display:none;border:0;border-radius:8px;background:#dfebe7;padding:7px 10px;font-weight:600}
-#kinds label,#routes button{display:flex;align-items:center;gap:9px;width:100%;min-height:34px;padding:4px 6px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer}
-#kinds label:hover,#routes button:hover{background:#f1f7f4}
+#kinds label,#routes button,#prices button{display:flex;align-items:center;gap:9px;width:100%;min-height:34px;padding:4px 6px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer}
+#kinds label:hover,#routes button:hover,#prices button:hover{background:#f1f7f4}
 #routes button[aria-pressed=true]{background:#dcefe9;font-weight:650}
 #kinds input{margin:0 0 0 auto;width:17px;height:17px;flex:none}
-#routes small{margin-left:auto;white-space:nowrap;color:#4b656a}
+#routes small,#prices small{margin-left:auto;white-space:nowrap;color:#4b656a}
 .line{flex:none;width:28px;height:0;border-top:5px solid}
 .line.dash{border-top-style:dashed;border-top-width:4px}
+#prices summary{padding:6px;font-weight:650;cursor:pointer}
+#prices small{color:#b3123f;font-weight:650}
+#prices i{color:#75868a;font-size:12px}
 .fine{font-size:12px}
 .pin{display:flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;border-radius:50%;border:2px solid white;box-shadow:0 1px 4px #0007;font:700 12px/1 system-ui;color:white}
 .pin.ort{background:#113e54}
 .pin.option{background:white;color:#113e54;border-color:#113e54}
 .pin.hotel{background:#d9540b;border-radius:7px;font-size:14px}
 .pin.hotelalt{background:white;color:#d9540b;border-color:#d9540b;border-radius:7px;font-size:14px}
-.pin.bnb{background:#e31c5f;border-radius:7px;font-size:14px}
+.pin.bnb{background:#fbd9e3;color:#a30f42;border-color:#e31c5f;border-radius:7px;font-size:14px}
+.pin.wunsch{background:#e31c5f;border-radius:7px;font-size:14px}
+.pin.belegt{background:white;color:#e31c5f;border:2px dashed #e31c5f;border-radius:7px;font-size:14px}
 .pin.essen{background:#4c9a2a;font-size:13px}
 .pin.kaffee{background:#7a4a21;font-size:13px}
 .pin.praktisch{background:#6a3f97;font-size:13px}
 .pin.idee{background:#c99a00}
 .leaflet-tooltip.name{padding:1px 6px;font-weight:600;border:0;box-shadow:0 1px 3px #0005}
+.leaflet-tooltip.name b{color:#b3123f}
+.leaflet-tooltip.name.short span{display:none}
 .leaflet-tooltip.name:before{display:none}
 .leaflet-popup-content{font:14px/1.45 system-ui}
 .leaflet-popup-content strong{font-size:15px}

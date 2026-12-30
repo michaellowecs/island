@@ -98,7 +98,8 @@ function listPlaces(){
  const hotels=[...new Set(trip.days.slice(0,9).map(x=>x.hotel.trim()).filter(x=>x&&x!==noHotel))]
  const options=[1,2,3,8,9,10].map(i=>h[i][0]).filter(x=>!hotels.includes(x))
  let list='<h3>Unterkünfte im Plan</h3>'+hotels.map(x=>link(x)).join('')
- list+='<h3>Airbnb-Alternativen</h3>'+bnbs.filter(x=>!hotels.includes(x.name)).map(x=>link(x.name)).join('')
+ list+='<h3>Eure Airbnb-Wunschliste</h3>'+bnbs.filter(x=>x.wish&&!hotels.includes(x.name)).map(x=>link(x.name+(x.busy?' (belegt)':'')).replace(/href="[^"]*"/,'href="'+placeURL(x.name)+'"')).join('')
+ list+='<h3>Weitere Airbnbs</h3>'+bnbs.filter(x=>!x.wish&&!hotels.includes(x.name)).map(x=>link(x.name)).join('')
  if(options.length)list+='<h3>Hotelalternativen</h3>'+options.map(x=>link(x)).join('')
  trip.days.forEach((day,i)=>{
  if(!day.stops.length)return

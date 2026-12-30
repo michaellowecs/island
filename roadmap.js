@@ -16,6 +16,14 @@
  $('mapInfo').innerHTML=current<0?'Wähle einen Tag für die Stopps und die Navigation.':
  '<strong>Tag '+(current+1)+' · '+d[current][0]+'</strong><br>'+h[d[current][2]][0]+' → '+via[current]+' → '+h[d[current][4]][0]+'<div class="navlinks">'+route(current)+'</div>'
  }
+ // Preis zum Namen: Unterkunft pro Nacht, Aktivität für zwei.
+ const priceTag=title=>{
+ const stay=isBnb(title),day=d.find(x=>x[4]&&h[x[4]][0]===title)
+ if(stay)return ' · '+chf(stay.night)+'/Nacht'
+ if(day)return ' · '+chf(day[5])+'/Nacht'
+ const id=title.startsWith('Skógar')?71:title.startsWith('Fährhafen')?80:Object.keys(stopPrices).find(k=>a[k][0].startsWith(title))
+ return id?' · '+chf(stopPrices[id])+' für zwei':''
+ }
  window.refreshRoadLinks=info
  function show(i){
  current=i;layer.clearLayers()
@@ -54,8 +62,8 @@
  for(const {p,title,hotel,days} of markers.values()){
  const pos=reverse(p)
  const marker=L.circleMarker(pos,{radius:hotel?8:6,color:'white',weight:2,fillColor:hotel?'#c65a17':'#113e54',fillOpacity:1}).addTo(layer)
- marker.bindTooltip(title)
- marker.bindPopup('<strong>'+title+'</strong><br>'+gm('Ort in Google Maps','https://www.google.com/maps/search/?api=1&query='+pos.join(','))+'<br>'+[...days].map(j=>'Tag '+(j+1)+' · '+route(j,true)).join('<br>'))
+ marker.bindTooltip(title+priceTag(title))
+ marker.bindPopup('<strong>'+title+priceTag(title)+'</strong><br>'+gm('Ort in Google Maps','https://www.google.com/maps/search/?api=1&query='+pos.join(','))+'<br>'+[...days].map(j=>'Tag '+(j+1)+' · '+route(j,true)).join('<br>'))
  }
  map.invalidateSize().fitBounds(bounds,{padding:[24,24],maxZoom:14,animate:false})
  Array.from($('mapDays').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i+1))
