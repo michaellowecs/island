@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id)
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const gm=(label,url)=>'<a target="_blank" rel="noopener" href="'+safe(url)+'">'+label+' ↗</a>'
 const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.body.append(s)})
-load('media.js?v=wish1').then(()=>load('airbnb.js?v=wish1')).then(()=>load('food.js?v=wish1')).then(()=>{
+load('media.js?v=hotel1').then(()=>load('airbnb.js?v=hotel1')).then(()=>load('food.js?v=hotel1')).then(()=>{
  const kinds=[
   ['ort','3','Sehenswürdigkeit im Plan'],['option','3','Optional oder Variante'],
   ['hotel','H','Hotel im Plan'],['hotelalt','H','Hotelalternative'],['wunsch','A','Eure Airbnb-Wunschliste · frei'],['belegt','A','Eure Wunschliste · an euren Daten belegt'],['bnb','A','Weitere Airbnbs · Gäste-Favorit'],
@@ -31,7 +31,7 @@ load('media.js?v=wish1').then(()=>load('airbnb.js?v=wish1')).then(()=>load('food
  const nights={}
  d.slice(0,8).forEach((x,i)=>(nights[x[4]]??=[]).push(i))
  for(const k in nights)add('hotel',h[k][0],h[k][1],h[k][2],[...nights[k],...nights[k].map(i=>i+1)],'<b>ca. '+chf(d[nights[k][0]][5])+' pro Nacht</b> · '+chf(nights[k].reduce((n,i)=>n+d[i][5],0))+' für '+nights[k].length+(nights[k].length>1?' Nächte':' Nacht')+'<br>'+nights[k].map(i=>(21+i)+'.–'+(22+i)+'. Juli').join(', '),gm('Google Maps',placeURL(h[k][0]))+gm('Website',media[hotelImages[k]][1]),media[hotelImages[k]][0],'H',chf(d[nights[k][0]][5])+'/Nacht')
- for(const [k,i] of [[9,2],[10,4]])add('hotelalt',h[k][0],h[k][1],h[k][2],[i],'<b>ca. '+chf(altHotelPrices[k])+' pro Nacht</b><br>Alternative, nicht im Plan',gm('Google Maps',placeURL(h[k][0]))+gm('Website',media[hotelImages[k]][1]),media[hotelImages[k]][0],'H',chf(altHotelPrices[k])+'/Nacht')
+ for(const k in altHotelDays)add('hotelalt',h[k][0],h[k][1],h[k][2],altHotelDays[k],'<b>ca. '+chf(altHotelPrices[k])+' pro Nacht</b><br>Alternative, nicht im Plan'+(hotelNotes[k]?'<br>'+hotelNotes[k]:''),gm('Google Maps',placeURL(h[k][0]))+gm('Website',media[hotelImages[k]][1]),media[hotelImages[k]][0],'H',chf(altHotelPrices[k])+'/Nacht')
  for(const x of bnbs)add(x.busy?'belegt':x.wish?'wunsch':'bnb',x.name,x.lat,x.lon,Array.from({length:x.stay[1]+1},(_,j)=>x.stay[0]+j),(x.busy?'<b>✕ '+x.busy+'</b><br>':'')+'★ '+x.rating+' ('+x.reviews+') · '+(x.busy?'an freien Tagen ':'')+'<b>'+chf(x.night)+' pro Nacht</b> · '+chf(x.price)+' für '+x.stay[1]+(x.stay[1]>1?' Nächte':' Nacht')+'<br>'+x.text+'<br>📍 '+x.way+'<br>Position ungefähr',gm('Airbnb',x.url)+gm('Google Maps',placeURL(x.name)),media['bnb'+x.id][0],'A',chf(x.night)+'/Nacht')
  meals.forEach((rows,i)=>Object.values(rows).flat().forEach(k=>{
   const x=eat[k],coffee=x.tag==='kaffee'

@@ -121,14 +121,14 @@ function selectHotel(start,count,idx,cost){
  if(window.redrawRoad)window.redrawRoad()
 }
 function compare(){
- const prices=[[11,340,428,1856403],[8,500,631,9469184],[1,310,385,74431957],[9,255,318,4849923],[2,450,564,4346325],[10,520,649,9154340],[3,510,634,2917498]]
+ const codes={8:9469184,1:74431957,9:4849923,2:4346325,10:9154340,3:2917498,12:2331978,13:2671439}
  const date=j=>new Date(Date.UTC(2027,6,21+j)).toISOString().slice(0,10)
- $('comparison').innerHTML=[[0,2,[8]],[2,2,[1,9]],[4,1,[2,10]],[5,2,[3]],[7,1,[8,9]]].map(([i,n,opts])=>{
+ $('comparison').innerHTML=[[0,2,[8,12,13]],[2,2,[1,9]],[4,1,[2,10]],[5,2,[3]],[7,1,[8,12,13,9]]].map(([i,n,opts])=>{
  const fmt=j=>date(j).slice(5).split('-').reverse().join('.')
  return '<h3>'+fmt(i)+' – '+fmt(i+n)+' · '+n+(n===1?' Nacht':' Nächte')+'</h3>'+opts.map(k=>{
- const [,cost,usd,code]=prices.find(x=>x[0]===k)
+ const cost=altHotelPrices[k]||d.find(x=>x[4]===k)[5],code=codes[k]
  const url='https://www.booking.com/searchresults.html?ss='+encodeURIComponent(h[k][0]+', Iceland')+'&checkin='+date(i)+'&checkout='+date(i+n)+'&group_adults=2&group_children=0&no_rooms=1&selected_currency=CHF'
- return '<div class="box">'+hotelBox(k)+'<a target="_blank" href="https://www.vio.com/Hotel/'+code+'/en">Ø '+(k===3?'Juli':'August')+' USD '+usd+'</a> · '+money(cost)+' / Nacht · '+money(cost*n)+' gesamt<br><a target="_blank" href="'+url+'">Preis für unsere Daten prüfen ↗</a> <button onclick="selectHotel('+[i,n,k,cost].join(',')+')">Übernehmen</button></div>'
+ return '<div class="box">'+hotelBox(k)+(hotelNotes[k]?'<p>'+hotelNotes[k]+'</p>':'')+'<a target="_blank" href="https://www.vio.com/Hotel/'+code+'/en">Ø Juli auf Vio</a> · '+money(cost)+' / Nacht · '+money(cost*n)+' gesamt<br><a target="_blank" href="'+url+'">Preis für unsere Daten prüfen ↗</a> <button onclick="selectHotel('+[i,n,k,cost].join(',')+')">Übernehmen</button></div>'
  }).join('')+bnbSort(bnbs.filter(x=>x.stay[0]===i)).map(x=>'<div class="box bnb">'+hotelBox(x.idx)+(x.wish?'<span class="fav wish">Eure Wunschliste</span>':'')+'<span class="fav">🏆 Gäste-Favorit · ★ '+x.rating+' ('+x.reviews+')</span>'+(bnbTop.includes(x)?'<span class="fav tip">Unsere Empfehlung</span>':'')+'<p>'+x.text+'<br>📍 '+x.way+'</p>'+(x.busy?'<b>✕ '+x.busy+'</b><br>Preis an freien Tagen: '+money(x.price)+' für '+n+(n===1?' Nacht':' Nächte'):'<b>'+money(x.price)+' gesamt</b> · '+money(x.night)+' / Nacht <button onclick="selectHotel('+[i,n,x.idx,x.night].join(',')+')">Übernehmen</button>')+'</div>').join('')
  }).join('')
 }
@@ -206,6 +206,9 @@ $('sharePlan').onclick=async()=>{
 const freshPlan=JSON.stringify(trip)
 // Ältere Pläne auf die Reise vom 21. bis 30. Juli mit zwei Tagen in Reykjavík übertragen.
 function arrivalPlan(t){
+ // Alte Richtpreise (August, USD-Kurs 0.80) durch die Juli-Preise ersetzen, eigene Preise bleiben.
+ const old={'Sand Hotel Reykjavík':[500,410],'Landhotel Hella':[310,340],'Hótel Kría':[450,540],'Fosshotel Glacier Lagoon':[510,610],'Hotel South Coast Selfoss':[255,280],'Hotel Katla by Keahotels':[520,550]}
+ for(const day of t.days)if(old[day.hotel]?.[0]===day.cost)day.cost=old[day.hotel][1]
  if(t.city){
   const fresh=JSON.parse(freshPlan)
   const renew=(i,keep={})=>{const old=t.days[i];t.days[i]={...fresh.days[i],...keep,note:old.note,stops:[...fresh.days[i].stops,...old.stops.filter(x=>x.id===undefined)]}}
