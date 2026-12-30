@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id)
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const gm=(label,url)=>'<a target="_blank" rel="noopener" href="'+safe(url)+'">'+label+' ↗</a>'
 const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.body.append(s)})
-load('media.js?v=hotel2').then(()=>load('airbnb.js?v=hotel2')).then(()=>load('food.js?v=hotel2')).then(()=>{
+load('media.js?v=hotel3').then(()=>load('airbnb.js?v=hotel3')).then(()=>load('food.js?v=hotel3')).then(()=>{
  const kinds=[
   ['ort','3','Sehenswürdigkeit im Plan'],['option','3','Optional oder Variante'],
   ['hotel','H','Hotel im Plan'],['hotelalt','H','Hotelalternative'],['wunsch','A','Eure Airbnb-Wunschliste · frei'],['belegt','A','Eure Wunschliste · an euren Daten belegt'],['bnb','A','Weitere Airbnbs · Gäste-Favorit'],
@@ -49,7 +49,7 @@ load('media.js?v=hotel2').then(()=>load('airbnb.js?v=hotel2')).then(()=>load('fo
   add('idee',name,lat,lon,day?[day[1]-1]:[],(extraPrices[name]?'<b>ca. '+chf(extraPrices[name])+' für zwei</b>':'<b>Eintritt frei</b> · Parken kann extra kosten')+'<br>'+safe(text),gm('Google Maps',placeURL(name)),'','★',extraPrices[name]?chf(extraPrices[name]):'')
  }
 
- const map=L.map('big',{zoomControl:false,zoomSnap:.25})
+ const map=L.map('big',{fadeAnimation:false,zoomControl:false,zoomSnap:.25})
  L.control.zoom({position:'topleft'}).addTo(map);L.control.scale({imperial:false}).addTo(map)
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map)
  const layer=L.layerGroup().addTo(map)
