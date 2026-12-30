@@ -69,8 +69,8 @@ const media = {
   ]
 }
 const dailyImages={60:0,43:1,27:2,39:3,55:4,7:5,53:6,45:7,71:10,74:11,79:12,77:13,80:14,82:15,83:16,84:17,85:18,88:19,87:2}
-const hotelImages={1:'land',2:'kria',3:'foss',8:'sand',9:'south',10:'katla',11:'aurora',12:'alda',13:'mid'}
-Object.assign(media,{alda:['https://www.icelandhotelcollectionbyberjaya.com/static/extras/images/lg/alda-hotel-deluxe-room-01848.jpg','https://www.icelandhotelcollectionbyberjaya.com/en/hotels/reykjavik/hotel-alda-reykjavik'],mid:['https://1953339473.rsc.cdn77.org/storage/app/media/1.%20SEO%20myndir/1.%20Hotels/Mi%C3%B0gar%C3%B0ur/Rooms/midgardur-centerhotels-reykjavik-deluxe-room-overview_1120x700.jpg','https://www.centerhotels.com/en/hotel-midgardur-reykjavik']})
+const hotelImages={1:'land',2:'kria',3:'foss',8:'sand',9:'south',10:'katla',11:'aurora',12:'alda',13:'mid',14:'skuggi'}
+Object.assign(media,{skuggi:['https://images.prismic.io/keahotels/ZgKaWscYqOFdyFOj_KEA-Skuggi-5-1--2-.jpg?auto=format,compress&fit=max&w=900','https://www.keahotels.is/skuggi-hotel'],alda:['https://www.icelandhotelcollectionbyberjaya.com/static/extras/images/lg/alda-hotel-deluxe-room-01848.jpg','https://www.icelandhotelcollectionbyberjaya.com/en/hotels/reykjavik/hotel-alda-reykjavik'],mid:['https://1953339473.rsc.cdn77.org/storage/app/media/1.%20SEO%20myndir/1.%20Hotels/Mi%C3%B0gar%C3%B0ur/Rooms/midgardur-centerhotels-reykjavik-deluxe-room-overview_1120x700.jpg','https://www.centerhotels.com/en/hotel-midgardur-reykjavik']})
 function placePreview(name,id,hotel=false){
  const maps=placeURL(name,id)
  const locationIndex=dailyImages[id]
@@ -97,7 +97,7 @@ function placeURL(name,id){
 function listPlaces(){
  const link=(name,id)=>'<a target="_blank" rel="noopener" href="'+placeURL(name,id)+'">'+safe(name)+' ↗</a>'
  const hotels=[...new Set(trip.days.slice(0,9).map(x=>x.hotel.trim()).filter(x=>x&&x!==noHotel))]
- const options=[1,2,3,8,9,10,12,13].map(i=>h[i][0]).filter(x=>!hotels.includes(x))
+ const options=[1,2,3,8,9,10,12,13,14].map(i=>h[i][0]).filter(x=>!hotels.includes(x))
  let list='<h3>Unterkünfte im Plan</h3>'+hotels.map(x=>link(x)).join('')
  list+='<h3>Eure Airbnb-Wunschliste</h3>'+bnbs.filter(x=>x.wish&&!hotels.includes(x.name)).map(x=>link(x.name+(x.busy?' (belegt)':'')).replace(/href="[^"]*"/,'href="'+placeURL(x.name)+'"')).join('')
  list+='<h3>Weitere Airbnbs</h3>'+bnbs.filter(x=>!x.wish&&!hotels.includes(x.name)).map(x=>link(x.name)).join('')

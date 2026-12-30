@@ -121,9 +121,9 @@ function selectHotel(start,count,idx,cost){
  if(window.redrawRoad)window.redrawRoad()
 }
 function compare(){
- const codes={8:9469184,1:74431957,9:4849923,2:4346325,10:9154340,3:2917498,12:2331978,13:2671439}
+ const codes={8:9469184,1:74431957,9:4849923,2:4346325,10:9154340,3:2917498,12:2331978,13:2671439,14:2725652}
  const date=j=>new Date(Date.UTC(2027,6,21+j)).toISOString().slice(0,10)
- $('comparison').innerHTML=[[0,2,[8,12,13]],[2,2,[1,9]],[4,1,[2,10]],[5,2,[3]],[7,1,[8,12,13,9]]].map(([i,n,opts])=>{
+ $('comparison').innerHTML=[[0,2,[8,14,12,13]],[2,2,[1,9]],[4,1,[2,10]],[5,2,[3]],[7,1,[8,14,12,13,9]]].map(([i,n,opts])=>{
  const fmt=j=>date(j).slice(5).split('-').reverse().join('.')
  return '<h3>'+fmt(i)+' – '+fmt(i+n)+' · '+n+(n===1?' Nacht':' Nächte')+'</h3>'+opts.map(k=>{
  const cost=altHotelPrices[k]||d.find(x=>x[4]===k)[5],code=codes[k]

@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id)
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const gm=(label,url)=>'<a target="_blank" rel="noopener" href="'+safe(url)+'">'+label+' ↗</a>'
 const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.body.append(s)})
-load('media.js?v=hotel1').then(()=>load('airbnb.js?v=hotel1')).then(()=>load('food.js?v=hotel1')).then(()=>{
+load('media.js?v=hotel2').then(()=>load('airbnb.js?v=hotel2')).then(()=>load('food.js?v=hotel2')).then(()=>{
  const kinds=[
   ['ort','3','Sehenswürdigkeit im Plan'],['option','3','Optional oder Variante'],
   ['hotel','H','Hotel im Plan'],['hotelalt','H','Hotelalternative'],['wunsch','A','Eure Airbnb-Wunschliste · frei'],['belegt','A','Eure Wunschliste · an euren Daten belegt'],['bnb','A','Weitere Airbnbs · Gäste-Favorit'],
